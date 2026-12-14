@@ -1,5 +1,5 @@
 import 'package:mangayomi/eval/lib.dart';
-import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/services/source_code_errors.dart';
 
 /// The source's search filters, or none when its code will not run (empty,

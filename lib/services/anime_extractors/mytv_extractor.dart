@@ -1,6 +1,6 @@
 import 'package:html/parser.dart' show parse;
 import 'package:http_interceptor/http_interceptor.dart';
-import 'package:mangayomi/models/video.dart';
+import 'package:mangayomi_core/models/video.dart';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:mangayomi/utils/error_toast.dart';

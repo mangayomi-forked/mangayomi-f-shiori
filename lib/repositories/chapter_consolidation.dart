@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/download.dart';
-import 'package:mangayomi/models/history.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/update.dart';
+import 'package:mangayomi_core/models/chapter.dart';
+import 'package:mangayomi_core/models/download.dart';
+import 'package:mangayomi_core/models/history.dart';
+import 'package:mangayomi_core/models/settings.dart';
+import 'package:mangayomi_core/models/update.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
 import 'package:mangayomi/utils/chapter_recognition.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';

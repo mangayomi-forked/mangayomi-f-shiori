@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/settings.dart';
+import 'package:mangayomi_core/models/chapter.dart';
+import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/services/local_folders.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/repositories/download_repository.dart';

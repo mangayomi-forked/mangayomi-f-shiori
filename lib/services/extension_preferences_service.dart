@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:mangayomi/eval/model/source_preference.dart';
-import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/repositories/source_preference_repository.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
 import 'package:mangayomi/services/get_source_preference.dart';

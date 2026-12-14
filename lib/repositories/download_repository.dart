@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:isar_community/isar.dart';
 import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/download.dart';
-import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi_core/models/chapter.dart';
+import 'package:mangayomi_core/models/download.dart';
+import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
 import 'package:mangayomi/repositories/chapter_consolidation.dart';
 

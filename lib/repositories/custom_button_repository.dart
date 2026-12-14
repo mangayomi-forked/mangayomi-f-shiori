@@ -1,6 +1,6 @@
 import 'package:isar_community/isar.dart';
 import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/custom_button.dart';
+import 'package:mangayomi_core/models/custom_button.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
 
 class CustomButtonRepository {

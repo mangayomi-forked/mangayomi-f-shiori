@@ -1,6 +1,6 @@
 import 'package:isar_community/isar.dart';
 import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/sync_preference.dart';
+import 'package:mangayomi_core/models/sync_preference.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
 
 class SyncPreferenceRepository {

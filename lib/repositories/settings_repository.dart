@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:isar_community/isar.dart';
 import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/settings.dart';
+import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
 import 'package:mangayomi/utils/error_toast.dart';
 

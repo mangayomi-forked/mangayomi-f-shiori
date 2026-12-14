@@ -1,6 +1,6 @@
 import 'package:flutter_discord_rpc_fork/flutter_discord_rpc.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi_core/models/chapter.dart';
+import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/providers/general_state_provider.dart';
 import 'package:mangayomi/providers/incognito_mode_state_provider.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';

@@ -1,7 +1,7 @@
 import 'package:mangayomi/utils/chapter_recognition.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi_core/models/chapter.dart';
+import 'package:mangayomi_core/models/update.dart';
+import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/repositories/update_repository.dart';

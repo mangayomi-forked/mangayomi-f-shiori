@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http_interceptor/http_interceptor.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/proto/mihon_extension_store.pb.dart';
-import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi_core/models/manga.dart';
+import 'package:mangayomi_core/models/proto/mihon_extension_store.pb.dart';
+import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/utils/error_toast.dart';
 

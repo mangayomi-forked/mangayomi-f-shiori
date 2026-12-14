@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:mangayomi/repositories/download_repository.dart';
 
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/video.dart';
+import 'package:mangayomi_core/models/chapter.dart';
+import 'package:mangayomi_core/models/video.dart';
 import 'package:mangayomi/services/local_folders.dart';
 import 'package:mangayomi/providers/browse_state_provider.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
@@ -18,7 +18,7 @@ import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:path/path.dart' as p;
 
-import '../models/source.dart';
+import 'package:mangayomi_core/models/source.dart';
 
 import 'package:mangayomi/utils/error_toast.dart';
 part 'get_video_list.g.dart';

@@ -1,6 +1,6 @@
 import 'package:isar_community/isar.dart';
 import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/backup_password_fallback.dart';
+import 'package:mangayomi_core/models/backup_password_fallback.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
 
 class BackupPasswordRepository {

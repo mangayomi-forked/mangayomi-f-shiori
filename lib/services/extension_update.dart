@@ -1,5 +1,5 @@
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi_core/models/settings.dart';
+import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/services/fetch_sources_list.dart';
 
 /// One repository's listing of an extension.
