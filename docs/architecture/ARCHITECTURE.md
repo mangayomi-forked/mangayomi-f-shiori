@@ -23,7 +23,7 @@ flowchart TD
     UI["4. Presentation Layer (lib/modules/**, lib/router/**, lib/main.dart)"]
     STATE["3. Application / Shared State Layer (lib/providers/**)"]
     DATA["2. Data & Domain Services Layer (lib/repositories/**, lib/services/**, lib/eval/**)"]
-    CORE["1. Core & Models Layer (lib/models/**, lib/utils/**, lib/l10n/**)"]
+    CORE["1. Core & Models Layer (mangayomi_core submodule lib/models/**; app lib/utils/**, lib/l10n/**)"]
 
     UI --> STATE
     UI --> DATA
@@ -33,7 +33,9 @@ flowchart TD
     DATA --> CORE
 ```
 
-### Layer 1: Core & Models (`lib/models/`, `lib/utils/`, `lib/l10n/`)
+### Layer 1: Core & Models (`packages/mangayomi_core/lib/models/`, `lib/utils/`, `lib/l10n/`)
+- **Data Models Submodule:** Data models, Isar collection schemas, and serialization (`fromJson`/`toJson`) now live in the `mangayomi_core` package at `packages/mangayomi_core` (its own repository, branch `main`). The app layers sit above it and import models only as `package:mangayomi_core/models/...`. The app must never recreate `lib/models/` or reach into `packages/mangayomi_core/` by filesystem path.
+- **Boundary Checked Both Ways:** The app never edits the core package, and the core package never imports the app. `test/core/architecture/architecture_test.dart` enforces the app side (models only via package URI, no `lib/models/`) and runs `packages/mangayomi_core/tool/check_boundary.sh` for the core side (core never imports `package:mangayomi/`).
 - **Responsibility:** Pure data structures, Isar collection schemas, serialization (`fromJson`/`toJson`), pure formatting/parsing utilities, and localization strings.
 - **Allowed Imports:** Dart/Flutter SDK primitives, third-party data packages (`isar_community`, `collection`, `path`).
 - **Forbidden Imports:**
@@ -56,7 +58,7 @@ flowchart TD
 #### 2B. Domain & Infrastructure Services (`lib/services/`, `lib/eval/`)
 - **Responsibility:** Extension runtime execution (`lib/eval/`), HTTP/WebView networking (`lib/services/http/`), background library updates, chapter/video extraction, local archive scanning, tracker OAuth/API clients (`lib/services/trackers/`), and sync engines (`lib/services/sync/`, `lib/services/sync_host/`; see [docs/sync.md](../sync.md)).
 - **Contract:**
-  - May depend on `lib/models/`, `lib/repositories/`, `lib/utils/`, `lib/eval/`, and shared application providers in `lib/providers/`.
+  - May depend on `package:mangayomi_core/models/...`, `lib/repositories/`, `lib/utils/`, `lib/eval/`, and shared application providers in `lib/providers/`.
   - May use Riverpod `Ref` (inside `@riverpod` functions/notifiers), **never** `WidgetRef` (which belongs exclusively to Flutter `ConsumerWidget` / `ConsumerStatefulWidget`).
   - **Never** import `package:mangayomi/modules/...` or `package:mangayomi/main.dart`.
   - **Background Isolate Offloading:** Heavy CPU or I/O operations (Zip/GZip archive extraction, decompression, AES encryption/decryption, large JSON parsing) must be offloaded to `Isolate.run()` to prevent blocking the Flutter UI thread.
@@ -81,7 +83,7 @@ flowchart TD
   └── <feature>_screen.dart
   ```
 - **Contract:**
-  - Feature modules may import `lib/models/`, `lib/repositories/`, `lib/services/`, `lib/providers/`, and `lib/utils/`.
+  - Feature modules may import `package:mangayomi_core/models/...`, `lib/repositories/`, `lib/services/`, `lib/providers/`, and `lib/utils/`.
   - **Cross-Feature Isolation:** Sibling media features (`manga`, `anime`, `novel`) must not import each other's internal widgets or controllers.
   - **Shared Reader Infrastructure (`lib/modules/reader_common/`):** Shared reading logic (chapter navigation, reader app bars, gestures, orientation, auto-scroll) resides in `reader_common/`, along with the reader and player key bindings, and must never import a concrete reader implementation or the settings screens in `lib/modules/more/`. Settings providers the readers read (e.g. `reader_state_provider.dart`) live in `lib/providers/`.
   - **Shared Widgets (`lib/modules/widgets/`):** Generic, feature-agnostic UI components reside in `lib/modules/widgets/` and must never import feature modules.
@@ -98,7 +100,7 @@ flowchart TD
 
 ### Rule 2: Zero `lib/modules/` Imports in Lower Layers
 If a class, enum, model, or provider is needed by `lib/services/` or `lib/repositories/`, **it does not belong in `lib/modules/`**:
-- Shared data models belong in `lib/models/`.
+- Shared data models belong in the `mangayomi_core` package (`packages/mangayomi_core/lib/models/`).
 - Shared state providers belong in `lib/providers/`.
 - Shared domain/archive/file logic belongs in `lib/services/`.
 
@@ -136,10 +138,12 @@ flutter test test/core/architecture/architecture_test.dart
 
 This test suite statically inspects all `.dart` files under `lib/` and fails immediately if:
 1. Any file in `lib/repositories/` imports `lib/modules/`, `lib/services/`, `lib/providers/`, `lib/main.dart`, or `flutter_riverpod`.
-2. Any file in `lib/services/`, `lib/models/`, `lib/eval/`, or `lib/utils/` imports `lib/modules/` or `lib/main.dart`.
+2. Any file in `lib/services/`, `lib/eval/`, or `lib/utils/` imports `lib/modules/` or `lib/main.dart`.
 3. Any file in `lib/repositories/` or `lib/services/` declares a dependency on `WidgetRef`.
 4. Any file in `lib/modules/widgets/` imports feature-specific modules (`lib/modules/manga`, `anime`, `novel`, etc.).
 5. Any file in `lib/modules/reader_common/` imports a concrete reader implementation or `lib/modules/more/`.
 6. Sibling media modules (`manga`, `anime`, `novel`) import each other directly.
 7. Direct Isar database access (`db.dart`) is imported outside `lib/repositories/` and bootstrap.
 8. Any module file in `lib/modules/` exceeds the 1,400-line ceiling.
+9. `lib/models/` is recreated, or any app file imports models outside `package:mangayomi_core/models/...` (including filesystem paths into `packages/mangayomi_core/`).
+10. The `mangayomi_core` boundary checker (`packages/mangayomi_core/tool/check_boundary.sh`) fails, i.e. the core package reaches back into the app.

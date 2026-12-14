@@ -14,14 +14,26 @@ List<File> _dartFilesIn(String relativeDir) {
     ..sort((a, b) => a.path.compareTo(b.path));
 }
 
+final _directivePattern = RegExp(
+  r'''^\s*(?:import|export)\s+['"]([^'"]+)['"]''',
+  multiLine: true,
+);
+
+final _corePackagePathPattern = RegExp(r'(^|/)packages/mangayomi_core(/|$)');
+
+/// Posix path that a relative [uri] resolves to from [file].
+String _resolvedTarget(File file, String uri) {
+  return p.posix.normalize(
+    p.posix.join(p.posix.dirname(p.split(file.path).join('/')), uri),
+  );
+}
+
 /// [uri] as imported from [file], with a relative import under lib/ turned
 /// into the package: form the rules are written in, so `../main.dart` is
 /// caught like `package:mangayomi/main.dart`.
 String _packageUri(File file, String uri) {
   if (uri.contains(':')) return uri;
-  final target = p.posix.normalize(
-    p.posix.join(p.posix.dirname(p.split(file.path).join('/')), uri),
-  );
+  final target = _resolvedTarget(file, uri);
   return target.startsWith('lib/')
       ? 'package:mangayomi/${target.substring('lib/'.length)}'
       : uri;
@@ -32,19 +44,35 @@ List<String> _findImportViolations(
   List<String> forbiddenPrefixes,
 ) {
   final violations = <String>[];
-  final importPattern = RegExp(
-    r'''^\s*(?:import|export)\s+['"]([^'"]+)['"]''',
-    multiLine: true,
-  );
-
   for (final file in _dartFilesIn(directory)) {
     final content = file.readAsStringSync();
-    for (final match in importPattern.allMatches(content)) {
+    for (final match in _directivePattern.allMatches(content)) {
       final uri = _packageUri(file, match.group(1)!);
       for (final prefix in forbiddenPrefixes) {
         if (uri.startsWith(prefix)) {
           violations.add('${p.normalize(file.path)} -> $uri');
         }
+      }
+    }
+  }
+  return violations;
+}
+
+List<String> _findCoreReachViolations(String directory) {
+  final violations = <String>[];
+  for (final file in _dartFilesIn(directory)) {
+    final content = file.readAsStringSync();
+    for (final match in _directivePattern.allMatches(content)) {
+      final uri = match.group(1)!;
+      final resolved = uri.contains(':') ? uri : _resolvedTarget(file, uri);
+      final importsAppLocalModels =
+          uri.startsWith('package:mangayomi/models/') ||
+          resolved.startsWith('lib/models/');
+      final reachesCoreFilesystem =
+          _corePackagePathPattern.hasMatch(uri) ||
+          _corePackagePathPattern.hasMatch(resolved);
+      if (importsAppLocalModels || reachesCoreFilesystem) {
+        violations.add('${p.normalize(file.path)} -> $uri');
       }
     }
   }
@@ -89,25 +117,62 @@ void main() {
       );
       expect(
         _packageUri(File('lib/models/chapter.dart'), 'manga.dart'),
-        'package:mangayomi_core/models/manga.dart',
+        'package:mangayomi/models/manga.dart',
       );
     });
 
-    test('Layer 1 (lib/models) never imports higher layers or main.dart', () {
-      final violations = _findImportViolations('lib/models', const [
-        'package:mangayomi/modules/',
-        'package:mangayomi/services/',
-        'package:mangayomi/providers/',
-        'package:mangayomi/main.dart',
-      ]);
+    test('Layer 1 (models) is not recreated inside lib/models', () {
+      final modelsDir = Directory('lib/models');
+      final dartFiles = modelsDir.existsSync()
+          ? modelsDir
+                .listSync(recursive: true)
+                .whereType<File>()
+                .where((f) => f.path.endsWith('.dart'))
+                .map((f) => p.normalize(f.path))
+                .toList()
+          : const <String>[];
+      expect(
+        dartFiles,
+        isEmpty,
+        reason:
+            'lib/models/ must not be recreated: data models live in the mangayomi_core package (packages/mangayomi_core/lib/models/):\n'
+            '${dartFiles.join('\n')}',
+      );
+    });
+
+    test('Model imports go through package:mangayomi_core/models/ and never reach into the core filesystem', () {
+      final violations = [
+        ..._findCoreReachViolations('lib'),
+        ..._findCoreReachViolations('test'),
+      ];
       expect(
         violations,
         isEmpty,
         reason:
-            'lib/models/ must remain pure data structures without importing modules, services, providers, or main.dart:\n'
+            'Models come from package:mangayomi_core/models/...; never import package:mangayomi/models/ or reach into packages/mangayomi_core/ by a relative or filesystem path:\n'
             '${violations.join('\n')}',
       );
     });
+
+    test(
+      'Core package boundary checker passes (core never imports the app)',
+      () {
+        final script = File('packages/mangayomi_core/tool/check_boundary.sh');
+        expect(
+          script.existsSync(),
+          isTrue,
+          reason: 'The mangayomi_core submodule and its tool/check_boundary.sh must be checked out.',
+        );
+        final result = Process.runSync('sh', [script.path]);
+        expect(
+          result.exitCode,
+          0,
+          reason:
+              'packages/mangayomi_core must never import the app (package:mangayomi/) or escape its root:\n'
+              '${result.stdout}${result.stderr}',
+        );
+      },
+    );
 
     test('Layer 1B (lib/utils & lib/core) never imports lib/modules/, lib/router/router.dart, or lib/main.dart', () {
       final utilsViolations = _findImportViolations('lib/utils', const [
@@ -225,7 +290,7 @@ void main() {
 
     test('Direct Isar singleton (lib/repositories/db.dart) is strictly confined to lib/repositories/ and bootstrap', () {
       final violations = [
-        ..._findImportViolations('lib/models', const [
+        ..._findImportViolations('packages/mangayomi_core/lib/models', const [
           'package:mangayomi/repositories/db.dart',
         ]),
         ..._findImportViolations('lib/utils', const [
