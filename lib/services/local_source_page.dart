@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/eval/model/m_pages.dart';
+import 'package:mangayomi_core/eval/model/m_manga.dart';
+import 'package:mangayomi_core/eval/model/m_pages.dart';
 import 'package:mangayomi_core/models/manga.dart';
 
 /// A page of results from the on-device "local" source, which bypasses the

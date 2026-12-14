@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
+import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi/repositories/sync_preference_repository.dart';
 import 'package:mangayomi/modules/more/settings/sync/providers/sync_connection_status_provider.dart';
 import 'package:mangayomi/modules/more/settings/sync/providers/sync_progress_provider.dart';

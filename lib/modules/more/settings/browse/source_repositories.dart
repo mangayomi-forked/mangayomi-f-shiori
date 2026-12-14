@@ -3,7 +3,7 @@ import 'package:shiori/shiori.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
+import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/models/source.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_manga.dart';
+import 'package:mangayomi_core/eval/model/m_manga.dart';
 import 'package:mangayomi_core/models/changed.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/history.dart';

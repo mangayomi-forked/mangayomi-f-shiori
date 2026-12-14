@@ -11,7 +11,7 @@ import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:mangayomi/services/external_browser.dart';
 import 'package:mangayomi/services/background_work/background_work.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
+import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/providers/blend_level_state_provider.dart';
 import 'package:mangayomi/providers/flex_scheme_color_state_provider.dart';

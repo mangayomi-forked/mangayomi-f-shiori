@@ -1,4 +1,4 @@
-import 'package:mangayomi/eval/model/m_chapter.dart';
+import 'package:mangayomi_core/eval/model/m_chapter.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
 

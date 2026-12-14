@@ -1,6 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
+import 'package:mangayomi_core/eval/model/source_preference.dart';
 import 'package:mangayomi_core/models/category.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/custom_button.dart';

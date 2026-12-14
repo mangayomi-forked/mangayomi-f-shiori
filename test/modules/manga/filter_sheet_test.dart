@@ -1,7 +1,7 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/eval/model/filter.dart';
+import 'package:mangayomi_core/eval/model/filter.dart';
 import 'package:mangayomi/modules/manga/home/widget/filter_widget.dart';
 import 'package:shiori/shiori.dart';
 

@@ -3,12 +3,12 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:http_interceptor/http_interceptor.dart';
-import 'package:mangayomi/eval/http_response_extensions.dart';
-import 'package:mangayomi/eval/model/filter.dart';
-import 'package:mangayomi/eval/model/m_chapter.dart';
-import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/eval/model/m_pages.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
+import 'package:mangayomi_core/eval/http_response_extensions.dart';
+import 'package:mangayomi_core/eval/model/filter.dart';
+import 'package:mangayomi_core/eval/model/m_chapter.dart';
+import 'package:mangayomi_core/eval/model/m_manga.dart';
+import 'package:mangayomi_core/eval/model/m_pages.dart';
+import 'package:mangayomi_core/eval/model/source_preference.dart';
 import 'package:mangayomi_core/models/page.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi_core/models/video.dart';

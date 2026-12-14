@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:archive/archive_io.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
+import 'package:mangayomi_core/eval/model/source_preference.dart';
 import 'package:mangayomi_core/models/backup_password_fallback.dart';
 import 'package:mangayomi_core/models/category.dart';
 import 'package:mangayomi_core/models/changed.dart';

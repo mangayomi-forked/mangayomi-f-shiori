@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/eval/javascript/service.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
+import 'package:mangayomi_core/eval/javascript/service.dart';
+import 'package:mangayomi_core/eval/model/source_preference.dart';
 import 'package:mangayomi/main.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';

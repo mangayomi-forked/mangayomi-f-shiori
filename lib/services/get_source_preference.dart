@@ -1,5 +1,5 @@
-import 'package:mangayomi/eval/lib.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
+import 'package:mangayomi_core/eval/lib.dart';
+import 'package:mangayomi_core/eval/model/source_preference.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/services/source_code_errors.dart';
 

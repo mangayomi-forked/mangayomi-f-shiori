@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:mangayomi/src/rust/api/epub.dart';
 import 'package:html/parser.dart';
-import 'package:mangayomi/eval/lib.dart';
+import 'package:mangayomi_core/eval/lib.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi/services/local_folders.dart';
 import 'package:mangayomi/providers/browse_state_provider.dart';

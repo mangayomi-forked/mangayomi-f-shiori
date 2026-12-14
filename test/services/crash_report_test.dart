@@ -367,7 +367,7 @@ void main() {
         isExtensionFailure(
           'Bad state: no element',
           source: 'FlutterError',
-          stack: '#0 package:mangayomi/eval/javascript/service.dart:10',
+          stack: '#0 package:mangayomi_core/eval/javascript/service.dart:10',
         ),
         true,
       );

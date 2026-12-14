@@ -1,13 +1,13 @@
 import 'dart:convert';
 
 import 'package:flutter_qjs/flutter_qjs.dart';
-import 'package:mangayomi/eval/lnreader/http.dart';
-import 'package:mangayomi/eval/lnreader/m_plugin.dart';
-import 'package:mangayomi/eval/model/filter.dart';
-import 'package:mangayomi/eval/model/m_chapter.dart';
-import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/eval/model/m_pages.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
+import 'package:mangayomi_core/eval/lnreader/http.dart';
+import 'package:mangayomi_core/eval/lnreader/m_plugin.dart';
+import 'package:mangayomi_core/eval/model/filter.dart';
+import 'package:mangayomi_core/eval/model/m_chapter.dart';
+import 'package:mangayomi_core/eval/model/m_manga.dart';
+import 'package:mangayomi_core/eval/model/m_pages.dart';
+import 'package:mangayomi_core/eval/model/source_preference.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/page.dart';
 import 'package:mangayomi_core/models/source.dart';

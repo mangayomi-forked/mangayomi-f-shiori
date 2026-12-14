@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
+import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/models/oauth.dart';
 import 'package:mangayomi/providers/track_providers.dart';
 import 'package:mangayomi/utils/localized_message.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/eval/model/filter.dart';
+import 'package:mangayomi_core/eval/model/filter.dart';
 
 CheckBoxFilter _checkBox(String name) => CheckBoxFilter(null, name, name, null);
 TriStateFilter _triState(String name) => TriStateFilter(null, name, name, null);

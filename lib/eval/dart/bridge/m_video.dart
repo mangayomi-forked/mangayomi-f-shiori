@@ -1,5 +1,5 @@
 import 'package:d4rt/d4rt.dart';
-import 'package:mangayomi/eval/dart/bridge/bridge_cast.dart';
+import 'package:mangayomi_core/eval/dart/bridge/bridge_cast.dart';
 import 'package:mangayomi_core/models/video.dart';
 
 class MVideoBridge {

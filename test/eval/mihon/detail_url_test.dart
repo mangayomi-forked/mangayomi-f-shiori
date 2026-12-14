@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:http_interceptor/http_interceptor.dart';
-import 'package:mangayomi/eval/mihon/service.dart';
+import 'package:mangayomi_core/eval/mihon/service.dart';
 import 'package:mangayomi_core/models/source.dart';
 
 // Exercise the real detail/chapters RPC mapping without cookies, a database,

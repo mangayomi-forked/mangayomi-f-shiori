@@ -4,7 +4,7 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:mangayomi/eval/lib.dart';
+import 'package:mangayomi_core/eval/lib.dart';
 import 'package:mangayomi/repositories/db.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/providers/storage_provider.dart';

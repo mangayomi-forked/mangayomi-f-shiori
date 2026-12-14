@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:archive/archive_io.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mangayomi/services/background_work/background_work.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
+import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/backup_decoder.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/backup_format.dart';

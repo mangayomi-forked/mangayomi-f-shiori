@@ -13,7 +13,7 @@ import 'package:mangayomi/src/rust/api/epub.dart';
 import 'package:mangayomi/utils/extensions/others.dart';
 import 'package:mangayomi/utils/localized_message.dart';
 import 'package:path/path.dart' as p; // For manipulating file system paths
-import 'package:mangayomi/eval/model/m_bridge.dart';
+import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/models/manga.dart'; // Has Manga model and ItemType enum
 import 'package:mangayomi_core/models/chapter.dart'; // Has Chapter model with archivePath
 import 'package:mangayomi/repositories/chapter_repository.dart';
