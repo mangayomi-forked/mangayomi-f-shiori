@@ -1,5 +1,5 @@
 import 'package:flutter_qjs/flutter_qjs.dart';
-import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/services/extension_preferences_service.dart';
 
 class JsPreferences {

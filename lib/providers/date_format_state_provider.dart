@@ -1,4 +1,4 @@
-import 'package:mangayomi/models/settings.dart';
+import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'date_format_state_provider.g.dart';

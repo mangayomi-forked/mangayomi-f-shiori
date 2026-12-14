@@ -8,10 +8,10 @@ import 'package:mangayomi/eval/model/m_chapter.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
 import 'package:mangayomi/eval/model/m_pages.dart';
 import 'package:mangayomi/eval/model/source_preference.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/page.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/models/video.dart';
+import 'package:mangayomi_core/models/manga.dart';
+import 'package:mangayomi_core/models/page.dart';
+import 'package:mangayomi_core/models/source.dart';
+import 'package:mangayomi_core/models/video.dart';
 import 'package:mangayomi/repositories/source_preference_repository.dart';
 
 import '../interface.dart';

@@ -2,7 +2,7 @@ import 'package:d4rt/d4rt.dart';
 import 'package:mangayomi/eval/dart/bridge/bridge_cast.dart';
 import 'package:mangayomi/eval/model/m_chapter.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi_core/models/manga.dart';
 
 class MMangaBridge {
   final mMangaBridgedClass = BridgedClass(

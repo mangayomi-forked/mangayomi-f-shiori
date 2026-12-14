@@ -9,15 +9,15 @@ import 'package:mangayomi/eval/model/m_chapter.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
 import 'package:mangayomi/eval/model/m_pages.dart';
 import 'package:mangayomi/eval/model/source_preference.dart';
-import 'package:mangayomi/models/page.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/models/video.dart';
+import 'package:mangayomi_core/models/page.dart';
+import 'package:mangayomi_core/models/source.dart';
+import 'package:mangayomi_core/models/video.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:mangayomi/services/http/cf_proxy_store.dart';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/utils/constant.dart';
 
-import '../../models/manga.dart';
+import 'package:mangayomi_core/models/manga.dart';
 import '../interface.dart';
 import 'models.dart';
 

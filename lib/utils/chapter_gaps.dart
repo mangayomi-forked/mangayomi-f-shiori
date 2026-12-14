@@ -1,4 +1,4 @@
-import 'package:mangayomi/models/chapter.dart';
+import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi/utils/chapter_recognition.dart';
 
 /// A run of whole chapter numbers with none of them in the series:
