@@ -36,7 +36,9 @@ mixin MainScreenLifecycleMixin<T extends ConsumerStatefulWidget>
 
     final syncPrefs = ref.read(synchingProvider(syncId: 1));
     final freq = syncPrefs.autoSyncFrequency;
-    if (syncPrefs.syncOn && freq > 0 && syncPrefs.isConnected) {
+    if (syncPrefs.syncOn &&
+        freq > 0 &&
+        (syncPrefs.authToken?.isNotEmpty ?? false)) {
       _syncTimer = Timer.periodic(Duration(seconds: freq), _onSyncTimerTick);
     }
   }

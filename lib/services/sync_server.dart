@@ -462,7 +462,8 @@ Future<void> autoSyncIfDue(dynamic ref, {int syncId = 1}) async {
 
   final syncPrefs = ref.read(synchingProvider(syncId: syncId));
   if (!syncPrefs.syncOn) return;
-  if (!syncPrefs.isConnected) return;
+  final authToken = syncPrefs.authToken;
+  if (authToken == null || authToken.isEmpty) return;
 
   final autoSyncFrequency = syncPrefs.autoSyncFrequency;
   if (autoSyncFrequency <= 0) return;

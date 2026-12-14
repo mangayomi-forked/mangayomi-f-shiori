@@ -158,7 +158,9 @@ Future<void> _uploadToSyncServerIfConnected(
 ) async {
   try {
     final syncPreference = ref.read(synchingProvider(syncId: 1));
-    final connected = syncPreference.isConnected;
+    final connected =
+        (syncPreference.authToken?.isNotEmpty ?? false) &&
+        (syncPreference.server?.isNotEmpty ?? false);
     if (!connected) return;
     botToast(l10n.restore_sync_uploading);
     // silent: true suppresses startSync's own generic "Starting/Finished"

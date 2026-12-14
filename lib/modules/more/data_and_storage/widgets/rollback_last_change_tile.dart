@@ -66,7 +66,9 @@ Future<void> offerLibraryRollback(
 
   bool? syncAfterRestore;
   final syncPreference = ref.read(synchingProvider(syncId: 1));
-  final hasServer = syncPreference.isConnected;
+  final hasServer =
+      (syncPreference.authToken?.isNotEmpty ?? false) &&
+      (syncPreference.server?.isNotEmpty ?? false);
   if (hasServer) {
     syncAfterRestore = await confirmSyncAfterRestore(
       context,

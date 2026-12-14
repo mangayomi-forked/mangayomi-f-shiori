@@ -48,10 +48,9 @@ class SyncScreen extends ConsumerWidget {
             SyncPreference syncPreference = snapshot.data?.isNotEmpty ?? false
                 ? snapshot.data?.first ?? SyncPreference()
                 : SyncPreference();
-            final bool isLogged = syncPreference.isConnected;
-            final bool withHost =
-                syncPreference.hostFingerprint != null ||
-                syncPreference.server == SyncPreference.thisDeviceHost;
+            final bool isLogged =
+                (syncPreference.server?.isNotEmpty ?? false) &&
+                (syncPreference.authToken?.isNotEmpty ?? false);
             final connectionStatus = ref.watch(
               syncConnectionStateProvider(syncId: 1),
             );
@@ -71,21 +70,12 @@ class SyncScreen extends ConsumerWidget {
                 ShioriSettingsGroup(
                   title: l10n.services,
                   children: [
-                    if (!withHost)
-                      SyncListile(
-                        onTap: () =>
-                            _showDialogLogin(context, ref, syncPreference),
-                        id: 1,
-                        preference: syncPreference,
-                      ),
-                    ShioriSettingRow(
-                      icon: Symbols.devices_rounded,
-                      title: l10n.device_sync,
-                      subtitle: withHost
-                          ? syncTargetLabel(context, syncPreference)
-                          : l10n.device_sync_summary,
-                      trailing: const Icon(Symbols.chevron_forward_rounded),
-                      onTap: () => context.push('/deviceSync'),
+                    SyncListile(
+                      onTap: () =>
+                          _showDialogLogin(context, ref, syncPreference),
+                      id: 1,
+                      preference: syncPreference,
+                    ),
                     ),
                     if (isLogged)
                       _connectionStatusTile(context, ref, connectionStatus),
