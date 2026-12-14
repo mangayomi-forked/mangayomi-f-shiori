@@ -1,4 +1,4 @@
-import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/repositories/download_repository.dart';
 import 'package:mangayomi/repositories/history_repository.dart';

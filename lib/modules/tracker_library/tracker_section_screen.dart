@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/models/track_search.dart';
+import 'package:mangayomi_core/models/track.dart';
+import 'package:mangayomi_core/models/track_search.dart';
 import 'package:mangayomi/modules/tracker_library/tracker_library_card.dart';
 import 'package:mangayomi/modules/tracker_library/tracker_library_section.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';

@@ -11,7 +11,7 @@ import 'package:mangayomi/eval/lib.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
 import 'package:mangayomi/eval/model/m_pages.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
-import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/modules/manga/home/widget/filter_widget.dart';
 import 'package:mangayomi/modules/browse/extension/widgets/extension_code_selection_toolbar.dart';
 import 'package:mangayomi/modules/more/settings/appearance/providers/app_font_family.dart';

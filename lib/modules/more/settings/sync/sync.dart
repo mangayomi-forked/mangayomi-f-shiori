@@ -8,9 +8,7 @@ import 'package:mangayomi/modules/more/settings/sync/providers/sync_connection_s
 import 'package:mangayomi/modules/more/settings/sync/providers/sync_progress_provider.dart';
 import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
 import 'package:mangayomi/utils/date.dart';
-import 'package:go_router/go_router.dart';
-import 'package:mangayomi/models/sync_preference.dart';
-import 'package:mangayomi/modules/more/settings/sync/device_sync/join_host.dart';
+import 'package:mangayomi_core/models/sync_preference.dart';
 import 'package:mangayomi/modules/more/settings/sync/widgets/sync_listile.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/sync_server.dart';

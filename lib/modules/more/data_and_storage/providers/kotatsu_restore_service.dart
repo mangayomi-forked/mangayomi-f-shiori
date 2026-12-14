@@ -1,7 +1,7 @@
 import 'package:archive/archive.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/category.dart';
-import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi_core/models/category.dart';
+import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/kotatsu_backup.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/restore_invalidation.dart';
 import 'package:mangayomi/repositories/category_repository.dart';

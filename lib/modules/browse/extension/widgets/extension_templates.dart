@@ -1,4 +1,4 @@
-import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi_core/models/source.dart';
 
 /// Dart template used when generating a new local Dart extension.
 const dartExtensionTemplate = r'''
