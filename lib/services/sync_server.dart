@@ -29,10 +29,6 @@ import 'package:mangayomi/services/sync/sync_api_client.dart';
 import 'package:mangayomi/services/sync/sync_change_collector.dart';
 import 'package:mangayomi/services/sync/sync_entity_applier.dart';
 import 'package:mangayomi/services/sync/sync_transport.dart';
-import 'package:mangayomi/services/sync_host/sync_host_providers.dart';
-import 'package:mangayomi/services/sync_host/sync_secrets.dart';
-import 'package:mangayomi/models/sync_preference.dart';
-import 'package:mangayomi/src/rust/api/sync_host.dart';
 import 'package:mangayomi/utils/client_id.dart';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -417,29 +413,6 @@ class SyncServer extends _$SyncServer {
   List<UnsentSyncRow> _unsent = const [];
 
   Future<SyncTransport> _openTransport() async {
-    final prefs = ref.read(synchingProvider(syncId: syncId));
-    if (prefs.server == SyncPreference.thisDeviceHost) {
-      return LocalSyncTransport(await ref.read(syncHostEngineProvider.future));
-    }
-    final hostFingerprint = prefs.hostFingerprint;
-    if (hostFingerprint != null && prefs.peerAddresses.isNotEmpty) {
-      final identity = await SyncSecrets().identity();
-      return PeerSyncTransport.trying(
-        prefs.peerAddresses,
-        (address) => SyncPeerClient(
-          identity: identity,
-          baseUrl: address,
-          hostFingerprint: hostFingerprint,
-          timeoutSeconds: 120,
-        ),
-        onReached: (address) {
-          if (!ref.mounted) return;
-          ref
-              .read(synchingProvider(syncId: syncId).notifier)
-              .rememberHostAddress(address);
-        },
-      );
-    }
     return HttpSyncTransport(_apiClient, _getServer(), _getAccessToken());
   }
 
