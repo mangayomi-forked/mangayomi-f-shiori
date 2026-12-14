@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/models/settings.dart';
+import 'package:mangayomi_core/models/settings.dart';
 import 'package:shiori/shiori.dart';
 
 /// The glyph of a reading mode: a page, and the way it turns.

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi_core/models/manga.dart';
+import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/modules/manga/widgets/manga_image_card_widget.dart';
 
 class MangaHomeImageCard extends ConsumerStatefulWidget {

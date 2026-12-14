@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:mangayomi/modules/widgets/entry_badge_chip.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/models/settings.dart';
+import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';

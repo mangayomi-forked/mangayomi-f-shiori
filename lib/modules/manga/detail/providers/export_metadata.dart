@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/utils/downloaded_page_file.dart';
 import 'package:path/path.dart' as p;

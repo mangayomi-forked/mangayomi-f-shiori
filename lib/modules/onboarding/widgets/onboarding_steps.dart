@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
+import 'package:mangayomi_core/models/manga.dart';
+import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/onboarding/widgets/onboarding_controls.dart';
 import 'package:mangayomi/modules/onboarding/widgets/onboarding_local_folder_section.dart';
 import 'package:mangayomi/modules/onboarding/widgets/onboarding_nav_preview.dart';

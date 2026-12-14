@@ -1,4 +1,4 @@
-import 'package:mangayomi/models/update.dart';
+import 'package:mangayomi_core/models/update.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
