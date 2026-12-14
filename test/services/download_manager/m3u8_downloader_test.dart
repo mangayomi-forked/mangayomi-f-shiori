@@ -4,7 +4,7 @@ import 'dart:isolate';
 
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/services/download_manager/download_isolate_pool.dart';
 import 'package:mangayomi/services/download_manager/m3u8/models/ts_info.dart';
 import 'package:flutter_test/flutter_test.dart';

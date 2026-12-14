@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/update.dart';
+import 'package:mangayomi_core/models/update.dart';
 import 'package:mangayomi/modules/updates/widgets/series_updates.dart';
 
 Update _u(int id, int at) =>

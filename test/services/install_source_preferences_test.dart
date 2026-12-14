@@ -5,7 +5,7 @@ import 'package:isar_community/isar.dart';
 import 'package:mangayomi/eval/javascript/service.dart';
 import 'package:mangayomi/eval/model/source_preference.dart';
 import 'package:mangayomi/main.dart';
-import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
 
 /// #1064: Asura Scans and MangaDex could not be installed. The spinner ran,

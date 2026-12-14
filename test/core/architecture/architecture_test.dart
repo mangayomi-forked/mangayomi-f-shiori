@@ -89,7 +89,7 @@ void main() {
       );
       expect(
         _packageUri(File('lib/models/chapter.dart'), 'manga.dart'),
-        'package:mangayomi/models/manga.dart',
+        'package:mangayomi_core/models/manga.dart',
       );
     });
 
