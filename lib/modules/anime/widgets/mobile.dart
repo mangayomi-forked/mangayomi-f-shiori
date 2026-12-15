@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/modules/anime/widgets/seek_indicator_text.dart';
+import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/modules/anime/providers/anime_player_controller_provider.dart';
 import 'package:mangayomi/modules/anime/utils/temporary_playback_speed.dart';
 import 'package:mangayomi/modules/anime/widgets/custom_seekbar.dart';
@@ -87,6 +88,8 @@ class _MobileControllerWidgetState
   Timer? _volumeTimer;
   // The default event stream in package:volume_controller is buggy.
   bool _volumeInterceptEventStream = false;
+  /// Whether the missing system mixer was already reported to the viewer.
+  bool _volumeUnavailableReported = false;
 
   Offset _dragInitialDelta =
       Offset.zero; // Initial position for horizontal drag
@@ -363,7 +366,7 @@ class _MobileControllerWidgetState
             ? settingsRepository.current.playerVolume
             : null;
         if (remembered != null) {
-          _volumeController.setVolume(remembered.clamp(0.0, 1.0));
+          if (!await _setSystemVolume(remembered.clamp(0.0, 1.0))) return;
         }
         _volumeValue.value = await _volumeController.getVolume();
         _volumeController.addListener((value) {
@@ -401,10 +404,25 @@ class _MobileControllerWidgetState
     });
   }
 
-  Future<void> setVolume(double value) async {
+  /// Applies [value] to the system mixer, or reports why it could not be set
+  /// once. Returns whether the mixer accepted the value.
+  Future<bool> _setSystemVolume(double value) async {
     try {
-      _volumeController.setVolume(value);
-    } catch (_) {}
+      await _volumeController.setVolume(value);
+      return true;
+    } catch (_) {
+      // No system mixer: the platform reports it, so do not paint a volume
+      // change that never happened.
+      if (!_volumeUnavailableReported && mounted) {
+        _volumeUnavailableReported = true;
+        botToast(context.l10n.system_volume_unavailable);
+      }
+      return false;
+    }
+  }
+
+  Future<void> setVolume(double value) async {
+    if (!await _setSystemVolume(value)) return;
     _volumeValue.value = value;
     _volumeIndicator.value = true;
     _volumeInterceptEventStream = true;
