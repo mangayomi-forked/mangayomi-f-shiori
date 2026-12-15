@@ -1,51 +1,108 @@
 name: Build & Release
 
+# Every platform this fork can build without paying for a certificate:
+# Android and Windows are signed with the fork's own key or not at all, and the
+# iOS build is deliberately unsigned so a sideloading tool can sign it with the
+# user's own Apple ID.
 on:
   push:
-    tags:
-      - v*
+    branches: [shiori]
+    tags: [v*]
+    paths-ignore:
+      - '**.md'
+  # A manual run builds without touching a tag or a release, so the tag is only
+  # ever cut after the whole pipeline has passed on the same commit.
+  workflow_dispatch:
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref_name }}
-  cancel-in-progress: true
-
-env:
-  ZSIGN_VERSION: "0.7"
+# No concurrency group: a fix must be able to report beside the run still
+# working through the slow platforms. Two attempts cannot race for a release,
+# because the publishing step refuses when its commit is no longer the head.
 
 jobs:
-  build-and-release-android-apks:
-    permissions:
-      contents: write
+  # The name every artifact is built under: the pushed tag, or the version in
+  # pubspec.yaml when the run is started by hand.
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      skip: ${{ steps.tag.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            echo "tag=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+            echo "skip=false" >> $GITHUB_OUTPUT
+          else
+            echo "tag=v$V" >> $GITHUB_OUTPUT
+            # A push only builds when that version has no release yet, so
+            # ordinary work costs nothing.
+            if [ "${{ github.event_name }}" = "push" ] &&
+               gh api "repos/${{ github.repository }}/releases/tags/v$V" >/dev/null 2>&1; then
+              echo "skip=true" >> $GITHUB_OUTPUT
+            else
+              echo "skip=false" >> $GITHUB_OUTPUT
+            fi
+          fi
+  # Both Android flavours in one job: the TV build is the same app with the
+  # launcher icons replaced. A second cold job cost 16m17s for the phone and
+  # 20m58s for TV, mostly warming the same Gradle cache twice.
+  build-android-apks:
+    needs: version
+    if: needs.version.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: checkout branch
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v5
         with:
-          persist-credentials: false
+          submodules: recursive
 
       - name: setup flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+          cache: true
+          pub-cache: true
 
       - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: stable
+        uses: dtolnay/rust-toolchain@stable
 
-      - name: Setup Java toolchain (Only Android target)
-        uses: actions/setup-java@v4.9.1
+      - name: Setup Java toolchain
+        uses: actions/setup-java@v6
         with:
           distribution: "temurin"
           java-version: "17"
         env:
           JAVA_OPTS: "-Xmx4096m -XX:MaxMetaspaceSize=512m"
 
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
       - name: Setup Gradle properties for CI
         run: |
           echo "org.gradle.jvmargs=-Xmx4096M -XX:MaxMetaspaceSize=512m -XX:+UseG1GC" >> android/gradle.properties
           echo "org.gradle.parallel=true" >> android/gradle.properties
           echo "org.gradle.daemon=false" >> android/gradle.properties
+
+      - name: Setup cmake
+        uses: jwlawson/actions-setup-cmake@v2
+        with:
+          cmake-version: "3.18.1"
+
+      # gha-setup-ninja has no release that runs on node24, and the runner image
+      # already carries ninja, so this only guarantees the binary is present.
+      - name: Setup ninja
+        run: command -v ninja >/dev/null || sudo apt-get install -y ninja-build
 
       - name: Setup Android keystore
         run: |
@@ -57,64 +114,29 @@ jobs:
 
       - name: build android apks (split per ABI)
         run: |
+          # AGP 9 resolves the NDK from android.ndkVersion and ignores
+          # ANDROID_NDK_HOME, but logs a line per module while it does; unset it.
+          unset ANDROID_NDK_HOME
           export GRADLE_OPTS="-Xmx4096m -XX:MaxMetaspaceSize=512m -XX:+UseG1GC"
           flutter build apk --release --split-per-abi --verbose
           cd build/app/outputs/flutter-apk
-          mv app-arm64-v8a-release.apk Mangayomi-${{ github.ref_name }}-android-arm64-v8a.apk
-          mv app-armeabi-v7a-release.apk Mangayomi-${{ github.ref_name }}-android-armeabi-v7a.apk
-          mv app-x86_64-release.apk Mangayomi-${{ github.ref_name }}-android-x86_64.apk
+          mv app-arm64-v8a-release.apk mangayomi-shiori-${{ needs.version.outputs.tag }}-android-arm64-v8a.apk
+          mv app-armeabi-v7a-release.apk mangayomi-shiori-${{ needs.version.outputs.tag }}-android-armeabi-v7a.apk
+          mv app-x86_64-release.apk mangayomi-shiori-${{ needs.version.outputs.tag }}-android-x86_64.apk
+          # The TV build writes these same paths, so this set is moved aside.
+          mkdir -p "$GITHUB_WORKSPACE/build/android-phone"
+          cp mangayomi-shiori-*.apk "$GITHUB_WORKSPACE/build/android-phone/"
 
       - name: upload artifact android apks
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7
         with:
-          name: Mangayomi-${{ github.ref_name }}-android
-          path: "build/app/outputs/flutter-apk/Mangayomi-*.apk"
+          name: mangayomi-shiori-${{ needs.version.outputs.tag }}-android
+          path: "build/android-phone/mangayomi-shiori-*.apk"
+          if-no-files-found: error
 
-  # Dedicated Android TV build: same app, but with TV branding swapped in (a
-  # TV launcher icon + banner). Fire TV shows the square launcher icon for
-  # sideloaded apps and doesn't reliably honour the `-television` resource
-  # qualifier, so the icon is overwritten directly here rather than via a
-  # qualifier. Produces separate Mangayomi-<tag>-android-tv-*.apk artifacts.
-  build-and-release-android-tv:
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    steps:
-      - name: checkout branch
-        uses: actions/checkout@v4.4.0
-        with:
-          persist-credentials: false
-
-      - name: setup flutter
-        uses: subosito/flutter-action@v2.23.0
-        with:
-          channel: "stable"
-
-      - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: stable
-
-      - name: Setup Java toolchain (Only Android target)
-        uses: actions/setup-java@v4.9.1
-        with:
-          distribution: "temurin"
-          java-version: "17"
-        env:
-          JAVA_OPTS: "-Xmx4096m -XX:MaxMetaspaceSize=512m"
-
-      - name: Setup Gradle properties for CI
-        run: |
-          echo "org.gradle.jvmargs=-Xmx4096M -XX:MaxMetaspaceSize=512m -XX:+UseG1GC" >> android/gradle.properties
-          echo "org.gradle.parallel=true" >> android/gradle.properties
-          echo "org.gradle.daemon=false" >> android/gradle.properties
-
-      - name: Install the CLI tool
-        run: cargo install 'flutter_rust_bridge_codegen'
-
-      # Overwrite the default launcher icon (and banner) with the TV variants
-      # from android/tv_res before building. The leanback banner is declared in
-      # the manifest by the Android TV support work.
+      # Fire TV shows the square launcher icon for sideloaded apps and does not
+      # reliably honour the `-television` resource qualifier, so the TV branding is
+      # written over the default icons rather than selected by a qualifier.
       - name: Apply TV branding
         run: |
           for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
@@ -124,220 +146,201 @@ jobs:
           cp -f android/tv_res/drawable-xhdpi/tv_banner.png \
                 android/app/src/main/res/drawable-xhdpi/tv_banner.png || true
 
-      - name: Setup Android keystore
+      - name: build android tv apks (split per ABI)
         run: |
-          echo "${{ secrets.SIGNING_KEY_STORE_BASE64 }}" | base64 -di > android/app/upload-keystore.jks
-          echo "${{ secrets.SIGNING_KEY_PROPERTIES }}" > android/key.properties
+          # AGP 9 resolves the NDK from android.ndkVersion and ignores
+          # ANDROID_NDK_HOME, but logs a line per module while it does; unset it.
+          unset ANDROID_NDK_HOME
+          export GRADLE_OPTS="-Xmx4096m -XX:MaxMetaspaceSize=512m -XX:+UseG1GC"
+          flutter build apk --release --split-per-abi --verbose
+          cd build/app/outputs/flutter-apk
+          mv app-arm64-v8a-release.apk mangayomi-shiori-${{ needs.version.outputs.tag }}-android-tv-arm64-v8a.apk
+          mv app-armeabi-v7a-release.apk mangayomi-shiori-${{ needs.version.outputs.tag }}-android-tv-armeabi-v7a.apk
+          mv app-x86_64-release.apk mangayomi-shiori-${{ needs.version.outputs.tag }}-android-tv-x86_64.apk
+
+      - name: upload artifact android tv apks
+        uses: actions/upload-artifact@v7
+        with:
+          name: mangayomi-shiori-${{ needs.version.outputs.tag }}-android-tv
+          path: "build/app/outputs/flutter-apk/mangayomi-shiori-*android-tv*.apk"
+          if-no-files-found: error
+
+  # Unsigned on purpose: an .ipa only needs a signature to install from the App
+  # Store. A sideloading tool signs this one on the device with the user's own
+  # Apple ID, so no certificate is needed here.
+  build-ios-ipa:
+    needs: version
+    if: needs.version.outputs.skip != 'true'
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          cache: true
+          pub-cache: true
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,x86_64-apple-ios
 
       - name: flutter pub get
         run: flutter pub get
 
-      - name: build android tv apks (split per ABI)
-        run: |
-          export GRADLE_OPTS="-Xmx4096m -XX:MaxMetaspaceSize=512m -XX:+UseG1GC"
-          flutter build apk --release --split-per-abi --verbose
-          cd build/app/outputs/flutter-apk
-          mv app-arm64-v8a-release.apk Mangayomi-${{ github.ref_name }}-android-tv-arm64-v8a.apk
-          mv app-armeabi-v7a-release.apk Mangayomi-${{ github.ref_name }}-android-tv-armeabi-v7a.apk
-          mv app-x86_64-release.apk Mangayomi-${{ github.ref_name }}-android-tv-x86_64.apk
-
-      - name: upload artifact android tv apks
-        uses: actions/upload-artifact@v4.6.2
-        with:
-          name: Mangayomi-${{ github.ref_name }}-android-tv
-          path: "build/app/outputs/flutter-apk/Mangayomi-*android-tv*.apk"
-
-  build-and-release-ios-ipa:
-    permissions:
-      contents: write
-    runs-on: macos-26
-    env:
-      # Rust 1.100 makes Xcode 26.6's linker crash on the release build
-      # (Segmentation fault: 11); 1.99.1 links. Cargokit builds with this
-      # one too. Move up once a newer Rust or Xcode links again.
-      CARGOKIT_TOOLCHAIN: "1.99.1"
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4.4.0
-        with:
-          persist-credentials: false
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2.23.0
-        with:
-          channel: "stable"
-          architecture: x64
-
-      - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: ${{ env.CARGOKIT_TOOLCHAIN }}
-          targets: aarch64-apple-ios,x86_64-apple-ios
-
-      - name: Setup Rust cache
-        uses: Swatinem/rust-cache@v2.9.3
-        with:
-          workspaces: rust
-          cache-on-failure: true
-
-      - name: Print Xcode version
-        run: xcodebuild -version
-
-      - name: Flutter pub get
-        run: flutter pub get
-
-      - name: Setup signing environment
-        env:
-          P12_BASE64: ${{ secrets.P12_CERTIFICATE }}
-          PROVISIONING_PROFILE_BASE64: ${{ secrets.PROVISIONING_PROFILE }}
-        run: |
-          echo "$P12_BASE64" | base64 -d > certificate.p12
-          echo "$PROVISIONING_PROFILE_BASE64" | base64 -d > profile.mobileprovision
-          curl -L -o zsign.zip "https://github.com/zhlynn/zsign/releases/download/v${{ env.ZSIGN_VERSION }}/zsign-v${{ env.ZSIGN_VERSION }}-macos-x64.zip"
-          unzip zsign.zip
-          chmod +x zsign || chmod +x zsign-*
-
-      - name: Build iOS
-        env:
-          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+      - name: build ios without code signing
         run: |
           flutter build ios --release --no-codesign
           mkdir -p build/ios/iphoneos/Payload
           mv build/ios/iphoneos/Runner.app build/ios/iphoneos/Payload/
-          ./zsign -f -k ./certificate.p12 -p "$P12_PASSWORD" -m ./profile.mobileprovision ./build/ios/iphoneos/Payload/Runner.app
           cd build/ios/iphoneos
-          zip -r Mangayomi-${{ github.ref_name }}-ios.ipa Payload
+          zip -qry mangayomi-shiori-${{ needs.version.outputs.tag }}-ios.ipa Payload
 
-      - name: Upload artifact iOS IPA
-        uses: actions/upload-artifact@v4.6.2
+      - name: upload artifact ios ipa
+        uses: actions/upload-artifact@v7
         with:
-          name: Mangayomi-${{ github.ref_name }}-ios
-          path: "build/ios/iphoneos/Mangayomi-*.ipa"
+          name: mangayomi-shiori-${{ needs.version.outputs.tag }}-ios
+          path: "build/ios/iphoneos/mangayomi-shiori-*.ipa"
+          if-no-files-found: error
 
-  build-and-release-macos-dmg:
-    permissions:
-      contents: write
+  build-macos-dmg:
+    needs: version
+    if: needs.version.outputs.skip != 'true'
     runs-on: macos-latest
     steps:
       - name: checkout branch
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v5
         with:
-          persist-credentials: false
+          submodules: recursive
 
       - name: setup flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+          cache: true
+          pub-cache: true
 
       - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: stable
+        uses: dtolnay/rust-toolchain@stable
 
       - name: flutter pub get
         run: flutter pub get
 
       - name: build macos
         run: |
-          cd macos
-          pod update
-          cd ..
           flutter build macos --release --verbose
           brew install create-dmg
-          create-dmg --volname Mangayomi-${{ github.ref_name }}-macos --window-pos 200 120 --window-size 800 450 --icon-size 100 --app-drop-link 600 185 Mangayomi-${{ github.ref_name }}-macos.dmg build/macos/Build/Products/Release/Mangayomi.app
+          create-dmg --volname mangayomi-shiori-${{ needs.version.outputs.tag }}-macos --window-pos 200 120 --window-size 800 450 --icon-size 100 --app-drop-link 600 185 mangayomi-shiori-${{ needs.version.outputs.tag }}-macos.dmg "build/macos/Build/Products/Release/mangayomi-shiori.app"
 
       - name: upload artifact macos dmg
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7
         with:
-          name: Mangayomi-${{ github.ref_name }}-macos
-          path: "/Users/runner/work/mangayomi/mangayomi/*.dmg"
+          name: mangayomi-shiori-${{ needs.version.outputs.tag }}-macos
+          # Relative: the runner's workspace is named after this repository, not
+          # after the one this workflow came from.
+          path: "*.dmg"
+          if-no-files-found: error
 
-  build-and-release-windows-exe_zip:
-    permissions:
-      contents: write
+  build-windows-exe_zip:
+    needs: version
+    if: needs.version.outputs.skip != 'true'
     runs-on: windows-latest
     steps:
       - name: checkout branch
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v5
         with:
-          persist-credentials: false
+          submodules: recursive
+
+      # The Flutter setup script extracts the SDK with unzip, which the Windows
+      # image does not always carry; without it the step dies with exit 127
+      # before anything is built.
+      - name: Ensure unzip
+        shell: pwsh
+        run: |
+          if (-not (Get-Command unzip -ErrorAction SilentlyContinue)) {
+            choco install unzip -y --no-progress
+          }
+          unzip -v | Select-Object -First 1
 
       - name: setup flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+          cache: true
+          pub-cache: true
 
       - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: stable
+        uses: dtolnay/rust-toolchain@stable
+
+      # inno_bundle compiles the installer with iscc, which is not on the runner.
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
 
       - name: flutter pub get
         run: flutter pub get
 
-      # Built here rather than by inno_bundle, which always adds --obfuscate
-      # and --split-debug-info: a Windows crash report then carried addresses
-      # only, with nothing kept to read them back. The other platforms are not
-      # obfuscated, and the code is open, so there was nothing to hide.
+      # Build the app first: the installer is assembled from this output, and the
+      # zip below packages the same folder.
       - name: build windows app
-        run: flutter build windows --release --verbose
+        run: flutter build windows --release
 
-      # The installer, from the app built above. inno_bundle is the project's
-      # own dev dependency, at the version in pubspec.lock.
       - name: build windows exe
-        run: dart run inno_bundle --no-app
+        run: dart run inno_bundle:build --release
 
       - name: build windows zip
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path "dist"
 
-          # Rename and move installer exe
           $installer = Get-ChildItem -Path "build/windows/x64/installer/Release/*.exe" | Select-Object -First 1
           if ($installer) {
-            Move-Item -Path $installer.FullName -Destination "dist/Mangayomi-${{ github.ref_name }}-windows.exe" -Force
+            Move-Item -Path $installer.FullName -Destination "dist/mangayomi-shiori-${{ needs.version.outputs.tag }}-windows.exe" -Force
           } else {
             Write-Error "Installer executable not found in build/windows/x64/installer/Release/"
           }
 
-          # Create zip of runner release
-          $tempZip = Join-Path $env:RUNNER_TEMP "Mangayomi-${{ github.ref_name }}-windows.zip"
+          $tempZip = Join-Path $env:RUNNER_TEMP "mangayomi-shiori-${{ needs.version.outputs.tag }}-windows.zip"
           Compress-Archive -Path "build/windows/x64/runner/Release/*" -DestinationPath $tempZip -Force
-          Move-Item -Path $tempZip -Destination "dist/Mangayomi-${{ github.ref_name }}-windows.zip" -Force
+          Move-Item -Path $tempZip -Destination "dist/mangayomi-shiori-${{ needs.version.outputs.tag }}-windows.zip" -Force
 
       - name: upload artifact windows exe_zip
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7
         with:
-          name: Mangayomi-${{ github.ref_name }}-windows-zip
-          path: dist/Mangayomi-*
+          name: mangayomi-shiori-${{ needs.version.outputs.tag }}-windows-zip
+          path: dist/mangayomi-shiori-*
           if-no-files-found: error
 
-  build-and-release-linux-zip_AppImage_RPM:
-    permissions:
-      contents: write
+  build-linux-zip_AppImage_RPM:
+    needs: version
+    if: needs.version.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: checkout branch
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v5
         with:
-          persist-credentials: false
+          submodules: recursive
 
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install webkit2gtk-4.1 clang cmake ninja-build pkg-config libgtk-3-dev mpv libmpv-dev dpkg-dev libblkid-dev liblzma-dev fuse rpm libjpeg-dev libpng-dev libavif-dev libsecret-1-dev
-          wget -O /usr/local/bin/linuxdeploy "https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage"
-          chmod +x /usr/local/bin/linuxdeploy
+          sudo apt-get install -y libwebkit2gtk-4.1-dev clang cmake ninja-build pkg-config libgtk-3-dev mpv libmpv-dev dpkg-dev libblkid-dev liblzma-dev fuse rpm elfutils libjpeg-dev libpng-dev libwebp-dev libavif-dev libsecret-1-dev fakeroot
+          sudo wget -O /usr/local/bin/linuxdeploy "https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage"
+          sudo chmod +x /usr/local/bin/linuxdeploy
 
       - name: setup flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+          cache: true
+          pub-cache: true
 
       - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: stable
+        uses: dtolnay/rust-toolchain@stable
 
       - name: flutter pub get
         run: flutter pub get
