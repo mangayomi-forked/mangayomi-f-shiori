@@ -349,16 +349,16 @@ jobs:
         run: flutter build linux --release --verbose
 
       - name: Zip
-        uses: thedoctor0/zip-release@0.7.6
+        uses: thedoctor0/zip-release@main
         with:
           type: "zip"
-          filename: Mangayomi-${{ github.ref_name }}-linux.zip
+          filename: mangayomi-shiori-${{ needs.version.outputs.tag }}-linux.zip
           directory: build/linux/x64/release/bundle
 
       - name: Create AppImage
         run: |
           # Move Zip-file outside the bundle dir to avoid including it in the AppImage
-          mv build/linux/x64/release/bundle/Mangayomi-*.zip build/linux/x64/release/
+          mv build/linux/x64/release/bundle/mangayomi-shiori-*.zip build/linux/x64/release/
           # Create fresh AppDir structure
           rm -rf AppDir
           mkdir -p AppDir/usr/bin
@@ -366,29 +366,34 @@ jobs:
           # Copy built files
           cp -r build/linux/x64/release/bundle/* AppDir/usr/bin/
           cp -rL linux/packaging/icons/* AppDir/usr/share/icons
-          # AppImage fix: Create Symlink AppDir/usr/bin/lib/libmpv.so to AppDir/usr/lib/libmpv.so.2
-          if [ ! -e AppDir/usr/bin/lib/libmpv.so ]; then
-            mkdir -p AppDir/usr/lib
-            ln -s libmpv.so.2 AppDir/usr/lib/libmpv.so
-          fi
-          # libavif is dlopen()ed by the native image decoder, so linuxdeploy's
-          # link-time scan never bundles it and AVIF decoding fails on hosts
-          # without libavif. Copy it and its closure into the AppDir.
-          avif="$(ldconfig -p | awk '/libavif\.so\.16 /{print $NF; exit}')"
-          if [ -n "$avif" ]; then
-            copy_avif() {
-              local lib="$1" base
-              base="$(basename "$lib")"
-              [ -e "AppDir/usr/bin/lib/$base" ] && return 0
-              case "$base" in
-                libc.so*|libm.so*|libdl.so*|libpthread.so*|librt.so*|libresolv.so*|libgcc_s.so*|libstdc++.so*|ld-linux*) return 0 ;;
-              esac
-              cp -L "$lib" "AppDir/usr/bin/lib/$base"
-              while read -r dep; do
-                case "$dep" in /*) copy_avif "$dep" ;; esac
-              done < <(ldd "$lib" 2>/dev/null | awk '/=> \//{print $3}')
-            }
-            copy_avif "$avif"
+          # libmpv and libavif are dlopen()ed by their plugins, so linuxdeploy's
+          # link-time scan never sees them. Without the first an AppImage plays
+          # no video, without the second it decodes no AVIF, on a host that has
+          # neither installed.
+          copy_closure() {
+            local lib="$1" base
+            base="$(basename "$lib")"
+            [ -e "AppDir/usr/bin/lib/$base" ] && return 0
+            case "$base" in
+              libc.so*|libm.so*|libdl.so*|libpthread.so*|librt.so*|libresolv.so*|libgcc_s.so*|libstdc++.so*|ld-linux*) return 0 ;;
+            esac
+            cp -L "$lib" "AppDir/usr/bin/lib/$base"
+            while read -r dep; do
+              case "$dep" in /*) copy_closure "$dep" ;; esac
+            done < <(ldd "$lib" 2>/dev/null | awk '/=> \//{print $3}')
+          }
+          for soname in libmpv.so.2 libavif.so.16; do
+            found="$(ldconfig -p | awk -v n="$soname " 'index($0, n) {print $NF; exit}')"
+            if [ -n "$found" ]; then
+              copy_closure "$found"
+            fi
+          done
+          # The player asks for several sonames; point them at the bundled file.
+          if [ -e AppDir/usr/bin/lib/libmpv.so.2 ]; then
+            for alias in libmpv.so libmpv.so.1; do
+              [ -e "AppDir/usr/bin/lib/$alias" ] \
+                || ln -s libmpv.so.2 "AppDir/usr/bin/lib/$alias"
+            done
           fi
           # Scan AppDir/usr/bin/lib for existing libraries to exclude them from linuxdeploy packaging
           EXCLUDE_LIBS=$(find AppDir/usr/bin/lib -type f -name "*.so*" -exec basename {} \; | sort -u)
@@ -398,50 +403,47 @@ jobs:
           done
           # Copy desktop file to AppDir root
           cp linux/mangayomi.desktop AppDir/mangayomi.desktop
-          # Create AppRun file
-          cat <<EOF > AppDir/AppRun
-          #!/bin/sh
-          SELF=\$(readlink -f "\$0")
-          HERE=\${SELF%/*}
-          export PATH="\${HERE}/usr/bin/:\${PATH}"
-          export LD_LIBRARY_PATH="\${HERE}/usr/bin/lib/:\${HERE}/usr/lib/:\${LD_LIBRARY_PATH}"
-          exec "\${HERE}/usr/bin/mangayomi" "\$@"
-          EOF
-          chmod +x AppDir/AppRun
-          # Make AppImage
+          # Make AppImage. The launcher is tracked and handed to linuxdeploy with
+          # --custom-apprun: writing AppDir/AppRun first only makes linuxdeploy
+          # warn that it found an existing one and skip its own.
           /usr/local/bin/linuxdeploy \
             --appdir AppDir \
+            --custom-apprun linux/packaging/appimage/AppRun \
             --desktop-file AppDir/mangayomi.desktop \
             --icon-file AppDir/usr/share/icons/hicolor/512x512/apps/mangayomi.png \
             --executable AppDir/usr/bin/mangayomi \
             $EXCLUDE_ARGS \
             --output appimage
-          mv $(find . -type f -name "*.AppImage") build/linux/x64/release/Mangayomi-${{ github.ref_name }}-linux.AppImage
+          mv "$(find . -type f -name '*.AppImage' -print -quit)" build/linux/x64/release/mangayomi-shiori-${{ needs.version.outputs.tag }}-linux.AppImage
 
       - name: Create RPM Package
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')
+          # RPM forbids a dash in the version and reads ~ as "sorts before", so
+          # v1.0.0-alpha becomes 1.0.0~alpha inside the package.
+          RPMVERSION=$(echo "${VERSION}" | tr '-' '~')
           mkdir -p rpm_build/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
-          cp -r build/linux/x64/release/bundle rpm_build/SOURCES/mangayomi-${VERSION}
-          tar czf rpm_build/SOURCES/mangayomi-${VERSION}.tar.gz -C rpm_build/SOURCES mangayomi-${VERSION}
+          cp -r build/linux/x64/release/bundle rpm_build/SOURCES/mangayomi-${RPMVERSION}
+          tar czf rpm_build/SOURCES/mangayomi-${RPMVERSION}.tar.gz -C rpm_build/SOURCES mangayomi-${RPMVERSION}
           mkdir -p rpm_build/SOURCES/usr/share/icons
           cp -rL linux/packaging/icons/* rpm_build/SOURCES/usr/share/icons
           cp linux/mangayomi.desktop rpm_build/SOURCES/
-          # RPM Spec File. No debuginfo package: the release bundle has no
-          # debug info to split out, and the runner has no eu-strip for it.
+          # RPM Spec File
           cat <<EOF > rpm_build/SPECS/mangayomi.spec
-          %global debug_package %{nil}
+          # A Flutter bundle has no native symbols to strip, and the debug
+          # package would leave two files for the step below to move.
+          %define debug_package %{nil}
           Name: mangayomi
-          Version: ${VERSION}
+          Version: ${RPMVERSION}
           Release: 1%{?dist}
-          Summary: Mangayomi is an open-source Flutter app for reading manga, novels, and watching animes across multiple platforms
+          Summary: mangayomi-shiori is an open-source Flutter app for reading manga, novels, and watching animes across multiple platforms
           Requires: (libjpeg-turbo or libjpeg) libpng libavif webkit2gtk4.1 mpv
-          License: MIT
+          License: Apache-2.0
           Source0: %{name}-%{version}.tar.gz
           BuildArch: x86_64
 
           %description
-          Mangayomi is an open-source Flutter app for reading manga, novels, and watching animes across multiple platforms.
+          mangayomi-shiori is an open-source Flutter app for reading manga, novels, and watching animes across multiple platforms.
 
           %prep
           %setup -q
@@ -466,45 +468,14 @@ jobs:
           EOF
 
           rpmbuild --define "_topdir $(pwd)/rpm_build" -ba rpm_build/SPECS/mangayomi.spec
-          mv rpm_build/RPMS/x86_64/*.rpm build/linux/x64/release/Mangayomi-${{ github.ref_name }}-linux.rpm
+          # Only the application package: the glob must not pick up a second
+          # file, or the move treats its target as a directory.
+          mv "$(ls rpm_build/RPMS/x86_64/mangayomi-[0-9]*.rpm | head -1)" build/linux/x64/release/mangayomi-shiori-${{ needs.version.outputs.tag }}-linux.rpm
 
-      - name: upload artifact linux zip
-        uses: actions/upload-artifact@v4.6.2
-        with:
-          name: Mangayomi-${{ github.ref_name }}-linux-zip
-          path: |
-            build/linux/x64/release/Mangayomi-*.zip
-            build/linux/x64/release/Mangayomi-*.AppImage
-            build/linux/x64/release/Mangayomi-*.rpm
-
-  build-and-release-linux-deb:
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    steps:
-      - name: checkout branch
-        uses: actions/checkout@v4.4.0
-        with:
-          persist-credentials: false
-
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install webkit2gtk-4.1 clang cmake ninja-build pkg-config libgtk-3-dev mpv libmpv-dev dpkg-dev libfuse2 libjpeg-dev libpng-dev libavif-dev libsecret-1-dev
-
-      - name: setup flutter
-        uses: subosito/flutter-action@v2.23.0
-        with:
-          channel: "stable"
-
-      - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: stable
-
-      - name: flutter pub get
-        run: flutter pub get
-
+      # The deb is packaged last, from the bundle the steps above already used,
+      # so the zip, AppImage and RPM keep their input unchanged. fastforge has
+      # no skip-build flag, and a separate job cold-built the same app in
+      # 20m37s; here the rebuild is warm.
       - name: Enable fastforge
         run: dart pub global activate fastforge
 
@@ -512,12 +483,17 @@ jobs:
         run: echo "PATH=${HOME}/.pub-cache/bin:${PATH}" >> $GITHUB_ENV
 
       - name: Build deb package
-        run: fastforge package --platform linux --targets deb
+        run: fastforge package --platform linux --targets deb --skip-clean
 
       - name: Inject custom .desktop file into .deb
         run: |
           mkdir extracted_deb
           dpkg-deb -R "$(find dist -name '*.deb' | head -n 1)" extracted_deb
+          # dpkg splits a version at the last dash and reads what follows as a
+          # revision, which would make this alpha sort after 1.0.0. A tilde is
+          # how a pre-release is written for dpkg.
+          VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: //')
+          sed -i "s/^Version: .*/Version: $(echo "$VERSION" | tr '-' '~')/" extracted_deb/DEBIAN/control
           # Replace desktop file
           cp -f linux/mangayomi.desktop extracted_deb/usr/share/applications/mangayomi.desktop
           # copy all icon sizes
@@ -525,31 +501,48 @@ jobs:
           # Set correct permissions
           chmod 644 extracted_deb/usr/share/applications/mangayomi.desktop
           # Repack the .deb
-          fakeroot dpkg-deb -b extracted_deb dist/Mangayomi-${{ github.ref_name }}-linux.deb
+          fakeroot dpkg-deb -b extracted_deb dist/mangayomi-shiori-${{ needs.version.outputs.tag }}-linux.deb
 
-      - name: upload artifact linux deb
-        uses: actions/upload-artifact@v4.6.2
+      - name: upload artifact linux zip
+        uses: actions/upload-artifact@v7
         with:
-          name: Mangayomi-${{ github.ref_name }}-linux-deb
-          path: dist/Mangayomi-*.deb
+          name: mangayomi-shiori-${{ needs.version.outputs.tag }}-linux-zip
+          path: |
+            build/linux/x64/release/mangayomi-shiori-*.zip
+            build/linux/x64/release/mangayomi-shiori-*.AppImage
+            build/linux/x64/release/mangayomi-shiori-*.rpm
+            dist/mangayomi-shiori-*.deb
+          if-no-files-found: error
 
   publish-release:
     permissions:
       contents: write
     runs-on: ubuntu-latest
+    if: needs.version.outputs.skip != 'true'
     needs:
-      - build-and-release-android-apks
-      - build-and-release-android-tv
-      - build-and-release-ios-ipa
-      - build-and-release-macos-dmg
-      - build-and-release-windows-exe_zip
-      - build-and-release-linux-zip_AppImage_RPM
-      - build-and-release-linux-deb
+      - version
+      - build-android-apks
+      - build-ios-ipa
+      - build-macos-dmg
+      - build-windows-exe_zip
+      - build-linux-zip_AppImage_RPM
     steps:
+      # Only the newest commit on the branch may publish, so two attempts for the
+      # same version cannot race for one release.
+      - id: current
+        run: |
+          HEAD=$(git ls-remote "https://github.com/${{ github.repository }}" \
+            refs/heads/shiori | cut -f1)
+          if [ "$HEAD" = "${{ github.sha }}" ]; then
+            echo "yes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "yes=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Download all build artifacts
-        uses: actions/download-artifact@v4.3.0
+        uses: actions/download-artifact@v8
         with:
-          pattern: Mangayomi-*
+          pattern: mangayomi-shiori-*
           merge-multiple: true
           path: release-assets
 
@@ -557,17 +550,45 @@ jobs:
         run: |
           find release-assets -mindepth 2 -type f -exec mv {} release-assets/ \;
           find release-assets -mindepth 1 -type d -empty -delete
+          ls -l release-assets
 
       - name: Publish GitHub Release
-        uses: ncipollo/release-action@v1.21.0
+        if: steps.current.outputs.yes == 'true'
+        uses: ncipollo/release-action@v1
         with:
           artifacts: "release-assets/*"
-          generateReleaseNotes: true
-          allowUpdates: true
+          # The changelog is written once this release exists, so the notes here
+          # stay short rather than being generated from commit titles.
+          body: |
+            The Shiori interface of the Mangayomi fork, sharing its business
+            core with the legacy fork.
 
-  ios-source-build:
-    permissions:
-      # The called workflow pushes the regenerated source list.
-      contents: write
-    needs: publish-release
-    uses: ./.github/workflows/update_sideloading_source.yml
+            Android builds are signed with the fork's own key. The Windows and
+            macOS builds are unsigned, and the iOS build is unsigned on purpose so
+            a sideloading tool can sign it with your own Apple ID. Every platform
+            installs without a store account or a paid certificate.
+
+            Before you install:
+
+            - The AppImage carries everything it needs. The `.deb` and `.rpm`
+              expect `mpv` from the system, which is how a distribution package is
+              built.
+            - The Linux `.deb` targets Ubuntu 24.04 and newer.
+            - Extensions in the Mihon format do not work: their Java runtime was
+              published by an account that no longer exists, so there is nothing
+              left to download. The iOS build also has no embedded runtime for
+              them.
+            - Windows and macOS will warn about an unknown developer on first
+              launch. On macOS allow it once in System Settings.
+
+            The app ships with no sources. Add a repository in Browse to install
+            extensions.
+          # Unset on a tag run, where the tag already exists. On a manual run
+          # this creates the tag at the commit that just built successfully.
+          tag: ${{ needs.version.outputs.tag }}
+          commit: ${{ github.ref_type == 'tag' && '' || github.sha }}
+          # GitHub will not mark a pre-release as the latest, and this fork has
+          # no stable line yet, so every tag is published as a real release. The
+          # release stage lives in the tag name.
+          prerelease: false
+          allowUpdates: true
