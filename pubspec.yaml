@@ -2,7 +2,7 @@ name: mangayomi
 description: Free and open source manga reader and anime streaming
   cross-plateform app inspired by Tachiyomi and Aniyomi.
 publish_to: "none"
-version: 0.9.97+130
+version: 1.0.0-alpha
 
 environment:
   sdk: ^3.13.5
@@ -174,9 +174,9 @@ inno_bundle:
   id: 6CB26FFA-E72B-42C3-91E8-594940031CA2
   publisher: mangayomi-forked
   name: mangayomi-shiori
-  url: https://github.com/mangayomi-forked/mangayomi-shiori/
-  support_url: https://github.com/mangayomi-forked/mangayomi-shiori/
-  updates_url: https://github.com/mangayomi-forked/mangayomi-shiori/releases/
+  url: https://github.com/mangayomi-forked/mangayomi-forked-shiori/
+  support_url: https://github.com/mangayomi-forked/mangayomi-forked-shiori/
+  updates_url: https://github.com/mangayomi-forked/mangayomi-forked-shiori/releases/
   # The app's own icon: without it the installer showed inno_bundle's.
   installer_icon: windows/runner/resources/app_icon.ico
   languages:

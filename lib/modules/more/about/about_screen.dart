@@ -128,7 +128,7 @@ class AboutScreen extends ConsumerWidget {
                     IconButton(
                       tooltip: 'GitHub',
                       onPressed: () => _launchInBrowser(
-                        Uri.parse('https://github.com/mangayomi-forked/mangayomi-shiori'),
+                        Uri.parse('https://github.com/mangayomi-forked/mangayomi-forked-shiori'),
                       ),
                       icon: const FaIcon(FontAwesomeIcons.github),
                     ),

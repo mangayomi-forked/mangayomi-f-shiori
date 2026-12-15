@@ -265,7 +265,7 @@ Future<void> _postLaunchInit(StorageProvider storage) async {
       applicationId: "1395040506677039157",
       appName: 'mangayomi-shiori',
       repoLabel: 'Get mangayomi-shiori',
-      repoUrl: 'https://github.com/mangayomi-forked/mangayomi-shiori',
+      repoUrl: 'https://github.com/mangayomi-forked/mangayomi-forked-shiori',
     );
     await discordRpc?.initialize();
   }
