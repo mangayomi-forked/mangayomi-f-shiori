@@ -11,7 +11,7 @@ import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi_core/models/track.dart';
 import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi_core/repositories/track_repository.dart';
-import 'package:mangayomi/services/trackers/local_tracker.dart';
+import 'package:mangayomi_core/services/trackers/local_tracker.dart';
 
 Manga _manga(String name, {Status status = Status.ongoing}) => Manga(
   source: 'test',

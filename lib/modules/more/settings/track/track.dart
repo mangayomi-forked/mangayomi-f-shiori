@@ -10,12 +10,12 @@ import 'package:mangayomi/modules/more/settings/track/providers/track_providers.
 import 'package:mangayomi/modules/more/settings/track/widgets/track_listile.dart';
 import 'package:mangayomi/modules/tracker_library/tracker_library_screen.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/trackers/anilist.dart';
-import 'package:mangayomi/services/trackers/kitsu.dart';
-import 'package:mangayomi/services/trackers/local_tracker.dart';
-import 'package:mangayomi/services/trackers/myanimelist.dart';
-import 'package:mangayomi/services/trackers/simkl.dart';
-import 'package:mangayomi/services/trackers/trakt_tv.dart';
+import 'package:mangayomi_core/services/trackers/anilist.dart';
+import 'package:mangayomi_core/services/trackers/kitsu.dart';
+import 'package:mangayomi_core/services/trackers/local_tracker.dart';
+import 'package:mangayomi_core/services/trackers/myanimelist.dart';
+import 'package:mangayomi_core/services/trackers/simkl.dart';
+import 'package:mangayomi_core/services/trackers/trakt_tv.dart';
 
 class TrackScreen extends ConsumerWidget {
   const TrackScreen({super.key});

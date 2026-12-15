@@ -10,7 +10,7 @@ import 'package:mangayomi/modules/more/settings/track/providers/track_providers.
 import 'package:mangayomi/modules/more/widgets/dialog_actions.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/external_browser.dart';
-import 'package:mangayomi/services/trackers/track_progress.dart';
+import 'package:mangayomi_core/services/trackers/track_progress.dart';
 import 'package:mangayomi_core/utils/constant.dart';
 import 'package:mangayomi_core/utils/date.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';
