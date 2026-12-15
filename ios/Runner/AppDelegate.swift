@@ -69,7 +69,7 @@ import UniformTypeIdentifiers
       switch call.method {
       case "begin":
         let args = call.arguments as? Dictionary<String, Any>
-        let name = args?["name"] as? String ?? "Mangayomi background task"
+        let name = args?["name"] as? String ?? "mangayomi-shiori background task"
         let identifier = UUID().uuidString
         var task: UIBackgroundTaskIdentifier = .invalid
         task = UIApplication.shared.beginBackgroundTask(withName: name) {

@@ -19,7 +19,7 @@ class SyncScreen extends ConsumerWidget {
   /// The latest sync server, a release the server's workflow makes again
   /// from each version. Not `releases/latest`: that is the app's.
   static const serverUrl =
-      "https://github.com/kodjodevf/mangayomi/releases/tag/sync-server";
+      "https://github.com/mangayomi-forked/mangayomi-shiori/releases/tag/sync-server";
 
   const SyncScreen({super.key});
 

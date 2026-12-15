@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Mangayomi
+Name=mangayomi-shiori
 Icon=mangayomi
 Exec=/usr/bin/mangayomi
 Categories=AudioVideo;

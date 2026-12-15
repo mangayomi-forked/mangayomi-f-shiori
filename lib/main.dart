@@ -208,7 +208,7 @@ class _StartupErrorApp extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'Failed to start Mangayomi',
+                  'Failed to start mangayomi-shiori',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 if (startupErrorHint(error) case final hint?) ...[
@@ -261,7 +261,12 @@ Future<void> _postLaunchInit(StorageProvider storage) async {
   unawaited(MDownloader.initializeIsolatePool(poolSize: 6));
   unawaited(_deleteLegacyHiveCache());
   if (isDesktop && !kDebugMode) {
-    discordRpc = DiscordRPC(applicationId: "1395040506677039157");
+    discordRpc = DiscordRPC(
+      applicationId: "1395040506677039157",
+      appName: 'mangayomi-shiori',
+      repoLabel: 'Get mangayomi-shiori',
+      repoUrl: 'https://github.com/mangayomi-forked/mangayomi-shiori',
+    );
     await discordRpc?.initialize();
   }
   await storage.deleteBtDirectory();
@@ -509,7 +514,7 @@ class _MyAppState extends ConsumerState<MyApp>
       routeInformationParser: router.routeInformationParser,
       routerDelegate: router.routerDelegate,
       routeInformationProvider: router.routeInformationProvider,
-      title: 'MangaYomi',
+      title: 'mangayomi-shiori',
       scrollBehavior: AllowScrollBehavior(),
     );
   }

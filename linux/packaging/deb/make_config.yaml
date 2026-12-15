@@ -1,9 +1,9 @@
-display_name: Mangayomi
+display_name: mangayomi-shiori
 
 package_name: mangayomi
 
 maintainer:
-  name: kodjodevf
+  name: mangayomi-forked
   email: kodjomoustapha@gmail.com
 
 priority: optional
@@ -22,11 +22,11 @@ dependencies:
 essential: false
 
 postinstall_scripts:
-  - echo "Installed Mangayomi successfully"
+  - echo "Installed mangayomi-shiori successfully"
   
 postuninstall_scripts:
-  - echo "Uninstalled Mangayomi successfully"
-icon: assets/app_icons/icon-red.png
+  - echo "Uninstalled mangayomi-shiori successfully"
+icon: assets/app_icons/icon_shiori.png
 
 keywords:
   - Manga

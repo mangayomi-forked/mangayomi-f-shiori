@@ -64,7 +64,7 @@ post_install do |installer|
   end
 
   if media_kit_libs_target && media_kit_video_target
-    phase = media_kit_libs_target.new_shell_script_build_phase('[Mangayomi] Prepare media-kit simulator frameworks')
+    phase = media_kit_libs_target.new_shell_script_build_phase('[mangayomi-shiori] Prepare media-kit simulator frameworks')
     phase.shell_script = <<~'SH'
       if [ "${PLATFORM_NAME}" != "iphonesimulator" ]; then
         exit 0

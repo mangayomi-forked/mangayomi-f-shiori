@@ -1,4 +1,4 @@
-package com.kodjodevf.mangayomi
+package com.mangayomi.shiori
 
 import androidx.annotation.NonNull
 import libmtorrentserver.Libmtorrentserver
@@ -112,7 +112,7 @@ class MainActivity: FlutterFragmentActivity() {
         // and the recent apps preview.
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
-            "com.kodjodevf.mangayomi.secure_screen"
+            "com.mangayomi.shiori.secure_screen"
         ).setMethodCallHandler { call, result ->
             when (call.method) {
                 "set" -> {
