@@ -273,11 +273,11 @@ void main() {
     test('Layer 4 (lib/modules & lib/router) never imports lib/main.dart or direct Isar singleton (lib/repositories/db.dart)', () {
       final moduleViolations = _findImportViolations('lib/modules', const [
         'package:mangayomi/main.dart',
-        'package:mangayomi/repositories/db.dart',
+        'package:mangayomi_core/repositories/db.dart',
       ]);
       final routerViolations = _findImportViolations('lib/router', const [
         'package:mangayomi/main.dart',
-        'package:mangayomi/repositories/db.dart',
+        'package:mangayomi_core/repositories/db.dart',
       ]);
       expect(
         [...moduleViolations, ...routerViolations],
@@ -291,22 +291,22 @@ void main() {
     test('Direct Isar singleton (lib/repositories/db.dart) is strictly confined to lib/repositories/ and bootstrap', () {
       final violations = [
         ..._findImportViolations('packages/mangayomi_core/lib/models', const [
-          'package:mangayomi/repositories/db.dart',
+          'package:mangayomi_core/repositories/db.dart',
         ]),
         ..._findImportViolations('lib/utils', const [
-          'package:mangayomi/repositories/db.dart',
+          'package:mangayomi_core/repositories/db.dart',
         ]),
         ..._findImportViolations('lib/core', const [
-          'package:mangayomi/repositories/db.dart',
+          'package:mangayomi_core/repositories/db.dart',
         ]),
         ..._findImportViolations('lib/providers', const [
-          'package:mangayomi/repositories/db.dart',
+          'package:mangayomi_core/repositories/db.dart',
         ]),
         ..._findImportViolations('lib/eval', const [
-          'package:mangayomi/repositories/db.dart',
+          'package:mangayomi_core/repositories/db.dart',
         ]),
         ..._findImportViolations('lib/services', const [
-          'package:mangayomi/repositories/db.dart',
+          'package:mangayomi_core/repositories/db.dart',
         ]).where((v) => !v.startsWith('lib/services/isolate_service.dart ->')),
       ];
       expect(

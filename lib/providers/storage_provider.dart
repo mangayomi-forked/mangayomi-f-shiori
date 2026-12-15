@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:isar_community/isar.dart';
 import 'package:mangayomi_core/eval/model/source_preference.dart';
 import 'package:mangayomi_core/models/category.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';
 import 'package:mangayomi_core/models/changed.dart';
 import 'package:mangayomi_core/models/chapter.dart';

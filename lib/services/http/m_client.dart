@@ -10,7 +10,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:mangayomi_core/eval/model/m_source.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart'
     as flutter_inappwebview;
 import 'package:mangayomi_core/models/settings.dart';

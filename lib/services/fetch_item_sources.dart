@@ -1,6 +1,6 @@
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/providers/browse_state_provider.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:mangayomi_core/repositories/source_repository.dart';
 import 'package:mangayomi/services/extension_update.dart';
 import 'package:mangayomi/services/fetch_sources_list.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

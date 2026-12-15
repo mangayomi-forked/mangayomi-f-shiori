@@ -7,7 +7,7 @@ import 'package:mangayomi/main.dart' as app;
 import 'package:mangayomi_core/models/download.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/models/source.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
+import 'package:mangayomi_core/repositories/db_write_queue.dart';
 import 'package:mangayomi/services/download_manager/download_gate.dart';
 import 'package:mangayomi/services/download_manager/download_queue_order.dart';
 

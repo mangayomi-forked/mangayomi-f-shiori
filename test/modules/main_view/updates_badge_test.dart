@@ -19,7 +19,7 @@ import 'package:mangayomi/modules/updates/providers/updates_last_seen_provider.d
 import 'package:mangayomi/modules/updates/updates_screen.dart';
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:mangayomi/router/router.dart';
 import 'package:shiori/shiori.dart';
 

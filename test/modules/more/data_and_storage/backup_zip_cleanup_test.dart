@@ -20,7 +20,7 @@ import 'package:mangayomi_core/models/track_preference.dart';
 import 'package:mangayomi_core/models/tracker_library_cache.dart';
 import 'package:mangayomi_core/models/update.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/backup.dart';
-import 'package:mangayomi/repositories/db.dart';
+import 'package:mangayomi_core/repositories/db.dart';
 import 'package:mangayomi/services/backup_password_storage.dart';
 
 class _FakeZipFileEncoder implements ZipFileEncoder {

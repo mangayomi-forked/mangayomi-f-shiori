@@ -12,7 +12,7 @@ import 'package:mangayomi/modules/more/settings/appearance/providers/floating_na
 import 'package:mangayomi/modules/more/settings/appearance/providers/theme_mode_state_provider.dart';
 import 'package:mangayomi/modules/more/settings/appearance/providers/theme_provider.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:mangayomi_core/repositories/settings_repository.dart';
 
 /// The appearance settings all live in one Settings row, and each setter reads
 /// the whole row, changes its own field and writes the row back. They also call

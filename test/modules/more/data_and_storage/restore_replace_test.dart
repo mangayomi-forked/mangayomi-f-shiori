@@ -32,7 +32,7 @@ import 'package:mangayomi/modules/more/data_and_storage/providers/proto/BackupMa
 import 'package:mangayomi/modules/more/data_and_storage/providers/proto/BackupMihon.pb.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/proto/BackupSource.pb.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/restore.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi/router/router.dart';
 
 Manga _manga(String name) => Manga(

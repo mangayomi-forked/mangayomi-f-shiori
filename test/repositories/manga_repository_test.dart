@@ -6,7 +6,7 @@ import 'package:isar_community/isar.dart';
 import 'package:mangayomi/main.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/manga.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:mangayomi_core/repositories/manga_repository.dart';
 
 void main() {
   late Directory directory;

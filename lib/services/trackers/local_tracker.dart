@@ -3,8 +3,8 @@ import 'package:mangayomi_core/models/track.dart';
 import 'package:mangayomi_core/models/track_preference.dart';
 import 'package:mangayomi_core/models/track_search.dart';
 import 'package:mangayomi/providers/track_providers.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
+import 'package:mangayomi_core/repositories/manga_repository.dart';
+import 'package:mangayomi_core/repositories/track_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'base_tracker.dart';

@@ -9,7 +9,7 @@ import 'package:mangayomi/main.dart' as app;
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/chapter_swipe.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
+import 'package:mangayomi_core/repositories/db_write_queue.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 

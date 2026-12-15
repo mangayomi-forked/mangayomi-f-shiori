@@ -8,7 +8,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 import 'package:mangayomi_core/models/chapter.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
+import 'package:mangayomi_core/repositories/download_repository.dart';
 import 'package:mangayomi/services/download_manager/download_queue_order.dart';
 
 final _scheduledDownloadIds = <int>{};

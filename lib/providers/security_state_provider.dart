@@ -1,5 +1,5 @@
 import 'package:mangayomi/providers/incognito_mode_state_provider.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:mangayomi/services/secure_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'security_state_provider.g.dart';

@@ -18,10 +18,10 @@ import 'package:mangayomi_core/models/custom_button.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/models/source.dart';
-import 'package:mangayomi/repositories/custom_button_repository.dart';
-import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
-export 'package:mangayomi/repositories/db.dart';
+import 'package:mangayomi_core/repositories/custom_button_repository.dart';
+import 'package:mangayomi_core/repositories/db.dart';
+import 'package:mangayomi_core/repositories/track_repository.dart';
+export 'package:mangayomi_core/repositories/db.dart';
 export 'package:mangayomi/services/http/m_client.dart'
     show webViewEnvironment, customDns;
 import 'package:mangayomi_core/models/track.dart' as track;
@@ -59,7 +59,7 @@ import 'package:mangayomi/modules/manga/download/providers/download_provider.dar
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:mangayomi/services/background_work/background_work.dart';
 import 'package:mangayomi/services/background_work/download_work.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
+import 'package:mangayomi_core/repositories/chapter_repository.dart';
 import 'package:mangayomi_core/utils/extensions/chapter_extensions.dart';
 import 'package:mangayomi/services/download_manager/download_gate.dart';
 import 'package:mangayomi/modules/more/settings/security/providers/security_state_provider.dart';
