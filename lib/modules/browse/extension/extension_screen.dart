@@ -15,6 +15,8 @@ import 'package:mangayomi_core/utils/error_toast.dart';
 import 'package:mangayomi_core/services/fetch_sources_list.dart';
 import 'package:mangayomi_core/utils/language.dart';
 import 'package:mangayomi/modules/browse/extension/widgets/extension_list_tile_widget.dart';
+import 'package:mangayomi/modules/browse/extension/widgets/unreadable_sources_notice.dart';
+import 'package:mangayomi_core/repositories/source_repository.dart';
 import 'package:mangayomi/modules/browse/widgets/extension_server_warning_banner.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 
@@ -175,6 +177,33 @@ class _ExtensionScreenState extends ConsumerState<ExtensionScreen> {
               }
             }
 
+            final unreadable = sourceRepository.unreadableFor(widget.itemType);
+            if (updateEntries.isEmpty &&
+                installedEntries.isEmpty &&
+                notInstalledEntries.isEmpty) {
+              // Nothing to list is the one case where a reader cannot tell an
+              // empty install from a database this build cannot decode, so the
+              // notice has to survive here too.
+              if (unreadable > 0) {
+                return ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  children: [
+                    UnreadableSourcesNotice(count: unreadable),
+                    ShioriEmptyState(
+                      icon: Symbols.extension_off_rounded,
+                      title: l10n.no_result,
+                      compact: true,
+                    ),
+                  ],
+                );
+              }
+              return ShioriEmptyState(
+                icon: Symbols.extension_off_rounded,
+                title: l10n.no_result,
+                compact: true,
+              );
+            }
+
             return Scrollbar(
               interactive: true,
               controller: controller,
@@ -183,6 +212,10 @@ class _ExtensionScreenState extends ConsumerState<ExtensionScreen> {
               child: CustomScrollView(
                 controller: controller,
                 slivers: [
+                  if (unreadable > 0)
+                    SliverToBoxAdapter(
+                      child: UnreadableSourcesNotice(count: unreadable),
+                    ),
                   if (showWarning)
                     const SliverToBoxAdapter(
                       child: ExtensionServerWarningBanner(),
