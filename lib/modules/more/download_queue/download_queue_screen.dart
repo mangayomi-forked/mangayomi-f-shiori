@@ -9,7 +9,7 @@ import 'package:mangayomi/modules/widgets/entry_badge_chip.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_gate.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/download_manager/download_queue_order.dart';
+import 'package:mangayomi_core/services/download_manager/download_queue_order.dart';
 import 'package:mangayomi_core/utils/extensions/chapter_extensions.dart';
 import 'package:mangayomi/modules/widgets/tv_menu.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';

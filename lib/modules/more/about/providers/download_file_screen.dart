@@ -16,7 +16,7 @@ import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:mangayomi/services/external_browser.dart';
+import 'package:mangayomi_core/services/external_browser.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';
 
 /// Offers [update]. A tap beside the dialog does not close it: that would

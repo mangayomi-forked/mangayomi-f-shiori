@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mangayomi/services/crash_report.dart';
+import 'package:mangayomi_core/services/crash_report.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';
 
 void main() {

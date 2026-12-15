@@ -5,7 +5,7 @@ import 'package:mangayomi/modules/more/settings/browse/extension_server/android_
 import 'package:mangayomi/modules/more/settings/browse/extension_server/extension_server_utils.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/external_browser.dart';
+import 'package:mangayomi_core/services/external_browser.dart';
 import 'package:shiori/shiori.dart';
 
 /// Shiori settings group for configuring the Android proxy server address and downloading it.

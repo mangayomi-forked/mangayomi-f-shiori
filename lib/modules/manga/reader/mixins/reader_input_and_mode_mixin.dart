@@ -10,7 +10,7 @@ import 'package:mangayomi/modules/manga/reader/subsampling_scale_image_view/subs
 import 'package:mangayomi/modules/manga/reader/services/page_navigation_service.dart';
 import 'package:mangayomi/modules/manga/reader/utils/reader_motion.dart';
 import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/services/volume_keys.dart';
+import 'package:mangayomi_core/services/volume_keys.dart';
 
 /// Handles hardware volume keys, desktop wheel navigation, e-ink page-turn
 /// flashing, and zoomed/paged/webtoon page navigation for the manga reader.

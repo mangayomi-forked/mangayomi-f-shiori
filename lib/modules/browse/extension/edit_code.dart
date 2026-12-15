@@ -18,7 +18,7 @@ import 'package:mangayomi/modules/more/settings/appearance/providers/app_font_fa
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/get_filter_list.dart';
-import 'package:mangayomi/services/isolate_service.dart';
+import 'package:mangayomi_core/services/isolate_service.dart';
 import 'package:mangayomi_core/services/search.dart';
 import 'package:mangayomi_core/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi_core/utils/language.dart';

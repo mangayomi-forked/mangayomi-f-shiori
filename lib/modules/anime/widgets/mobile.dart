@@ -16,7 +16,7 @@ import 'package:mangayomi/modules/more/settings/player/providers/player_state_pr
 import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:volume_controller/volume_controller.dart';
-import 'package:mangayomi/services/screen_brightness.dart';
+import 'package:mangayomi_core/services/screen_brightness.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';

@@ -13,7 +13,7 @@ import 'package:mangayomi/modules/more/settings/sync/widgets/sync_listile.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/sync_server.dart';
 import 'package:mangayomi_core/utils/log/logger.dart';
-import 'package:mangayomi/services/external_browser.dart';
+import 'package:mangayomi_core/services/external_browser.dart';
 
 class SyncScreen extends ConsumerWidget {
   /// The latest sync server, a release the server's workflow makes again

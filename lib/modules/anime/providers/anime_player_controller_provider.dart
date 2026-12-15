@@ -6,7 +6,7 @@ import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi/modules/reader_common/mixins/chapter_controller_mixin.dart';
 import 'package:mangayomi_core/utils/extensions/chapter_extensions.dart';
 import 'package:mangayomi/modules/more/settings/player/providers/player_state_provider.dart';
-import 'package:mangayomi/services/aniskip.dart';
+import 'package:mangayomi_core/services/aniskip.dart';
 import 'package:mangayomi_core/utils/chapter_recognition.dart';
 import 'package:mangayomi_core/utils/riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

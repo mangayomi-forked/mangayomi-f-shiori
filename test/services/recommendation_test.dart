@@ -7,7 +7,7 @@ import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/services/anilist_discovery.dart';
 import 'package:mangayomi_core/services/discovery/media_lookup_context.dart';
 import 'package:mangayomi_core/services/discovery/trakt_discovery.dart';
-import 'package:mangayomi/services/recommendation.dart';
+import 'package:mangayomi_core/services/recommendation.dart';
 
 http.Response _json(Object body) => http.Response(jsonEncode(body), 200);
 

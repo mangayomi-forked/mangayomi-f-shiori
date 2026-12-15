@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/screen_brightness.dart';
+import 'package:mangayomi_core/services/screen_brightness.dart';
 import 'package:shiori/shiori.dart';
 
 /// Whether the screen can be held one way at all: phones and tablets.

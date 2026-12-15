@@ -5,11 +5,11 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/library/providers/local_archive.dart';
-import 'package:mangayomi/services/local_directory_resolver.dart';
-import 'package:mangayomi/services/local_folders.dart';
+import 'package:mangayomi_core/modules/library/providers/local_directory_resolver.dart';
+import 'package:mangayomi_core/modules/library/providers/local_folders.dart';
 import 'package:mangayomi/modules/library/providers/local_file_classifier.dart';
-import 'package:mangayomi/services/archive_reader/providers/archive_reader_providers.dart';
-import 'package:mangayomi/src/rust/api/epub.dart';
+import 'package:mangayomi_core/modules/manga/archive_reader/providers/archive_reader_providers.dart';
+import 'package:mangayomi_core/bridge.dart';
 import 'package:mangayomi_core/utils/extensions/others.dart';
 import 'package:mangayomi_core/utils/localized_message.dart';
 import 'package:path/path.dart' as p; // For manipulating file system paths
@@ -21,7 +21,7 @@ import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:shiori/shiori.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart'; // Annotations for code generation
-export 'package:mangayomi/services/local_folders.dart';
+export 'package:mangayomi_core/modules/library/providers/local_folders.dart';
 part 'file_scanner.g.dart';
 
 @riverpod

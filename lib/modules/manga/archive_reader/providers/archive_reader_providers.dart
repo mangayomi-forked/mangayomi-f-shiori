@@ -1,1 +1,1 @@
-export 'package:mangayomi/services/archive_reader/providers/archive_reader_providers.dart';
+export 'package:mangayomi_core/modules/manga/archive_reader/providers/archive_reader_providers.dart';

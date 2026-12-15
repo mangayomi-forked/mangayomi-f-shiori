@@ -1,1 +1,1 @@
-export 'package:mangayomi/services/download_manager/download_gate.dart';
+export 'package:mangayomi_core/modules/manga/download/providers/download_gate.dart';

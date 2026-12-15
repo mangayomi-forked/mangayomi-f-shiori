@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/screen_brightness.dart';
+import 'package:mangayomi_core/services/screen_brightness.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

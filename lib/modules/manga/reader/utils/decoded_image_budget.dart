@@ -1,1 +1,1 @@
-export 'package:mangayomi/services/reader/decoded_image_budget.dart';
+export 'package:mangayomi_core/modules/manga/reader/utils/decoded_image_budget.dart';

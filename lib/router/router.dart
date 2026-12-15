@@ -71,7 +71,7 @@ import 'package:mangayomi/modules/more/settings/settings_screen.dart';
 import 'package:mangayomi/modules/more/settings/security/security_screen.dart';
 import 'package:mangayomi/core/navigation/app_navigator.dart';
 import 'package:mangayomi/router/missing_extra_page.dart';
-import 'package:mangayomi/services/crash_route_observer.dart';
+import 'package:mangayomi_core/services/crash_route_observer.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 export 'package:mangayomi/core/navigation/app_navigator.dart' show navigatorKey;
 part 'router.g.dart';

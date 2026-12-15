@@ -13,7 +13,7 @@ import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_pr
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/fetch_item_sources.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';
-import 'package:mangayomi/services/external_browser.dart';
+import 'package:mangayomi_core/services/external_browser.dart';
 
 /// How many sources each repository offers, by its index URL; follows the
 /// sources as a refresh adds or drops some.

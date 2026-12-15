@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/crash_report.dart';
-import 'package:mangayomi/services/crash_report_issue.dart';
+import 'package:mangayomi_core/services/crash_report.dart';
+import 'package:mangayomi_core/services/crash_report_issue.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -591,7 +591,7 @@ void main() {
       final url = buildIssueUrl(report, appVersion: '0.8.8', device: 'Pixel 5');
 
       expect(url.host, 'github.com');
-      expect(url.path, '/kodjodevf/mangayomi/issues/new');
+      expect(url.path, '/mangayomi-forked/mangayomi-forked/issues/new');
       expect(url.queryParameters['template'], 'report_issue.yml');
       expect(url.queryParameters['mangayomi-version'], '0.8.8');
       expect(url.queryParameters['device'], 'Pixel 5');

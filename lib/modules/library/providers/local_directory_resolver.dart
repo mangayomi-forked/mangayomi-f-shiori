@@ -1,1 +1,1 @@
-export 'package:mangayomi/services/local_directory_resolver.dart';
+export 'package:mangayomi_core/modules/library/providers/local_directory_resolver.dart';

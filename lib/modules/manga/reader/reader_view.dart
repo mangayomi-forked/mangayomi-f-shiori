@@ -3,13 +3,13 @@ import 'dart:math';
 
 import 'package:mangayomi/modules/reader_common/missing_chapters_warning.dart';
 import 'package:mangayomi/modules/reader_common/key_bindings.dart';
-import 'package:mangayomi/services/download_manager/delete_after_reading.dart';
+import 'package:mangayomi_core/services/download_manager/delete_after_reading.dart';
 import 'package:mangayomi/modules/manga/reader/utils/download_ahead.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:mangayomi/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart'
     as ssiv;
-import 'package:mangayomi/services/volume_keys.dart';
+import 'package:mangayomi_core/services/volume_keys.dart';
 import 'package:mangayomi/modules/more/settings/reader/reader_screen.dart'
     show getReaderModeName;
 import 'package:mangayomi/modules/reader_common/utils/reader_orientation.dart';
@@ -20,7 +20,7 @@ import 'package:mangayomi/modules/reader_common/reader_chapter_navigation.dart';
 import 'package:shiori/shiori.dart';
 import 'package:mangayomi/modules/reader_common/providers/chapter_display.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/services/discord_rpc.dart';
+import 'package:mangayomi_core/utils/discord_rpc.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/manga/reader/mixins/reader_double_page_mixin.dart';
@@ -51,7 +51,7 @@ import 'package:mangayomi/modules/manga/reader/utils/reader_page_index_math.dart
 import 'package:mangayomi/modules/manga/reader/providers/reader_controller_provider.dart';
 import 'package:mangayomi/modules/manga/reader/providers/manga_reader_provider.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
-import 'package:mangayomi/services/reader/decoded_image_budget.dart';
+import 'package:mangayomi_core/modules/manga/reader/utils/decoded_image_budget.dart';
 import 'package:mangayomi_core/utils/system_ui.dart';
 import 'package:mangayomi/modules/anime/widgets/desktop_fullscreen_button.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';

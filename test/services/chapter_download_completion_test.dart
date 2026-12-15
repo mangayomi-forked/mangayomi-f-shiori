@@ -23,7 +23,7 @@ import 'package:mangayomi/modules/manga/download/providers/convert_to_cbz.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
 import 'package:mangayomi_core/repositories/db_write_queue.dart';
 import 'package:mangayomi_core/services/chapter_cache.dart';
-import 'package:mangayomi/services/download_manager/download_isolate_pool.dart';
+import 'package:mangayomi_core/services/download_manager/download_isolate_pool.dart';
 import 'package:mangayomi_core/services/get_chapter_pages.dart';
 import 'package:mangayomi_core/utils/headers.dart';
 import 'package:mangayomi_core/utils/reg_exp_matcher.dart';

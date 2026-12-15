@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/reader/decoded_image_budget.dart';
+import 'package:mangayomi_core/modules/manga/reader/utils/decoded_image_budget.dart';
 
 void main() {
   group('DecodedImageBudget', () {

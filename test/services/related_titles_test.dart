@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/services/anilist_discovery.dart';
 import 'package:mangayomi_core/services/discovery/service_availability.dart';
-import 'package:mangayomi/services/related_titles.dart';
+import 'package:mangayomi_core/services/related_titles.dart';
 
 DiscoveryRelation _relation(
   String relationType, {

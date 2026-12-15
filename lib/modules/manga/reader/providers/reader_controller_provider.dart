@@ -11,7 +11,7 @@ import 'package:mangayomi_core/repositories/chapter_repository.dart';
 import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:mangayomi/modules/more/settings/downloads/providers/downloads_state_provider.dart';
 import 'package:mangayomi_core/utils/extensions/chapter_extensions.dart';
-import 'package:mangayomi/services/download_manager/delete_after_reading.dart';
+import 'package:mangayomi_core/services/download_manager/delete_after_reading.dart';
 import 'package:mangayomi_core/utils/extensions/manga_extensions.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'reader_controller_provider.g.dart';

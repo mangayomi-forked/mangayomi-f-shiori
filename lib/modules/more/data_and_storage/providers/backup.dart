@@ -18,7 +18,7 @@ import 'package:mangayomi_core/repositories/source_preference_repository.dart';
 import 'package:mangayomi_core/repositories/source_repository.dart';
 import 'package:mangayomi_core/repositories/track_repository.dart';
 import 'package:mangayomi_core/repositories/update_repository.dart';
-import 'package:mangayomi/services/backup_password_storage.dart';
+import 'package:mangayomi_core/services/backup_password_storage.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:mangayomi_core/utils/share.dart';
