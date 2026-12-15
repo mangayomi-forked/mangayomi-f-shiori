@@ -63,7 +63,7 @@ import 'package:mangayomi_core/services/background_work/download_work.dart';
 import 'package:mangayomi_core/repositories/chapter_repository.dart';
 import 'package:mangayomi_core/utils/extensions/chapter_extensions.dart';
 import 'package:mangayomi_core/modules/manga/download/providers/download_gate.dart';
-import 'package:mangayomi_core/modules/more/settings/security/providers/security_state_provider.dart';
+import 'package:mangayomi_core/providers/security_state_provider.dart';
 import 'package:mangayomi/modules/more/settings/security/app_lock_screen.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:path_provider/path_provider.dart';
