@@ -48,7 +48,7 @@ abstract class _$BackupEncryptionEnabled extends $Notifier<bool> {
   bool build();
   @$mustCallSuper
   @override
-  WhenComplete runBuild() {
+  Null runBuild() {
     final ref = this.ref as $Ref<bool, bool>;
     final element =
         ref.element
@@ -58,6 +58,7 @@ abstract class _$BackupEncryptionEnabled extends $Notifier<bool> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    element.handleCreate(ref, build);
+    return null;
   }
 }

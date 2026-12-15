@@ -118,32 +118,29 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
       _desktopWebview = await WebviewWindow.create(
         configuration: CreateConfiguration(
           title: widget.title,
-          brightness: Brightness.dark,
-          titleBar: const TitleBarOptions(
-            showNavigation: false,
-            showReload: false,
-          ),
+          titleBarHeight: 0,
           windowWidth: (size.width - 64).round(),
           windowHeight: (size.height - 180).round(),
         ),
       );
-      final navigation = _desktopWebview!.navigationState;
-      navigation.addListener(() {
-        if (!mounted) return;
-        final state = navigation.value;
-        setState(() {
-          _progress = state.isLoading ? 0 : 1;
-          _canGoback = state.canGoBack;
-          _canGoForward = state.canGoForward;
-        });
+      final navigating = _desktopWebview!.isNavigating;
+      navigating.addListener(() {
+        if (mounted) setState(() => _progress = navigating.value ? 0 : 1);
+      });
+      _desktopWebview!.setOnHistoryChangedCallback((canGoBack, canGoForward) {
+        if (mounted) {
+          setState(() {
+            _canGoback = canGoBack;
+            _canGoForward = canGoForward;
+          });
+        }
       });
 
       _cookieTimer = Timer.periodic(const Duration(seconds: 1), (_) async {
         try {
           final cookieList = await _desktopWebview!.getAllCookies();
           final ua =
-              (await _desktopWebview!.evaluateJavaScript("navigator.userAgent"))
-                  as String? ??
+              await _desktopWebview!.evaluateJavaScript("navigator.userAgent") ??
               "";
           final cookie = cookieList
               .map((e) => "${e.name}=${e.value}")
@@ -153,7 +150,7 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
           // also include iframes (ads, captchas).
           final url = await _desktopWebview!.evaluateJavaScript(
             "location.href",
-          ) as String?;
+          );
           if (mounted && url != null && url != 'about:blank' && url != _url) {
             setState(() => _url = url);
           }
@@ -162,6 +159,7 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
         }
       });
       _desktopWebview!
+        ..setBrightness(Brightness.dark)
         ..launch(widget.url)
         ..onClose.whenComplete(() {
           // The native window has already closed itself; mark it so dispose()

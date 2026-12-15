@@ -49,7 +49,7 @@ abstract class _$TotalChapterCacheSizeState extends $Notifier<String> {
   String build();
   @$mustCallSuper
   @override
-  WhenComplete runBuild() {
+  Null runBuild() {
     final ref = this.ref as $Ref<String, String>;
     final element =
         ref.element
@@ -59,7 +59,8 @@ abstract class _$TotalChapterCacheSizeState extends $Notifier<String> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    element.handleCreate(ref, build);
+    return null;
   }
 }
 
@@ -105,7 +106,7 @@ abstract class _$ClearChapterCacheOnAppLaunchState extends $Notifier<bool> {
   bool build();
   @$mustCallSuper
   @override
-  WhenComplete runBuild() {
+  Null runBuild() {
     final ref = this.ref as $Ref<bool, bool>;
     final element =
         ref.element
@@ -115,6 +116,7 @@ abstract class _$ClearChapterCacheOnAppLaunchState extends $Notifier<bool> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    element.handleCreate(ref, build);
+    return null;
   }
 }

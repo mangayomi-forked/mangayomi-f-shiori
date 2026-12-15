@@ -48,7 +48,7 @@ abstract class _$BackupFrequencyState extends $Notifier<int> {
   int build();
   @$mustCallSuper
   @override
-  WhenComplete runBuild() {
+  Null runBuild() {
     final ref = this.ref as $Ref<int, int>;
     final element =
         ref.element
@@ -58,7 +58,8 @@ abstract class _$BackupFrequencyState extends $Notifier<int> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    element.handleCreate(ref, build);
+    return null;
   }
 }
 
@@ -102,7 +103,7 @@ abstract class _$BackupFrequencyOptionsState extends $Notifier<List<int>> {
   List<int> build();
   @$mustCallSuper
   @override
-  WhenComplete runBuild() {
+  Null runBuild() {
     final ref = this.ref as $Ref<List<int>, List<int>>;
     final element =
         ref.element
@@ -112,7 +113,8 @@ abstract class _$BackupFrequencyOptionsState extends $Notifier<List<int>> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    element.handleCreate(ref, build);
+    return null;
   }
 }
 
@@ -155,7 +157,7 @@ abstract class _$AutoBackupLocationState extends $Notifier<(String, String)> {
   (String, String) build();
   @$mustCallSuper
   @override
-  WhenComplete runBuild() {
+  Null runBuild() {
     final ref = this.ref as $Ref<(String, String), (String, String)>;
     final element =
         ref.element
@@ -165,7 +167,8 @@ abstract class _$AutoBackupLocationState extends $Notifier<(String, String)> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    element.handleCreate(ref, build);
+    return null;
   }
 }
 

@@ -47,7 +47,7 @@ abstract class _$KeyBindingsState extends $Notifier<KeyBindings> {
   KeyBindings build();
   @$mustCallSuper
   @override
-  WhenComplete runBuild() {
+  Null runBuild() {
     final ref = this.ref as $Ref<KeyBindings, KeyBindings>;
     final element =
         ref.element
@@ -57,6 +57,7 @@ abstract class _$KeyBindingsState extends $Notifier<KeyBindings> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    element.handleCreate(ref, build);
+    return null;
   }
 }
