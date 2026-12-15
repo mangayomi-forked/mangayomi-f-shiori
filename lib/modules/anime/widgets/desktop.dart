@@ -15,10 +15,10 @@ import 'package:mangayomi_core/modules/anime/providers/anime_player_controller_p
 import 'package:mangayomi/modules/anime/utils/player_focus.dart';
 import 'package:mangayomi/modules/anime/utils/player_shortcuts.dart';
 import 'package:mangayomi/modules/anime/widgets/custom_seekbar.dart';
-import 'package:mangayomi/modules/anime/widgets/desktop_fullscreen_button.dart';
+import 'package:mangayomi/modules/widgets/desktop_fullscreen_button.dart';
 import 'package:mangayomi/modules/anime/widgets/indicator_builder.dart';
 
-export 'package:mangayomi/modules/anime/widgets/desktop_fullscreen_button.dart';
+export 'package:mangayomi/modules/widgets/desktop_fullscreen_button.dart';
 export 'package:mangayomi/modules/anime/widgets/desktop_position_indicator.dart';
 export 'package:mangayomi/modules/anime/widgets/desktop_volume_button.dart';
 import 'package:mangayomi/modules/anime/widgets/player_overlay_surface.dart';
