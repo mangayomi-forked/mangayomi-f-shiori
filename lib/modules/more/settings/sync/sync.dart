@@ -74,7 +74,6 @@ class SyncScreen extends ConsumerWidget {
                       id: 1,
                       preference: syncPreference,
                     ),
-                    ),
                     if (isLogged)
                       _connectionStatusTile(context, ref, connectionStatus),
                   ],
