@@ -8,7 +8,7 @@ import 'package:mangayomi_core/eval/lib.dart';
 import 'package:mangayomi_core/repositories/db.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/services/http/m_client.dart';
+import 'package:mangayomi_core/services/http/m_client.dart';
 import 'package:mangayomi_core/utils/log/log.dart';
 
 class _IsolateData {

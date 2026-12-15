@@ -12,7 +12,7 @@ import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_resolved
 import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_summary_phase.dart';
 import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_widgets.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/get_detail.dart';
+import 'package:mangayomi_core/services/get_detail.dart';
 import 'package:shiori/shiori.dart';
 
 enum _MassMigrationPhase { matching, review, applying, summary }

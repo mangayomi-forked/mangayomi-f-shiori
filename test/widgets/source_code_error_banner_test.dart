@@ -7,8 +7,8 @@ import 'package:mangayomi/l10n/l10n_delegates.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/modules/browse/widgets/source_code_error_banner.dart';
-import 'package:mangayomi/services/get_filter_list.dart';
-import 'package:mangayomi/services/source_code_errors.dart';
+import 'package:mangayomi_core/services/get_filter_list.dart';
+import 'package:mangayomi_core/services/source_code_errors.dart';
 import 'package:shiori/shiori.dart';
 
 class _Developer extends DeveloperModeState {

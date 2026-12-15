@@ -7,7 +7,7 @@ import 'package:mangayomi/modules/more/about/providers/download_file_screen.dart
 import 'package:mangayomi/modules/more/data_and_storage/providers/auto_backup.dart';
 import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
 import 'package:mangayomi/services/discord_rpc.dart';
-import 'package:mangayomi/services/fetch_item_sources.dart';
+import 'package:mangayomi_core/services/fetch_item_sources.dart';
 import 'package:mangayomi_core/services/sync_server.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 

@@ -4,8 +4,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:mangayomi_core/repositories/settings_repository.dart';
-import 'package:mangayomi/services/fetch_sources_list.dart';
-import 'package:mangayomi/services/http/m_client.dart';
+import 'package:mangayomi_core/services/fetch_sources_list.dart';
+import 'package:mangayomi_core/services/http/m_client.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

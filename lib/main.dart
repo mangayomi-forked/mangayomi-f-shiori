@@ -22,7 +22,7 @@ import 'package:mangayomi_core/repositories/custom_button_repository.dart';
 import 'package:mangayomi_core/repositories/db.dart';
 import 'package:mangayomi_core/repositories/track_repository.dart';
 export 'package:mangayomi_core/repositories/db.dart';
-export 'package:mangayomi/services/http/m_client.dart'
+export 'package:mangayomi_core/utils/app_globals.dart'
     show webViewEnvironment, customDns;
 import 'package:mangayomi_core/models/track.dart' as track;
 import 'package:mangayomi/modules/manga/detail/providers/track_state_providers.dart';
@@ -37,11 +37,12 @@ import 'package:mangayomi/router/router.dart';
 import 'package:mangayomi/modules/more/settings/appearance/providers/theme_mode_state_provider.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/l10n/l10n_delegates.dart';
+import 'package:mangayomi_core/utils/app_globals.dart';
 import 'package:mangayomi_core/utils/legacy_material.dart';
 import 'package:mangayomi_core/services/library_updater.dart';
 import 'package:mangayomi_core/services/sync_server.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/services/m_extension_server.dart';
+import 'package:mangayomi_core/services/http/m_client.dart';
+import 'package:mangayomi_core/services/m_extension_server.dart';
 import 'package:mangayomi/services/download_manager/m_downloader.dart';
 import 'package:mangayomi/src/rust/frb_generated.dart';
 import 'package:mangayomi/services/discord_rpc.dart';

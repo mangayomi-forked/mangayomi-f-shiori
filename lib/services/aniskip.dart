@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:mangayomi/services/http/m_client.dart';
+import 'package:mangayomi_core/services/http/m_client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';
 part 'aniskip.g.dart';

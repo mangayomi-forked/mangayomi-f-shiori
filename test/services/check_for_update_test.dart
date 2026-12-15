@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/fetch_sources_list.dart';
+import 'package:mangayomi_core/services/fetch_sources_list.dart';
 
 void main() {
   group('compareVersions Tests', () {

@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi_core/models/source.dart';
-import 'package:mangayomi/services/get_filter_list.dart';
-import 'package:mangayomi/services/get_source_preference.dart';
-import 'package:mangayomi/services/supports_latest.dart';
+import 'package:mangayomi_core/services/get_filter_list.dart';
+import 'package:mangayomi_core/services/get_source_preference.dart';
+import 'package:mangayomi_core/services/supports_latest.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

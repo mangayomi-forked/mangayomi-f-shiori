@@ -13,8 +13,8 @@ import 'package:mangayomi_core/repositories/history_repository.dart';
 import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi_core/repositories/track_repository.dart';
 import 'package:mangayomi_core/repositories/update_repository.dart';
-import 'package:mangayomi/services/get_detail.dart';
-import 'package:mangayomi/services/search.dart';
+import 'package:mangayomi_core/services/get_detail.dart';
+import 'package:mangayomi_core/services/search.dart';
 import 'package:mangayomi_core/utils/chapter_recognition.dart';
 import 'package:mangayomi_core/utils/extensions/string_extensions.dart';
 

@@ -46,7 +46,7 @@ import 'package:mangayomi/modules/reader_common/widgets/reader_app_bar.dart'
 import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/aniskip.dart';
-import 'package:mangayomi/services/get_video_list.dart';
+import 'package:mangayomi_core/services/get_video_list.dart';
 import 'package:mangayomi/services/torrent_server.dart';
 import 'package:mangayomi_core/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi_core/utils/language.dart';

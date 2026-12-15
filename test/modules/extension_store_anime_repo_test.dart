@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:http_interceptor/http_interceptor.dart';
 import 'package:mangayomi_core/models/manga.dart';
-import 'package:mangayomi/services/extension_store_service.dart';
+import 'package:mangayomi_core/services/extension_store_service.dart';
 
 void main() {
   group('ExtensionStoreService anime repo parsing', () {

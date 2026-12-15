@@ -12,10 +12,10 @@ import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_pr
 import 'package:mangayomi/modules/more/settings/general/providers/general_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/modules/more/settings/general/providers/doh_provider_notifier.dart';
-import 'package:mangayomi/services/http/doh/doh_custom_store.dart';
-import 'package:mangayomi/services/http/cf_proxy_store.dart';
+import 'package:mangayomi_core/services/http/doh/doh_custom_store.dart';
+import 'package:mangayomi_core/services/http/cf_proxy_store.dart';
 import 'package:mangayomi_core/services/library_updater.dart';
-import 'package:mangayomi/services/http/doh/doh_providers.dart';
+import 'package:mangayomi_core/services/http/doh/doh_providers.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:mangayomi/modules/onboarding/providers/onboarding_state_provider.dart';
 

@@ -10,9 +10,9 @@ import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/services/fetch_subtitles.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/services/http/rhttp/src/model/settings.dart';
+import 'package:mangayomi_core/services/fetch_subtitles.dart';
+import 'package:mangayomi_core/services/http/m_client.dart';
+import 'package:mangayomi_core/services/http/rhttp/src/model/settings.dart';
 import 'package:mangayomi_core/utils/log/logger.dart';
 import 'package:path/path.dart' as path;
 

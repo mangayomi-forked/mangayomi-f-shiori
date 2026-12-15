@@ -9,7 +9,7 @@ import 'package:mangayomi_core/utils/avif.dart';
 import 'package:mangayomi_core/utils/downloaded_page_file.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';
 import 'package:mangayomi_core/utils/log/logger.dart';
-import 'package:mangayomi/services/http/custom_extended_image_provider.dart';
+import 'package:mangayomi_core/modules/widgets/custom_extended_image_provider.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 

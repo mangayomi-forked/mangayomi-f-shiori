@@ -5,7 +5,7 @@ import 'package:mangayomi/providers/show_updates_badge_state_provider.dart';
 import 'package:mangayomi_core/repositories/source_repository.dart';
 import 'package:mangayomi_core/repositories/update_repository.dart';
 import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/services/fetch_sources_list.dart';
+import 'package:mangayomi_core/services/fetch_sources_list.dart';
 
 class ExtensionBadgeWidget extends ConsumerWidget {
   const ExtensionBadgeWidget({

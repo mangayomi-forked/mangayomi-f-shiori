@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/remote_webview/remote_webview_channel.dart';
+import 'package:mangayomi_core/services/remote_webview/remote_webview_channel.dart';
 
 void main() {
   late List<Map<String, dynamic>> sent;

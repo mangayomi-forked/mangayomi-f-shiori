@@ -15,7 +15,7 @@ import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/migrate_screen.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/services/get_detail.dart';
+import 'package:mangayomi_core/services/get_detail.dart';
 import 'package:shiori/shiori.dart';
 
 /// #1137: tapping a result waited for the title's chapters before opening the

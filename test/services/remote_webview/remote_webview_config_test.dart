@@ -1,6 +1,6 @@
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/remote_webview/remote_webview_config.dart';
+import 'package:mangayomi_core/services/remote_webview/remote_webview_config.dart';
 
 void main() {
   group('RemoteWebViewConfig', () {

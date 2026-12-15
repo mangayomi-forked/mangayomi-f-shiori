@@ -18,10 +18,10 @@ import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_pr
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/models/source.dart';
-import 'package:mangayomi/services/fetch_gate.dart';
-import 'package:mangayomi/services/get_detail.dart';
-import 'package:mangayomi/services/search.dart';
-import 'package:mangayomi/services/source_code_errors.dart';
+import 'package:mangayomi_core/services/fetch_gate.dart';
+import 'package:mangayomi_core/services/get_detail.dart';
+import 'package:mangayomi_core/services/search.dart';
+import 'package:mangayomi_core/services/source_code_errors.dart';
 import 'package:mangayomi_core/utils/date.dart';
 import 'package:mangayomi_core/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi_core/utils/language.dart';

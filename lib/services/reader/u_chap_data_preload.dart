@@ -5,7 +5,7 @@ import 'dart:ui';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi/services/reader/decoded_image_budget.dart';
 import 'package:mangayomi_core/models/page.dart';
-import 'package:mangayomi/services/get_chapter_pages.dart';
+import 'package:mangayomi_core/services/get_chapter_pages.dart';
 
 class UChapDataPreload {
   Chapter? chapter;

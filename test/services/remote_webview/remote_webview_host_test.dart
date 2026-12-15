@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/remote_webview/remote_webview_host.dart';
+import 'package:mangayomi_core/services/remote_webview/remote_webview_host.dart';
 
 class _Headers implements HttpHeaders {
   _Headers(this._values);

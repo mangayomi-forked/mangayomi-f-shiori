@@ -1,1 +1,1 @@
-export 'package:mangayomi/services/extension_preferences_service.dart';
+export 'package:mangayomi_core/services/extension_preferences_service.dart';

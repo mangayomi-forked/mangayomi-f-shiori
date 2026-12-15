@@ -1,1 +1,1 @@
-export 'package:mangayomi/services/http/custom_extended_image_provider.dart';
+export 'package:mangayomi_core/modules/widgets/custom_extended_image_provider.dart';

@@ -13,8 +13,8 @@ import 'package:mangayomi/modules/manga/reader/u_chap_data_preload.dart';
 import 'package:mangayomi/services/reader/tall_image_slices.dart';
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart';
-import 'package:mangayomi/services/downloaded_chapter.dart';
-import 'package:mangayomi/services/get_chapter_pages.dart';
+import 'package:mangayomi_core/services/downloaded_chapter.dart';
+import 'package:mangayomi_core/services/get_chapter_pages.dart';
 import 'package:mangayomi_core/utils/extensions/others.dart';
 
 /// Handles background chapter preloading, evicted archive page reloading,

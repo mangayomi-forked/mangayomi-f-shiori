@@ -10,7 +10,7 @@ import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/repositories/category_repository.dart';
 import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi_core/repositories/source_repository.dart';
-import 'package:mangayomi/services/get_detail.dart';
+import 'package:mangayomi_core/services/get_detail.dart';
 import 'package:mangayomi_core/utils/constant.dart';
 import 'package:mangayomi/modules/manga/detail/manga_detail_view.dart';
 
