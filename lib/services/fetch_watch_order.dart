@@ -1,13 +1,13 @@
 import 'dart:convert';
 
 import 'package:mangayomi_core/models/manga.dart';
-import 'package:mangayomi/services/anilist_discovery.dart';
-import 'package:mangayomi/services/discovery/media_catalog_resolver.dart';
-import 'package:mangayomi/services/discovery/media_lookup_context.dart';
-import 'package:mangayomi/services/discovery/search_target.dart';
-import 'package:mangayomi/services/discovery/service_availability.dart';
-import 'package:mangayomi/services/discovery/trakt_discovery.dart';
-import 'package:mangayomi/services/discovery/western_watch_order.dart';
+import 'package:mangayomi_core/services/anilist_discovery.dart';
+import 'package:mangayomi_core/services/discovery/media_catalog_resolver.dart';
+import 'package:mangayomi_core/services/discovery/media_lookup_context.dart';
+import 'package:mangayomi_core/services/discovery/search_target.dart';
+import 'package:mangayomi_core/services/discovery/service_availability.dart';
+import 'package:mangayomi_core/services/discovery/trakt_discovery.dart';
+import 'package:mangayomi_core/services/discovery/western_watch_order.dart';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi_core/utils/constant.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';

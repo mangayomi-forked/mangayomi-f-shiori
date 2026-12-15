@@ -19,7 +19,7 @@ import 'package:mangayomi/modules/more/providers/algorithm_weights_state_provide
 import 'package:mangayomi_core/repositories/history_repository.dart';
 import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi_core/repositories/track_repository.dart';
-import 'package:mangayomi/services/discovery/media_lookup_context.dart';
+import 'package:mangayomi_core/services/discovery/media_lookup_context.dart';
 import 'package:mangayomi/router/push_router.dart';
 import 'package:mangayomi_core/utils/extensions/manga_extensions.dart';
 import 'package:mangayomi_core/utils/extensions/string_extensions.dart';

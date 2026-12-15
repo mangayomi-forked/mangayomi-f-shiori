@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/sync/sync_change_collector.dart';
+import 'package:mangayomi_core/services/sync/sync_change_collector.dart';
 import 'package:mangayomi_sync/mangayomi_sync.dart';
 
 void main() {

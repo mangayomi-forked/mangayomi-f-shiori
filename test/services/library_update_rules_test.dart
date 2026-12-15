@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/manga.dart';
-import 'package:mangayomi/services/library_update_rules.dart';
+import 'package:mangayomi_core/services/library_update_rules.dart';
 
 Manga _manga({Status status = Status.ongoing, List<int>? categories}) => Manga(
   source: 'source',

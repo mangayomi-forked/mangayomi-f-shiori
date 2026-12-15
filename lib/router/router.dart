@@ -13,7 +13,7 @@ import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi_core/models/track.dart';
 import 'package:mangayomi_core/models/track_preference.dart';
 import 'package:mangayomi_core/models/track_search.dart';
-import 'package:mangayomi/services/discovery/media_lookup_context.dart';
+import 'package:mangayomi_core/services/discovery/media_lookup_context.dart';
 import 'package:mangayomi/modules/anime/anime_player_view.dart';
 import 'package:mangayomi/modules/browse/extension/edit_code.dart';
 import 'package:mangayomi/modules/browse/extension/extension_detail.dart';

@@ -7,7 +7,7 @@ import 'package:mangayomi/modules/manga/detail/widgets/detail_header_action.dart
 import 'package:mangayomi/modules/more/providers/algorithm_weights_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/repositories/track_repository.dart';
-import 'package:mangayomi/services/discovery/media_lookup_context.dart';
+import 'package:mangayomi_core/services/discovery/media_lookup_context.dart';
 import 'package:shiori/shiori.dart';
 
 /// A place a title leads to from its detail page.

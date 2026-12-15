@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:archive/archive_io.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/services/background_work/background_work.dart';
+import 'package:mangayomi_core/services/background_work/background_work.dart';
 import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/backup_decoder.dart';
@@ -12,7 +12,7 @@ import 'package:mangayomi/modules/more/data_and_storage/providers/mangayomi_rest
 import 'package:mangayomi/modules/more/data_and_storage/providers/tachiyomi_restore_service.dart';
 import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/sync_server.dart';
+import 'package:mangayomi_core/services/sync_server.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

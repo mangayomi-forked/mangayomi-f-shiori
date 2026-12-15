@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/settings.dart';
-import 'package:mangayomi/services/anilist_discovery.dart';
-import 'package:mangayomi/services/discovery/media_lookup_context.dart';
-import 'package:mangayomi/services/discovery/trakt_discovery.dart';
+import 'package:mangayomi_core/services/anilist_discovery.dart';
+import 'package:mangayomi_core/services/discovery/media_lookup_context.dart';
+import 'package:mangayomi_core/services/discovery/trakt_discovery.dart';
 import 'package:mangayomi/services/recommendation.dart';
 
 http.Response _json(Object body) => http.Response(jsonEncode(body), 200);
