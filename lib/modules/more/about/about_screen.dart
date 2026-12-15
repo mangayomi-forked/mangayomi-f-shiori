@@ -7,9 +7,9 @@ import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:mangayomi_core/eval/model/m_bridge.dart';
-import 'package:mangayomi_core/modules/more/about/providers/check_for_update.dart';
+import 'package:mangayomi/modules/more/about/providers/check_for_update.dart';
 import 'package:mangayomi/modules/more/about/providers/download_file_screen.dart';
-import 'package:mangayomi_core/modules/more/about/providers/get_package_info.dart';
+import 'package:mangayomi/modules/more/about/providers/get_package_info.dart';
 import 'package:mangayomi_core/modules/more/about/providers/logs_state.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi_core/providers/l10n_providers.dart';
@@ -52,7 +52,7 @@ class AboutScreen extends ConsumerWidget {
                         height: 88,
                       ),
                       Text(
-                        l10n.beta_version(data.version),
+                        l10n.beta_version(data),
                         style: context.shiori.caption,
                       ),
                     ],
@@ -128,7 +128,7 @@ class AboutScreen extends ConsumerWidget {
                     IconButton(
                       tooltip: 'GitHub',
                       onPressed: () => _launchInBrowser(
-                        Uri.parse('https://github.com/kodjodevf/mangayomi'),
+                        Uri.parse('https://github.com/mangayomi-forked/mangayomi-shiori'),
                       ),
                       icon: const FaIcon(FontAwesomeIcons.github),
                     ),

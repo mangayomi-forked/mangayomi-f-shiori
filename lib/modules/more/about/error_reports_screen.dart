@@ -6,7 +6,7 @@ import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/crash_report.dart';
 import 'package:mangayomi_core/services/crash_report_issue.dart';
-import 'package:mangayomi_core/utils/device_description.dart';
+import 'package:mangayomi/utils/app_version.dart';
 import 'package:mangayomi_core/services/external_browser.dart';
 
 /// The errors the app caught, and the one button that matters: report it.
@@ -176,9 +176,9 @@ class _ReportTile extends StatelessWidget {
     onReported();
     final url = buildIssueUrl(
       report,
-      appVersion: await appVersionDescription(),
-      device: await deviceDescription(),
+      appVersion: '$appVersion ($appBuild)',
       logs: recentErrorsText(CrashReports.reports),
+      repo: 'mangayomi-forked/mangayomi-shiori',
     );
     if (!await ExternalBrowser.open(url.toString())) {
       await Clipboard.setData(ClipboardData(text: url.toString()));

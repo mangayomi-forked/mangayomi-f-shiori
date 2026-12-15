@@ -1,23 +1,33 @@
 import 'dart:async';
+import 'dart:ffi';
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:mangayomi_core/modules/more/about/providers/check_for_update.dart';
+import 'package:mangayomi/modules/more/about/providers/check_for_update.dart';
+import 'package:mangayomi/utils/app_version.dart';
 import 'package:mangayomi_core/modules/more/about/providers/release_notes.dart';
 import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:mangayomi_core/services/external_browser.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';
+
+/// The ABI name an APK file name carries, for the process that is running.
+/// Preferred over the device's full list because a split APK is installed for
+/// the process ABI, so that is the one its update must carry.
+const _abiNames = {
+  Abi.androidArm: 'armeabi-v7a',
+  Abi.androidArm64: 'arm64-v8a',
+  Abi.androidIA32: 'x86',
+  Abi.androidX64: 'x86_64',
+};
 
 /// Offers [update]. A tap beside the dialog does not close it: that would
 /// stop a download running in it.
@@ -56,7 +66,7 @@ class _DownloadFileScreenState extends ConsumerState<DownloadFileScreen> {
   bool _isDownloading = false;
   bool _isInstalling = false;
   String? _errorMessage;
-  String _currentVersion = '';
+  String _currentVersion = appVersion;
   UpdateAsset? _apk;
 
   http.StreamedResponse? _response;
@@ -72,27 +82,13 @@ class _DownloadFileScreenState extends ConsumerState<DownloadFileScreen> {
   @override
   void initState() {
     super.initState();
-    _currentVersion = widget.currentVersion ?? '';
-    if (widget.currentVersion == null) _loadCurrentVersion();
+    _currentVersion = widget.currentVersion ?? appVersion;
     _apk = pickApk(
       widget.updateAvailable.assets,
       widget.androidAbis ?? const [],
       tv: isTv,
     );
     if (Platform.isAndroid && widget.androidAbis == null) _loadApk();
-  }
-
-  Future<void> _loadCurrentVersion() async {
-    try {
-      final info = await PackageInfo.fromPlatform();
-      if (mounted) {
-        setState(() {
-          _currentVersion = info.version;
-        });
-      }
-    } catch (error, stackTrace) {
-      recordError(error, stack: stackTrace, source: 'download_file_screen');
-    }
   }
 
   /// The APK depends on the device, and so does the size on the button.
@@ -108,7 +104,7 @@ class _DownloadFileScreenState extends ConsumerState<DownloadFileScreen> {
   Future<UpdateAsset?> _apkForDevice() async {
     final abis =
         widget.androidAbis ??
-        (await DeviceInfoPlugin().androidInfo).supportedAbis;
+        [?_abiNames[Abi.current()]];
     return pickApk(widget.updateAvailable.assets, abis, tv: isTv);
   }
 
