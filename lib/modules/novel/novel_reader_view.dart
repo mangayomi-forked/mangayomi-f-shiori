@@ -40,6 +40,7 @@ import 'package:mangayomi/services/get_html_content.dart';
 import 'package:mangayomi/src/rust/api/epub.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:mangayomi_core/utils/system_ui.dart';
+import 'package:mangayomi/modules/anime/widgets/desktop_fullscreen_button.dart';
 import 'package:mangayomi_core/utils/utils.dart';
 import 'package:mangayomi/router/push_router.dart';
 import 'package:mangayomi/services/external_browser.dart';

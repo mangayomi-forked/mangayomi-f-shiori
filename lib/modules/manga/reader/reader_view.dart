@@ -53,6 +53,7 @@ import 'package:mangayomi/modules/manga/reader/providers/manga_reader_provider.d
 import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi/services/reader/decoded_image_budget.dart';
 import 'package:mangayomi_core/utils/system_ui.dart';
+import 'package:mangayomi/modules/anime/widgets/desktop_fullscreen_button.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:window_manager/window_manager.dart';

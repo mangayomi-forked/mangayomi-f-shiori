@@ -2,9 +2,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/modules/anime/providers/anime_player_controller_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi_core/utils/system_ui.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:shiori/shiori.dart';
+import 'package:window_manager/window_manager.dart';
+
+Future<bool> setFullScreen({bool? value}) async {
+  if (value != null) {
+    await windowManager.setFullScreen(value);
+    return value;
+  }
+  final isFullScreen = await windowManager.isFullScreen();
+  await windowManager.setFullScreen(!isFullScreen);
+  return !isFullScreen;
+}
 
 Future<void> changeDesktopFullScreen(
   WidgetRef ref,
