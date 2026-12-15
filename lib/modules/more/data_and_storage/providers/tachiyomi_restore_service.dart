@@ -15,15 +15,15 @@ import 'package:mangayomi/modules/more/data_and_storage/providers/proto/BackupAn
 import 'package:mangayomi/modules/more/data_and_storage/providers/proto/BackupHistory.pb.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/proto/BackupMihon.pb.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/restore_invalidation.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/restore_repository.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
-import 'package:mangayomi/repositories/update_repository.dart';
+import 'package:mangayomi_core/repositories/category_repository.dart';
+import 'package:mangayomi_core/repositories/chapter_repository.dart';
+import 'package:mangayomi_core/repositories/download_repository.dart';
+import 'package:mangayomi_core/repositories/history_repository.dart';
+import 'package:mangayomi_core/repositories/manga_repository.dart';
+import 'package:mangayomi_core/repositories/restore_repository.dart';
+import 'package:mangayomi_core/repositories/source_repository.dart';
+import 'package:mangayomi_core/repositories/track_repository.dart';
+import 'package:mangayomi_core/repositories/update_repository.dart';
 import 'package:protobuf/protobuf.dart';
 
 /// Service responsible for restoring protobuf backups from Mihon, Aniyomi, and Neko.

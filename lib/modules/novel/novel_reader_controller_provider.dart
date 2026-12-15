@@ -1,5 +1,5 @@
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:mangayomi_core/repositories/chapter_repository.dart';
+import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/reader_common/mixins/chapter_reader_settings_mixin.dart';

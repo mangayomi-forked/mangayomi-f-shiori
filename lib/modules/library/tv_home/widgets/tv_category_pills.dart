@@ -5,7 +5,7 @@ import 'package:mangayomi_core/models/category.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/modules/more/categories/widgets/custom_textfield.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
+import 'package:mangayomi_core/repositories/category_repository.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 
 /// The category filter bar under the search row: [All] + a pill per category +

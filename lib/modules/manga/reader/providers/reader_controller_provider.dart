@@ -7,8 +7,8 @@ import 'package:mangayomi/modules/reader_common/mixins/chapter_reader_settings_m
 import 'package:mangayomi/modules/reader_common/mixins/chapter_controller_mixin.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/more/providers/incognito_mode_state_provider.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:mangayomi_core/repositories/chapter_repository.dart';
+import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:mangayomi/modules/more/settings/downloads/providers/downloads_state_provider.dart';
 import 'package:mangayomi_core/utils/extensions/chapter_extensions.dart';
 import 'package:mangayomi/services/download_manager/delete_after_reading.dart';

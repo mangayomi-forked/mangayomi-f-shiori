@@ -4,7 +4,7 @@ import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:shiori/shiori.dart';
 
 /// Whether libraries list their active filters as chips.

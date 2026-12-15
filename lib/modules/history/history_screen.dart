@@ -10,9 +10,9 @@ import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/modules/library/widgets/base_library_tab_screen.dart';
 import 'package:mangayomi/modules/widgets/custom_sliver_grouped_list_view.dart';
 
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:mangayomi_core/repositories/chapter_repository.dart';
+import 'package:mangayomi_core/repositories/history_repository.dart';
+import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi_core/models/history.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/modules/history/providers/isar_providers.dart';

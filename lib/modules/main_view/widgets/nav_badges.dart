@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/modules/updates/providers/updates_last_seen_provider.dart';
 import 'package:mangayomi/providers/show_updates_badge_state_provider.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
-import 'package:mangayomi/repositories/update_repository.dart';
+import 'package:mangayomi_core/repositories/source_repository.dart';
+import 'package:mangayomi_core/repositories/update_repository.dart';
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/services/fetch_sources_list.dart';
 

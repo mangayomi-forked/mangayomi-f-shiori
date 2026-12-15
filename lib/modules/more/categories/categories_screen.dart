@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
+import 'package:mangayomi_core/repositories/category_repository.dart';
 import 'package:mangayomi_core/models/category.dart';
 import 'package:mangayomi_core/models/changed.dart';
 import 'package:mangayomi_core/models/manga.dart';

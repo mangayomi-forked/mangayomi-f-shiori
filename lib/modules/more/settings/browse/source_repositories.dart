@@ -7,7 +7,7 @@ import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/models/source.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:mangayomi_core/repositories/source_repository.dart';
 import 'package:mangayomi/services/extension_update.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';

@@ -7,7 +7,7 @@ import 'package:mangayomi/modules/manga/detail/providers/update_manga_detail_pro
 import 'package:mangayomi/modules/manga/detail/providers/isar_providers.dart';
 import 'package:mangayomi/modules/widgets/error_text.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:mangayomi_core/repositories/source_repository.dart';
 
 class MangaReaderDetail extends ConsumerStatefulWidget {
   final int mangaId;

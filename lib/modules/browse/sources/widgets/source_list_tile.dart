@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:mangayomi_core/repositories/source_repository.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/modules/widgets/entry_badge_chip.dart';

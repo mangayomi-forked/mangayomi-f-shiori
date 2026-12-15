@@ -4,7 +4,7 @@ import 'package:shiori/shiori.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/track.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
+import 'package:mangayomi_core/repositories/track_repository.dart';
 import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';

@@ -8,7 +8,7 @@ import 'package:mangayomi_core/eval/lib.dart';
 import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/page.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
+import 'package:mangayomi_core/repositories/download_repository.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/video.dart';
 import 'package:mangayomi/modules/library/providers/file_scanner.dart';

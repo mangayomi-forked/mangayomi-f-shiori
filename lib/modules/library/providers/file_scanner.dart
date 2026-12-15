@@ -16,9 +16,9 @@ import 'package:path/path.dart' as p; // For manipulating file system paths
 import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/models/manga.dart'; // Has Manga model and ItemType enum
 import 'package:mangayomi_core/models/chapter.dart'; // Has Chapter model with archivePath
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:mangayomi_core/repositories/chapter_repository.dart';
+import 'package:mangayomi_core/repositories/manga_repository.dart';
+import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:shiori/shiori.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart'; // Annotations for code generation
 export 'package:mangayomi/services/local_folders.dart';

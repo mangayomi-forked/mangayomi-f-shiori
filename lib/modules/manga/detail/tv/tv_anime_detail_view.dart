@@ -16,9 +16,9 @@ import 'package:mangayomi/modules/manga/detail/tv/widgets/tv_detail_left_info.da
 import 'package:mangayomi/modules/manga/detail/tv/widgets/tv_detail_top_bar.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/tracking_menu.dart';
 import 'package:mangayomi/modules/more/providers/algorithm_weights_state_provider.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
+import 'package:mangayomi_core/repositories/history_repository.dart';
+import 'package:mangayomi_core/repositories/manga_repository.dart';
+import 'package:mangayomi_core/repositories/track_repository.dart';
 import 'package:mangayomi/services/discovery/media_lookup_context.dart';
 import 'package:mangayomi/router/push_router.dart';
 import 'package:mangayomi_core/utils/extensions/manga_extensions.dart';

@@ -13,7 +13,7 @@ import 'package:mangayomi_core/eval/model/m_pages.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/models/source.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
 import 'package:mangayomi/modules/manga/home/providers/state_provider.dart';
 import 'package:mangayomi/modules/manga/home/widget/filter_widget.dart';

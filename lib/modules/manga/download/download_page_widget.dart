@@ -9,7 +9,7 @@ import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_gate.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
+import 'package:mangayomi_core/repositories/download_repository.dart';
 import 'package:mangayomi_core/utils/extensions/chapter_extensions.dart';
 import 'package:mangayomi_core/utils/extensions/string_extensions.dart';
 import 'package:mangayomi_core/utils/share.dart';

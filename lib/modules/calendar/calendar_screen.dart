@@ -4,7 +4,7 @@ import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi_core/models/manga.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
+import 'package:mangayomi_core/repositories/chapter_repository.dart';
 import 'package:mangayomi/modules/calendar/models/upcoming_ui_model.dart';
 import 'package:mangayomi/modules/calendar/providers/calendar_provider.dart';
 import 'package:mangayomi/modules/calendar/widgets/upcoming_calendar.dart';

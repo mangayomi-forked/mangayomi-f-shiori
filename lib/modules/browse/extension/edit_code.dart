@@ -10,7 +10,7 @@ import 'package:mangayomi_core/eval/interface.dart';
 import 'package:mangayomi_core/eval/lib.dart';
 import 'package:mangayomi_core/eval/model/m_manga.dart';
 import 'package:mangayomi_core/eval/model/m_pages.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:mangayomi_core/repositories/source_repository.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/modules/manga/home/widget/filter_widget.dart';
 import 'package:mangayomi/modules/browse/extension/widgets/extension_code_selection_toolbar.dart';

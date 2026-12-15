@@ -10,7 +10,7 @@ import 'package:mangayomi/modules/library/providers/file_scanner.dart';
 import 'package:mangayomi/modules/onboarding/widgets/onboarding_folder_status.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi_core/utils/local_directory_access.dart';
 import 'package:path/path.dart' as p;
 import 'package:shiori/shiori.dart';

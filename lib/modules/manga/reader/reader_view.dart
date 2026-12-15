@@ -43,7 +43,7 @@ import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/riverpod.dart';
 import 'package:mangayomi/router/push_router.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
+import 'package:mangayomi_core/repositories/chapter_repository.dart';
 import 'package:mangayomi/services/chapter_cache.dart';
 import 'package:mangayomi/services/get_chapter_pages.dart';
 import 'package:mangayomi/modules/reader_common/widgets/chapter_bar_title.dart';

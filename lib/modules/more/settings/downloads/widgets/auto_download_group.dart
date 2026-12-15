@@ -4,7 +4,7 @@ import 'package:mangayomi_core/models/category.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/modules/more/settings/downloads/providers/downloads_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
+import 'package:mangayomi_core/repositories/category_repository.dart';
 import 'package:shiori/shiori.dart';
 
 /// Downloads that start on their own: the new chapters a library update

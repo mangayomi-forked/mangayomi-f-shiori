@@ -10,9 +10,9 @@ import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:mangayomi_core/repositories/chapter_repository.dart';
+import 'package:mangayomi_core/repositories/history_repository.dart';
+import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi_core/utils/item_type_filters.dart';
 import 'package:mangayomi/router/router.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
 import 'package:mangayomi_core/models/settings.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'player_state_provider.g.dart';
 

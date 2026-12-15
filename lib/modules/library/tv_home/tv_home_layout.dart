@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
+import 'package:mangayomi_core/repositories/history_repository.dart';
 
 // Poster width per density scale (0 compact · 1 comfortable · 2 large); row
 // height keeps a poster-plus-title aspect.

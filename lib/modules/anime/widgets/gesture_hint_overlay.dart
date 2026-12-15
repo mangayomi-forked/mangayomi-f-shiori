@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:shiori/shiori.dart';
 
 /// Whether the gesture guide still has to be shown on this device.

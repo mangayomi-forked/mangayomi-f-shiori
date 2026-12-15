@@ -9,7 +9,7 @@ import 'package:shiori/shiori.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
+import 'package:mangayomi_core/repositories/download_repository.dart';
 
 /// Between two chapters: the one just read, the next one (or the end of the
 /// series), and what to do about it.
