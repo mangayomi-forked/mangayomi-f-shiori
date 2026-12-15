@@ -9,7 +9,7 @@ import 'package:mangayomi/modules/novel/novel_reader_controller_provider.dart';
 import 'package:mangayomi/modules/novel/tts/novel_tts_service.dart';
 import 'package:mangayomi/modules/novel/utils/novel_paginator.dart';
 import 'package:mangayomi/modules/novel/widgets/novel_html_content.dart';
-import 'package:mangayomi/src/rust/api/epub.dart';
+import 'package:mangayomi_core/bridge.dart';
 import 'package:shiori/shiori.dart';
 
 /// Encapsulates discrete-page/double-page spread pagination caching,
