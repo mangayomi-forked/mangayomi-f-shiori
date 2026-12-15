@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
@@ -18,8 +19,7 @@ class ExtensionServerActionsGroup extends StatelessWidget {
     required this.onDownloadOrUpdate,
     required this.actionIcon,
     required this.actionLabel,
-    required this.totalBytes,
-    required this.receivedBytes,
+    required this.downloadProgress,
     required this.selectedInstallDirectory,
     required this.requiresJre,
     required this.onChooseInstallDirectory,
@@ -37,8 +37,7 @@ class ExtensionServerActionsGroup extends StatelessWidget {
   final VoidCallback onDownloadOrUpdate;
   final IconData actionIcon;
   final String actionLabel;
-  final int totalBytes;
-  final int receivedBytes;
+  final ValueListenable<ExtensionServerDownloadProgress> downloadProgress;
   final String selectedInstallDirectory;
   final bool requiresJre;
   final VoidCallback onChooseInstallDirectory;
@@ -76,20 +75,29 @@ class ExtensionServerActionsGroup extends StatelessWidget {
               ShioriSpace.s16,
               ShioriSpace.s12,
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: ShioriSpace.s8,
-              children: [
-                ShioriProgressBar(
-                  value: totalBytes > 0 ? receivedBytes / totalBytes : null,
-                ),
-                Text(
-                  totalBytes > 0
-                      ? '${(receivedBytes / 1048576).toStringAsFixed(2)}/${(totalBytes / 1048576).toStringAsFixed(2)} MB'
-                      : l10n.preparing_download,
-                  style: tokens.caption,
-                ),
-              ],
+            child: ValueListenableBuilder<ExtensionServerDownloadProgress>(
+              valueListenable: downloadProgress,
+              builder: (context, progress, _) {
+                final totalBytes = progress.totalBytes;
+                final receivedBytes = progress.receivedBytes;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: ShioriSpace.s8,
+                  children: [
+                    ShioriProgressBar(
+                      value: totalBytes > 0
+                          ? receivedBytes / totalBytes
+                          : null,
+                    ),
+                    Text(
+                      totalBytes > 0
+                          ? '${(receivedBytes / 1048576).toStringAsFixed(2)}/${(totalBytes / 1048576).toStringAsFixed(2)} MB'
+                          : l10n.preparing_download,
+                      style: tokens.caption,
+                    ),
+                  ],
+                );
+              },
             ),
           ),
         ShioriSettingRow(
@@ -115,4 +123,14 @@ class ExtensionServerActionsGroup extends StatelessWidget {
       ],
     );
   }
+}
+
+class ExtensionServerDownloadProgress {
+  final int receivedBytes;
+  final int totalBytes;
+
+  const ExtensionServerDownloadProgress({
+    this.receivedBytes = 0,
+    this.totalBytes = 0,
+  });
 }

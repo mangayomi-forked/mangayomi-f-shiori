@@ -36,8 +36,10 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
   bool _isDownloading = false;
   bool _jreExists = false;
   bool _serverExists = false;
-  int _totalBytes = 0;
-  int _receivedBytes = 0;
+  // Progress is published through a notifier so a download tick repaints only
+  // the progress widget, never the whole screen.
+  final ValueNotifier<ExtensionServerDownloadProgress> _downloadProgress =
+      ValueNotifier(const ExtensionServerDownloadProgress());
   String _selectedInstallDirectory = '';
   String _jrePath = '';
   String _extensionServerPath = '';
@@ -56,6 +58,15 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
       unawaited(_refreshRuntimeStatus());
     });
   }
+
+  @override
+  void dispose() {
+    _downloadProgress.dispose();
+    super.dispose();
+  }
+
+  static const int _progressByteStep = 4 * 1024 * 1024;
+  static const Duration _progressTimeStep = Duration(milliseconds: 250);
 
   bool get _requiresJre => !Platform.isIOS;
 
@@ -130,8 +141,7 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
               onDownloadOrUpdate: _downloadOrUpdate,
               actionIcon: actionIcon,
               actionLabel: actionLabel,
-              totalBytes: _totalBytes,
-              receivedBytes: _receivedBytes,
+              downloadProgress: _downloadProgress,
               selectedInstallDirectory: _selectedInstallDirectory,
               requiresJre: _requiresJre,
               onChooseInstallDirectory: _chooseInstallDirectory,
@@ -254,22 +264,13 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
     final l10n = l10nLocalizations(context)!;
     final release = _validateDownloadAction(l10n);
     if (release == null) return;
-    _setDownloadState(isDownloading: true, receivedBytes: 0, totalBytes: 0);
+    _resetDownloadProgress();
+    _setDownloadState(isDownloading: true);
     final tempDir = await Directory.systemTemp.createTemp('extension-server-');
     final bundleZip = File(path.join(tempDir.path, release.assetName));
     final wasInstalled = _isInstalled;
     try {
-      await ExtensionServerReleaseService.downloadBundle(
-        release: release,
-        destinationZip: bundleZip,
-        onProgress: (received, total) {
-          if (!mounted) return;
-          setState(() {
-            _receivedBytes = received;
-            _totalBytes = total;
-          });
-        },
-      );
+      await _downloadReleaseBundle(release, bundleZip);
       final installDir = await _resolveInstallDirectory();
       await MExtensionServerPlatform(ref).stopServer();
       await _installDownloadedBundle(bundleZip, installDir, l10n);
@@ -288,6 +289,38 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
       }
       _setDownloadState(isDownloading: false);
     }
+  }
+
+  Future<void> _downloadReleaseBundle(
+    ExtensionServerRelease release,
+    File bundleZip,
+  ) async {
+    final stopwatch = Stopwatch()..start();
+    var hasReported = false;
+    var lastReportedAt = Duration.zero;
+    var lastReportedBytes = 0;
+    var lastReceived = 0;
+    var lastTotal = 0;
+    await ExtensionServerReleaseService.downloadBundle(
+      release: release,
+      destinationZip: bundleZip,
+      onProgress: (received, total) {
+        lastReceived = received;
+        lastTotal = total;
+        final elapsed = stopwatch.elapsed;
+        // Bound the tick rate so progress updates cannot starve the download,
+        // even though a tick now only repaints the small progress widget.
+        if (!hasReported ||
+            received - lastReportedBytes >= _progressByteStep ||
+            elapsed - lastReportedAt >= _progressTimeStep) {
+          hasReported = true;
+          lastReportedBytes = received;
+          lastReportedAt = elapsed;
+          _publishDownloadProgress(received, total);
+        }
+      },
+    );
+    _publishDownloadProgress(lastReceived, lastTotal);
   }
 
   Future<void> _chooseInstallDirectory() async {
@@ -400,21 +433,23 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
     });
   }
 
-  void _setDownloadState({
-    required bool isDownloading,
-    int? receivedBytes,
-    int? totalBytes,
-  }) {
+  void _setDownloadState({required bool isDownloading}) {
     if (!mounted) return;
     setState(() {
       _isDownloading = isDownloading;
-      if (receivedBytes != null) {
-        _receivedBytes = receivedBytes;
-      }
-      if (totalBytes != null) {
-        _totalBytes = totalBytes;
-      }
     });
+  }
+
+  void _resetDownloadProgress() {
+    _downloadProgress.value = const ExtensionServerDownloadProgress();
+  }
+
+  void _publishDownloadProgress(int receivedBytes, int totalBytes) {
+    if (!mounted) return;
+    _downloadProgress.value = ExtensionServerDownloadProgress(
+      receivedBytes: receivedBytes,
+      totalBytes: totalBytes,
+    );
   }
 
   _ConfiguredPaths _readConfiguredPaths() {
