@@ -16,16 +16,16 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart'
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:http/io_client.dart';
 import 'package:mangayomi/services/http/rhttp/src/model/settings.dart';
-import 'package:mangayomi/utils/log/log.dart';
+import 'package:mangayomi_core/utils/log/log.dart';
 import 'package:mangayomi/services/http/rhttp/rhttp.dart' as rhttp;
 import 'package:mangayomi/services/http/doh/doh_resolver.dart';
 import 'package:mangayomi/services/http/doh/doh_providers.dart';
 import 'package:mangayomi/services/http/doh/doh_custom_store.dart';
 import 'package:mangayomi/services/http/cf_proxy_store.dart';
 import 'package:mangayomi/services/remote_webview/remote_webview_host.dart';
-import 'package:mangayomi/utils/localized_message.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/localized_message.dart';
+import 'package:mangayomi_core/utils/constant.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
 
 flutter_inappwebview.WebViewEnvironment? webViewEnvironment;
 String? customDns;

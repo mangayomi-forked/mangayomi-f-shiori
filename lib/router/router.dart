@@ -1,5 +1,5 @@
 import 'package:mangayomi/modules/more/settings/keyboard_shortcuts/keyboard_shortcuts_screen.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';

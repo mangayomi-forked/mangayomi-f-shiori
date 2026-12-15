@@ -7,7 +7,7 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:mangayomi/services/remote_webview/darwin_request_interceptor.dart';
 import 'package:mangayomi/services/remote_webview/remote_webview_channel.dart';
 import 'package:mangayomi/services/remote_webview/remote_webview_session.dart';
-import 'package:mangayomi/utils/log/log.dart';
+import 'package:mangayomi_core/utils/log/log.dart';
 
 /// Hosts the WebViews of extensions running in the extension server.
 ///

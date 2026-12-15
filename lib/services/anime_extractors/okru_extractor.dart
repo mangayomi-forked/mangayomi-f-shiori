@@ -2,8 +2,8 @@ import 'package:html/parser.dart' show parse;
 import 'package:http_interceptor/http_interceptor.dart';
 import 'package:mangayomi_core/models/video.dart';
 import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/utils/extensions/dom_extensions.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
+import 'package:mangayomi_core/utils/extensions/dom_extensions.dart';
+import 'package:mangayomi_core/utils/extensions/string_extensions.dart';
 import 'package:path/path.dart' as path;
 
 class OkruExtractor {

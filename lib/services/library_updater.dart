@@ -11,7 +11,7 @@ import 'package:mangayomi/services/background_work/background_work.dart';
 import 'package:mangayomi/services/library_update_rules.dart';
 import 'package:mangayomi/services/update_errors_provider.dart';
 import 'package:mangayomi/services/update_manga_detail_providers.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi_core/utils/log/logger.dart';
 
 /// Tracks whether a library update is running and lets the UI request its
 /// cancellation. The update loop checks [LibraryUpdateState.cancelRequested]

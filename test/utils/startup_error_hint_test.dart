@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/utils/startup_error_hint.dart';
+import 'package:mangayomi_core/utils/startup_error_hint.dart';
 
 void main() {
   test('a database on a disk shared over NFS says so (#652)', () {

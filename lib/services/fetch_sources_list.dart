@@ -13,8 +13,8 @@ import 'package:mangayomi/services/isolate_service.dart';
 import 'package:mangayomi/services/extension_store_service.dart';
 import 'package:mangayomi/services/extension_update.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/log/logger.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
 
 /// The extensions [repo] lists for [itemType] that this version of the app
 /// can run.

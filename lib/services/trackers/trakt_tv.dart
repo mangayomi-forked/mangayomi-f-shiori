@@ -10,13 +10,13 @@ import 'package:mangayomi_core/models/track_search.dart';
 import 'package:mangayomi_core/models/oauth.dart';
 import 'package:mangayomi/providers/track_providers.dart';
 import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi_core/utils/log/logger.dart';
 
 import 'base_tracker.dart';
 import 'expiring_oauth_tracker.dart';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
 part 'trakt_tv.g.dart';
 
 @riverpod

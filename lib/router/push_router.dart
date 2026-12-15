@@ -5,6 +5,7 @@ import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:mangayomi_core/utils/extensions/manga_extensions.dart';
 import 'package:shiori/shiori.dart';
 
 Future<void> pushMangaReaderView({
@@ -60,5 +61,33 @@ void pushReplacementMangaReaderView({
     case ItemType.novel:
       context.pushReplacement('/novelReaderView', extra: chapter.id!);
       break;
+  }
+}
+
+extension ChapterReaderExtension on Chapter {
+  Future<void> pushToReaderView(
+    BuildContext context, {
+    bool ignoreIsRead = false,
+  }) async {
+    if (ignoreIsRead || !isRead!) {
+      await pushMangaReaderView(context: context, chapter: this);
+    } else {
+      final filteredChaps = manga.value!.getChapterListForReading();
+      bool exist = false;
+      for (var filteredChap in filteredChaps) {
+        if (filteredChap.toJson().toString() == toJson().toString()) {
+          exist = true;
+        }
+        if (exist && !filteredChap.isRead!) {
+          await pushMangaReaderView(context: context, chapter: filteredChap);
+          return;
+        }
+      }
+      // Nothing unread after it (the last chapter, all read, or hidden by
+      // the filters): open this one again rather than do nothing.
+      if (context.mounted) {
+        await pushMangaReaderView(context: context, chapter: this);
+      }
+    }
   }
 }

@@ -9,7 +9,7 @@ import 'package:mangayomi/repositories/db.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/utils/log/log.dart';
+import 'package:mangayomi_core/utils/log/log.dart';
 
 class _IsolateData {
   final SendPort sendPort;

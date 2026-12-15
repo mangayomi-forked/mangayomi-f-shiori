@@ -6,9 +6,9 @@ import 'package:flutter/foundation.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/page.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/utils/extensions/others.dart';
-import 'package:mangayomi/utils/error_toast.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi_core/utils/extensions/others.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/log/logger.dart';
 
 /// Service managing the disk cache for chapter page lists
 ///

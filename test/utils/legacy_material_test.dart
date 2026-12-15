@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart' as legacy;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi/l10n/l10n_delegates.dart';
-import 'package:mangayomi/utils/legacy_material.dart';
+import 'package:mangayomi_core/utils/legacy_material.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Packages such as bot_toast, table_calendar and media_kit_video still build

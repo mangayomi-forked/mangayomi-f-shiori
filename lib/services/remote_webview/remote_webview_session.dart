@@ -9,7 +9,7 @@ import 'package:mangayomi/services/http/m_client.dart' show webViewEnvironment;
 import 'package:mangayomi/services/remote_webview/darwin_request_interceptor.dart';
 import 'package:mangayomi/services/remote_webview/remote_webview_channel.dart';
 import 'package:mangayomi/services/remote_webview/remote_webview_config.dart';
-import 'package:mangayomi/utils/log/log.dart';
+import 'package:mangayomi_core/utils/log/log.dart';
 
 /// One `android.webkit.WebView` of an extension, hosted here as a headless
 /// WebView.

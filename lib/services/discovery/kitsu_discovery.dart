@@ -6,7 +6,7 @@ import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/services/anilist_discovery.dart';
 import 'package:mangayomi/services/discovery/title_match.dart';
 import 'package:mangayomi/services/discovery/service_availability.dart';
-import 'package:mangayomi/utils/constant.dart';
+import 'package:mangayomi_core/utils/constant.dart';
 
 /// Kitsu, used when AniList will not answer.
 ///

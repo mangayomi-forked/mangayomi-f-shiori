@@ -5,7 +5,7 @@ import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:mangayomi/services/local_directory_resolver.dart';
-import 'package:mangayomi/utils/localized_message.dart';
+import 'package:mangayomi_core/utils/localized_message.dart';
 import 'package:path/path.dart' as p;
 import 'package:shiori/shiori.dart';
 

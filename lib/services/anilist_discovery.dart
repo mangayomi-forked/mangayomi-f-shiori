@@ -5,8 +5,8 @@ import 'package:http/http.dart' as http;
 import 'package:mangayomi/services/discovery/kitsu_discovery.dart';
 import 'package:mangayomi/services/discovery/service_availability.dart';
 import 'package:mangayomi_core/models/manga.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/constant.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
 
 /// AniList public GraphQL discovery client. No login required for browsing, so
 /// this is separate from the AniList *tracker* (which is OAuth'd).

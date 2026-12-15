@@ -25,8 +25,8 @@ import 'package:mangayomi/repositories/db_write_queue.dart';
 import 'package:mangayomi/services/chapter_cache.dart';
 import 'package:mangayomi/services/download_manager/download_isolate_pool.dart';
 import 'package:mangayomi/services/get_chapter_pages.dart';
-import 'package:mangayomi/utils/headers.dart';
-import 'package:mangayomi/utils/reg_exp_matcher.dart';
+import 'package:mangayomi_core/utils/headers.dart';
+import 'package:mangayomi_core/utils/reg_exp_matcher.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 

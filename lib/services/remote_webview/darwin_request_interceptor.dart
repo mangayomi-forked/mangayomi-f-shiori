@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:mangayomi/services/remote_webview/remote_webview_host.dart';
-import 'package:mangayomi/utils/log/log.dart';
+import 'package:mangayomi_core/utils/log/log.dart';
 
 /// `shouldInterceptRequest` for WKWebView, which has no such API.
 ///
