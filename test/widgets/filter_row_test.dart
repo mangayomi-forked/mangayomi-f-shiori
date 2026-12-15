@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations.dart';
+import 'package:mangayomi_core/l10n/app_delegates.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/chapter_filter_list_tile_widget.dart';
 import 'package:shiori/shiori.dart';
 

@@ -2,7 +2,7 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart' as legacy;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
+import 'package:mangayomi_core/l10n/app_delegates.dart';
 import 'package:mangayomi_core/utils/legacy_material.dart';
 import 'package:material_ui/material_ui.dart';
 

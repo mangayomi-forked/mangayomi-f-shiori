@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations.dart';
+import 'package:mangayomi_core/l10n/app_delegates.dart';
 import 'package:mangayomi/modules/more/about/licenses_screen.dart';
 import 'package:shiori/shiori.dart';
 

@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations.dart';
+import 'package:mangayomi_core/l10n/app_delegates.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/modules/library/providers/file_scanner.dart';
 import 'package:mangayomi_core/models/settings.dart';
@@ -11,7 +11,7 @@ import 'package:mangayomi_core/modules/more/settings/browse/providers/browse_sta
 import 'package:mangayomi_core/providers/reader_state_provider.dart';
 import 'package:mangayomi/modules/onboarding/onboarding_screen.dart';
 import 'package:mangayomi/modules/main_view/nav_groups.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 
 /// Mounted the way main.dart mounts it: from the builder of a routed app, so
 /// there is a real Router and a real back button dispatcher above it. A plain

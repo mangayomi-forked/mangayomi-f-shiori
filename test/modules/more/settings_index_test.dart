@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/l10n/generated/app_localizations_en.dart';
-import 'package:mangayomi/l10n/generated/app_localizations_fr.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations_en.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations_fr.dart';
 import 'package:mangayomi/modules/more/settings/settings_index.dart';
 import 'package:mangayomi/modules/more/settings/settings_search.dart';
 
