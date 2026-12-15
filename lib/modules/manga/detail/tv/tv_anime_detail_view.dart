@@ -20,10 +20,10 @@ import 'package:mangayomi/repositories/history_repository.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/repositories/track_repository.dart';
 import 'package:mangayomi/services/discovery/media_lookup_context.dart';
-import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
-import 'package:mangayomi/utils/extensions/manga_extensions.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
-import 'package:mangayomi/utils/utils.dart';
+import 'package:mangayomi/router/push_router.dart';
+import 'package:mangayomi_core/utils/extensions/manga_extensions.dart';
+import 'package:mangayomi_core/utils/extensions/string_extensions.dart';
+import 'package:mangayomi_core/utils/utils.dart';
 import 'package:shiori/shiori.dart';
 
 /// TV-only, d-pad-first anime detail. Equal split, screen-padded: the hero

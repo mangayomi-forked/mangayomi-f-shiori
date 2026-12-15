@@ -11,7 +11,7 @@ import 'package:mangayomi/repositories/category_repository.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
 import 'package:mangayomi/services/get_detail.dart';
-import 'package:mangayomi/utils/constant.dart';
+import 'package:mangayomi_core/utils/constant.dart';
 import 'package:mangayomi/modules/manga/detail/manga_detail_view.dart';
 
 enum _DuplicateLibraryAction { addAnyway, migrate }

@@ -6,8 +6,8 @@ import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
 import 'package:mangayomi/modules/more/providers/incognito_mode_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
-import 'package:mangayomi/utils/extensions/manga_extensions.dart';
+import 'package:mangayomi/router/push_router.dart';
+import 'package:mangayomi_core/utils/extensions/manga_extensions.dart';
 import 'package:shiori/shiori.dart';
 
 /// The chapter the reader last opened in [manga], or null when there is

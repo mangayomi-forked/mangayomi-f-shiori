@@ -11,12 +11,12 @@ import 'package:mangayomi/services/fetch_item_sources.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/modules/browse/extension/widgets/foreign_updates_dialog.dart';
 import 'package:mangayomi/services/extension_update.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
 import 'package:mangayomi/services/fetch_sources_list.dart';
-import 'package:mangayomi/utils/language.dart';
+import 'package:mangayomi_core/utils/language.dart';
 import 'package:mangayomi/modules/browse/extension/widgets/extension_list_tile_widget.dart';
 import 'package:mangayomi/modules/browse/widgets/extension_server_warning_banner.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 
 class ExtensionScreen extends ConsumerStatefulWidget {
   final ItemType itemType;

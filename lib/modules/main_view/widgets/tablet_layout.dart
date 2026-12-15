@@ -1,5 +1,5 @@
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/constant.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter/services.dart';

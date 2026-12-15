@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/utils/haptics.dart';
+import 'package:mangayomi_core/utils/haptics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/library/providers/library_filter_provider.dart';
@@ -9,10 +9,10 @@ import 'package:mangayomi/modules/library/providers/library_state_provider.dart'
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
 import 'package:mangayomi/modules/manga/widgets/manga_image_card_widget.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/headers.dart';
-import 'package:mangayomi/utils/extensions/manga_extensions.dart';
+import 'package:mangayomi_core/utils/cached_network.dart';
+import 'package:mangayomi_core/utils/constant.dart';
+import 'package:mangayomi_core/utils/headers.dart';
+import 'package:mangayomi_core/utils/extensions/manga_extensions.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 

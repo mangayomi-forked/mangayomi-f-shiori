@@ -9,8 +9,8 @@ import 'package:mangayomi/modules/manga/download/providers/download_provider.dar
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
-import 'package:mangayomi/utils/haptics.dart';
+import 'package:mangayomi_core/utils/extensions/chapter_extensions.dart';
+import 'package:mangayomi_core/utils/haptics.dart';
 import 'package:shiori/shiori.dart';
 
 /// The swipe actions on a chapter row, wherever the row is: a series'

@@ -15,7 +15,7 @@ import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
 import 'package:mangayomi/modules/more/categories/providers/isar_providers.dart';
 import 'package:mangayomi/modules/more/providers/downloaded_only_state_provider.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/utils/extensions/manga_extensions.dart';
+import 'package:mangayomi_core/utils/extensions/manga_extensions.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/modules/library/tv_home/widgets/tv_home_top_bar.dart';
 import 'package:mangayomi/modules/library/tv_home/widgets/tv_home_hero.dart';

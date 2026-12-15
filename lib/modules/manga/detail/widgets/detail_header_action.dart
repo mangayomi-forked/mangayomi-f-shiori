@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/utils/haptics.dart';
+import 'package:mangayomi_core/utils/haptics.dart';
 import 'package:shiori/shiori.dart';
 
 /// One of the quick actions under a series' cover: an icon over a short

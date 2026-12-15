@@ -18,8 +18,8 @@ import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/get_source_preference.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/utils/language.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/language.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:mangayomi/services/external_browser.dart';
 
 class ExtensionDetail extends ConsumerStatefulWidget {

@@ -8,9 +8,9 @@ import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/modules/manga/archive_reader/providers/archive_reader_providers.dart';
 import 'package:mangayomi/src/rust/api/epub.dart';
-import 'package:mangayomi/utils/manga_cover_actions.dart';
+import 'package:mangayomi_core/utils/manga_cover_actions.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-export 'package:mangayomi/utils/manga_cover_actions.dart'
+export 'package:mangayomi_core/utils/manga_cover_actions.dart'
     show Uint8ListExtensions;
 part 'local_archive.g.dart';
 

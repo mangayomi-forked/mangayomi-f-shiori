@@ -4,7 +4,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:mangayomi/modules/widgets/collapsing_header.dart';
-import 'package:mangayomi/utils/item_type_localization.dart';
+import 'package:mangayomi_core/utils/item_type_localization.dart';
 import 'package:mangayomi/modules/main_view/nav_groups.dart';
 import 'package:mangayomi/modules/main_view/widgets/nav_group_swipe.dart';
 import 'package:mangayomi/modules/main_view/widgets/nav_group_switcher.dart';
@@ -15,7 +15,7 @@ import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/library/tv_home/tv_anime_home_view.dart';
 import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:mangayomi/modules/library/providers/add_torrent.dart';
 import 'package:mangayomi/modules/library/providers/isar_providers.dart';
 import 'package:mangayomi/modules/library/providers/library_filter_provider.dart';

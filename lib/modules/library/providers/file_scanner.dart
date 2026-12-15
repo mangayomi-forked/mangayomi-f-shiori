@@ -10,8 +10,8 @@ import 'package:mangayomi/services/local_folders.dart';
 import 'package:mangayomi/modules/library/providers/local_file_classifier.dart';
 import 'package:mangayomi/services/archive_reader/providers/archive_reader_providers.dart';
 import 'package:mangayomi/src/rust/api/epub.dart';
-import 'package:mangayomi/utils/extensions/others.dart';
-import 'package:mangayomi/utils/localized_message.dart';
+import 'package:mangayomi_core/utils/extensions/others.dart';
+import 'package:mangayomi_core/utils/localized_message.dart';
 import 'package:path/path.dart' as p; // For manipulating file system paths
 import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/models/manga.dart'; // Has Manga model and ItemType enum

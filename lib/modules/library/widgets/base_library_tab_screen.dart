@@ -10,9 +10,9 @@ import 'package:mangayomi/modules/library/widgets/search_text_form_field.dart';
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
-import 'package:mangayomi/utils/item_type_filters.dart';
-import 'package:mangayomi/utils/item_type_localization.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/item_type_filters.dart';
+import 'package:mangayomi_core/utils/item_type_localization.dart';
 
 abstract class BaseLibraryTabScreenState<T extends ConsumerStatefulWidget>
     extends ConsumerState<T>

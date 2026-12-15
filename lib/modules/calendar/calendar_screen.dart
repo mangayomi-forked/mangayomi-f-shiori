@@ -13,10 +13,10 @@ import 'package:mangayomi/modules/calendar/widgets/upcoming_item.dart'
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/date.dart';
-import 'package:mangayomi/utils/fetch_interval.dart';
-import 'package:mangayomi/utils/item_type_filters.dart';
-import 'package:mangayomi/utils/item_type_localization.dart';
+import 'package:mangayomi_core/utils/date.dart';
+import 'package:mangayomi_core/utils/fetch_interval.dart';
+import 'package:mangayomi_core/utils/item_type_filters.dart';
+import 'package:mangayomi_core/utils/item_type_localization.dart';
 import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
 
 class CalendarScreen extends ConsumerStatefulWidget {
