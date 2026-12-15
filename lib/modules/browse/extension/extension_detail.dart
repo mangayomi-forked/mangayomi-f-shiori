@@ -159,7 +159,7 @@ class _ExtensionDetailState extends ConsumerState<ExtensionDetail> {
                   ),
                 ],
               ),
-            SizedBox(height: pageBottomInsets(context).bottom),
+            SizedBox(height: pageBottomInsets(context, systemBar: true).bottom),
           ],
         ),
       ),

@@ -98,7 +98,7 @@ void main() {
             enabled: enabled,
             child: Builder(
               builder: (context) {
-                inset = pageBottomInsets(context).bottom;
+                inset = pageBottomInsets(context, systemBar: true).bottom;
                 return const SizedBox();
               },
             ),

@@ -89,7 +89,7 @@ class _LicenseTextScreen extends StatelessWidget {
       appBar: AppBar(title: Text(package.name)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(ShioriSpace.s16)
-            .add(pageBottomInsets(context)),
+            .add(pageBottomInsets(context, systemBar: true)),
         child: SelectableText(
           package.texts.join('\n\n${'-' * 40}\n\n'),
           style: context.shiori.text.meta.copyWith(

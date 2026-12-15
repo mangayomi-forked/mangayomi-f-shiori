@@ -22,7 +22,7 @@ class SuperListViewWidget extends StatelessWidget {
       color: context.shiori.color.ink0,
       child: SuperListView.builder(
         padding: const EdgeInsets.only(top: ShioriSpace.s12)
-            .add(pageBottomInsets(context)),
+            .add(pageBottomInsets(context, systemBar: true)),
         controller: controller,
         itemCount: itemCount,
         itemBuilder: itemBuilder,

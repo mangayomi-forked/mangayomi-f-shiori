@@ -37,7 +37,7 @@ class GridViewWidget extends StatelessWidget {
                         ShioriSpace.s12,
                       )
                     : const EdgeInsets.only(top: ShioriSpace.s12))
-                .add(pageBottomInsets(context)),
+                .add(pageBottomInsets(context, systemBar: true)),
         controller: controller,
         gridDelegate: (gridSize == null || gridSize == 0)
             ? SliverGridDelegateWithMaxCrossAxisExtent(
