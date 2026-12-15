@@ -11,7 +11,7 @@ import 'package:mangayomi/main.dart' as app;
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/modules/manga/detail/manga_detail_main.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
+import 'package:mangayomi_core/providers/storage_provider.dart';
 import 'package:shiori/shiori.dart';
 
 void main() {

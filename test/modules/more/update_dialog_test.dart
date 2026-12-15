@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/l10n/l10n_delegates.dart';
-import 'package:mangayomi/modules/more/about/providers/check_for_update.dart';
+import 'package:mangayomi_core/modules/more/about/providers/check_for_update.dart';
 import 'package:mangayomi/modules/more/about/providers/download_file_screen.dart';
-import 'package:mangayomi/modules/more/about/providers/release_notes.dart';
+import 'package:mangayomi_core/modules/more/about/providers/release_notes.dart';
 import 'package:shiori/shiori.dart';
 
 const _apk = UpdateAsset(

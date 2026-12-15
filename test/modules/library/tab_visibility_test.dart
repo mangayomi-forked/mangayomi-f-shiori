@@ -5,8 +5,8 @@ import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/l10n/l10n_delegates.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/modules/library/widgets/base_library_tab_screen.dart';
-import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
+import 'package:mangayomi_core/modules/main_view/providers/tv_mode_provider.dart';
+import 'package:mangayomi_core/providers/reader_state_provider.dart';
 
 List<String> _hidden = [];
 

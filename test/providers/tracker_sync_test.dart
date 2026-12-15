@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/providers/track_state_providers.dart';
+import 'package:mangayomi_core/providers/track_state_providers.dart';
 
 /// Stands for the reader or player: a provider gone as soon as it is left.
 final _screen = Provider.autoDispose<TrackerSync>(

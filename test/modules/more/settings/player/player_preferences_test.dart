@@ -7,8 +7,8 @@ import 'package:isar_community/isar.dart';
 import 'package:mangayomi/main.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/models/source.dart';
-import 'package:mangayomi/modules/more/settings/player/providers/player_decoder_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/player/providers/player_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/player/providers/player_decoder_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/player/providers/player_state_provider.dart';
 import 'package:mangayomi_core/repositories/settings_repository.dart';
 
 /// The player's fit outlives the episode (#996), subtitles can start off
@@ -46,15 +46,15 @@ void main() {
 
   test('the fit chosen in one episode is the next one\'s', () async {
     final first = ProviderContainer();
-    expect(first.read(playerVideoFitStateProvider), BoxFit.contain);
-    first.read(playerVideoFitStateProvider.notifier).set(BoxFit.cover);
+    expect(first.read(playerVideoFitPreferenceStateProvider), BoxFit.contain);
+    first.read(playerVideoFitPreferenceStateProvider.notifier).set(BoxFit.cover);
     // set() queues its write; this waits for it.
     await settingsRepository.transaction(() {});
     first.dispose();
 
     final next = ProviderContainer();
     addTearDown(next.dispose);
-    expect(next.read(playerVideoFitStateProvider), BoxFit.cover);
+    expect(next.read(playerVideoFitPreferenceStateProvider), BoxFit.cover);
   });
 
   test('an unknown fit falls back to contain', () {
@@ -65,7 +65,7 @@ void main() {
     );
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    expect(container.read(playerVideoFitStateProvider), BoxFit.contain);
+    expect(container.read(playerVideoFitPreferenceStateProvider), BoxFit.contain);
   });
 
   test('subtitles are on by default and can be turned off', () async {

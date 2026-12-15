@@ -13,7 +13,7 @@ import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/update.dart';
 import 'package:mangayomi/modules/updates/updates_screen.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
+import 'package:mangayomi_core/providers/storage_provider.dart';
 import 'package:mangayomi_core/utils/constant.dart';
 import 'package:shiori/shiori.dart';
 

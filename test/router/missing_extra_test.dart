@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/l10n/l10n_delegates.dart';
-import 'package:mangayomi/providers/browse_state_provider.dart';
+import 'package:mangayomi_core/providers/browse_state_provider.dart';
 import 'package:mangayomi/router/missing_extra_page.dart';
 import 'package:mangayomi/router/router.dart';
 import 'package:shiori/shiori.dart';

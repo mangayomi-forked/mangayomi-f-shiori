@@ -16,7 +16,7 @@ import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi_core/models/update.dart';
 import 'package:mangayomi/modules/history/history_screen.dart';
-import 'package:mangayomi/modules/history/providers/isar_providers.dart';
+import 'package:mangayomi_core/modules/history/providers/isar_providers.dart';
 import 'package:mangayomi/modules/updates/updates_screen.dart';
 import 'package:shiori/shiori.dart';
 

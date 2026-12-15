@@ -14,8 +14,8 @@ import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/modules/browse/browse_screen.dart';
 import 'package:mangayomi/modules/browse/extension/extension_screen.dart';
 import 'package:mangayomi/modules/browse/sources/sources_screen.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
+import 'package:mangayomi_core/providers/reader_state_provider.dart';
+import 'package:mangayomi_core/providers/storage_provider.dart';
 import 'package:shiori/shiori.dart';
 
 void main() {
