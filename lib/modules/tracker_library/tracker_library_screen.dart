@@ -165,10 +165,7 @@ class _TrackerLibraryScreenState extends ConsumerState<TrackerLibraryScreen> {
                 ),
                 width: 60,
                 height: 70,
-                child: Image.asset(
-                  trackInfos(trackerProvider.syncId).$1,
-                  height: 30,
-                ),
+                child: trackerIcon(trackerProvider.syncId),
               ),
             ),
           ),

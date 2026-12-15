@@ -20,7 +20,7 @@ class TrackerLogo extends StatelessWidget {
         height: side,
         color: trackInfos(syncId).$3,
         padding: const EdgeInsets.all(ShioriSpace.s8),
-        child: Image.asset(trackInfos(syncId).$1),
+        child: trackerIcon(syncId, imageHeight: null),
       ),
     );
   }

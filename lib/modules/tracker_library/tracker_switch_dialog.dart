@@ -158,7 +158,7 @@ Widget _buildListTile(
         width: 60,
         height: 70,
         child: isManga == null
-            ? Image.asset(trackInfos(syncId).$1, height: 30)
+            ? trackerIcon(syncId)
             : Icon(
                 isManga
                     ? Symbols.collections_bookmark_rounded
