@@ -6,7 +6,7 @@ import 'package:mangayomi/modules/more/data_and_storage/providers/pre_import_bac
 import 'package:mangayomi/modules/more/data_and_storage/providers/restore.dart';
 import 'package:mangayomi_core/modules/more/settings/sync/providers/sync_providers.dart';
 import 'package:mangayomi/modules/more/widgets/dialog_actions.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';
 
 class RollbackLastChangeTile extends ConsumerWidget {

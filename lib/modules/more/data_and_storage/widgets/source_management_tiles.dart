@@ -8,7 +8,7 @@ import 'package:mangayomi/modules/mass_migration/models/mass_migration_models.da
 import 'package:mangayomi/modules/more/data_and_storage/providers/delete_source.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/pre_import_backup.dart';
 import 'package:mangayomi/modules/more/widgets/dialog_actions.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/repositories/chapter_repository.dart';
 import 'package:mangayomi/router/router.dart';
 

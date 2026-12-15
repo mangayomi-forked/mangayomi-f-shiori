@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi_core/providers/browse_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/providers/reader_state_provider.dart';
 import 'package:mangayomi/router/router.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';

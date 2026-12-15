@@ -6,7 +6,7 @@ import 'package:mangayomi/modules/reader_common/mixins/reader_gestures.dart';
 import 'package:mangayomi/modules/reader_common/key_bindings.dart';
 import 'package:mangayomi_core/modules/more/settings/player/providers/player_state_provider.dart';
 import 'package:mangayomi/modules/widgets/keyboard_shortcuts_dialog.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:shiori/shiori.dart';
 

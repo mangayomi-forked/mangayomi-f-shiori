@@ -6,7 +6,7 @@ import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/backup_compression.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/repositories/category_repository.dart';
 import 'package:mangayomi_core/repositories/chapter_repository.dart';
 import 'package:mangayomi_core/repositories/custom_button_repository.dart';

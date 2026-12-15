@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/modules/browse/providers/browse_initial_tab_provider.dart';
@@ -15,7 +15,7 @@ import 'package:mangayomi/modules/onboarding/widgets/language_list.dart';
 import 'package:mangayomi/modules/onboarding/widgets/onboarding_controls.dart';
 import 'package:mangayomi/modules/onboarding/widgets/onboarding_steps.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi/router/router.dart';
 import 'package:mangayomi_core/utils/constant.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';

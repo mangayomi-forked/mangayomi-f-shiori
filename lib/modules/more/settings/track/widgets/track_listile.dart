@@ -5,7 +5,7 @@ import 'package:mangayomi_core/models/track_preference.dart';
 import 'package:mangayomi_core/modules/more/settings/track/providers/track_providers.dart';
 import 'package:mangayomi/modules/more/widgets/dialog_actions.dart';
 import 'package:mangayomi/modules/widgets/tracker_account_avatar.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi/modules/widgets/tracker_logo.dart';
 import 'package:mangayomi_core/utils/constant.dart';
 

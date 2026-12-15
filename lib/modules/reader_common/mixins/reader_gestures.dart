@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/modules/reader_common/key_bindings.dart';
 import 'package:mangayomi/modules/widgets/keyboard_shortcuts_dialog.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 
 /// The keys of each shortcut, as shown to the reader, in the order the
 /// list of shortcuts shows them. [isReverseHorizontal] swaps the arrows

@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations.dart';
 import 'package:mangayomi_core/repositories/chapter_repository.dart';
 import 'package:mangayomi_core/repositories/download_repository.dart';
 import 'package:mangayomi_core/models/download.dart';
 import 'package:mangayomi/modules/widgets/entry_badge_chip.dart';
 import 'package:mangayomi_core/modules/manga/download/providers/download_provider.dart';
 import 'package:mangayomi_core/modules/manga/download/providers/download_gate.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/download_manager/download_queue_order.dart';
 import 'package:mangayomi_core/utils/extensions/chapter_extensions.dart';
 import 'package:mangayomi/modules/widgets/tv_menu.dart';

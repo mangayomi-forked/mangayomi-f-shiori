@@ -8,7 +8,7 @@ import 'package:mangayomi_core/services/volume_keys.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi_core/models/settings.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/providers/reader_state_provider.dart';
 
 /// The groups the reader settings are split into, each its own screen.

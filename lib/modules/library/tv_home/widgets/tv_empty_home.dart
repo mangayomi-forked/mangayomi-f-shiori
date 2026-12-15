@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';

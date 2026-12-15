@@ -8,7 +8,7 @@ import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi_core/modules/browse/extension/providers/extensions_provider.dart';
 import 'package:mangayomi_core/services/fetch_item_sources.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi/modules/browse/extension/widgets/foreign_updates_dialog.dart';
 import 'package:mangayomi_core/services/extension_update.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';

@@ -10,7 +10,7 @@ import 'package:mangayomi_core/utils/constant.dart';
 import 'package:marquee/marquee.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/manga.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/date.dart';
 import 'package:mangayomi/router/push_router.dart';
 import 'package:mangayomi_core/utils/extensions/string_extensions.dart';

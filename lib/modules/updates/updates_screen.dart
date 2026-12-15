@@ -17,7 +17,7 @@ import 'package:mangayomi/modules/updates/update_errors_screen.dart';
 import 'package:mangayomi_core/services/update_errors_provider.dart';
 import 'package:mangayomi_core/modules/history/providers/isar_providers.dart';
 import 'package:mangayomi/modules/library/widgets/library_update_runner.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi/router/router.dart';
 import 'package:mangayomi_core/services/library_updater.dart';
 import 'package:mangayomi_core/utils/date.dart';

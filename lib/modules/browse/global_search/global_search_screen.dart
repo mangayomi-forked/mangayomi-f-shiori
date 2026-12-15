@@ -13,7 +13,7 @@ import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi_core/repositories/source_repository.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/migrate_screen.dart';
 import 'package:mangayomi/modules/manga/home/manga_home_screen.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi/router/router.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi_core/services/fetch_gate.dart';

@@ -6,7 +6,7 @@ import 'package:mangayomi_core/providers/reader_state_provider.dart';
 import 'package:mangayomi_core/modules/novel/novel_reader_controller_provider.dart';
 import 'package:mangayomi_core/modules/more/settings/appearance/providers/app_font_family.dart';
 import 'package:mangayomi/modules/novel/utils/novel_reader_fonts.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi/modules/novel/widgets/novel_settings_controls.dart';
 
 class ReaderSettingsTab extends ConsumerStatefulWidget {

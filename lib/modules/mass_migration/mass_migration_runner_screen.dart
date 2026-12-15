@@ -11,7 +11,7 @@ import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_matching
 import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_resolved_item_card.dart';
 import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_summary_phase.dart';
 import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_widgets.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/get_detail.dart';
 import 'package:shiori/shiori.dart';
 

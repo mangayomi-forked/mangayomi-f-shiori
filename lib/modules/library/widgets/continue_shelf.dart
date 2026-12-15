@@ -6,7 +6,7 @@ import 'package:mangayomi_core/models/history.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/modules/history/providers/isar_providers.dart';
 import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/repositories/chapter_repository.dart';
 import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi_core/repositories/settings_repository.dart';

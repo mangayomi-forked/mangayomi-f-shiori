@@ -8,7 +8,7 @@ import 'package:mangayomi_core/modules/library/providers/file_scanner.dart';
 import 'package:mangayomi_core/modules/library/providers/library_state_provider.dart';
 import 'package:mangayomi_core/modules/library/providers/local_archive.dart';
 import 'package:mangayomi_core/modules/manga/detail/providers/state_providers.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/providers/storage_provider.dart';
 import 'package:mangayomi_core/repositories/download_repository.dart';
 import 'package:mangayomi_core/repositories/manga_repository.dart';

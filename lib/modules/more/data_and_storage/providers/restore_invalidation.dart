@@ -10,7 +10,7 @@ import 'package:mangayomi_core/modules/more/settings/browse/providers/browse_sta
 import 'package:mangayomi_core/providers/reader_state_provider.dart';
 import 'package:mangayomi_core/providers/show_updates_badge_state_provider.dart';
 import 'package:mangayomi_core/modules/more/settings/sync/providers/sync_providers.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi/router/router.dart';
 
 /// Invalidates UI and cache state across the app after a database restoration.

@@ -12,7 +12,7 @@ import 'package:mangayomi_core/providers/reader_state_provider.dart';
 import 'package:mangayomi_core/modules/novel/novel_reader_controller_provider.dart';
 import 'package:mangayomi/modules/novel/utils/novel_paginator.dart';
 import 'package:mangayomi/modules/novel/utils/reading_time.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 
 /// How far above the bottom edge the novel reader panel's top sits, plus a

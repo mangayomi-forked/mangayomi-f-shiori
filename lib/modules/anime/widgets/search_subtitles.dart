@@ -8,7 +8,7 @@ import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/modules/library/providers/local_folders.dart';
 import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/providers/storage_provider.dart';
 import 'package:mangayomi_core/services/fetch_subtitles.dart';
 import 'package:mangayomi_core/services/http/m_client.dart';

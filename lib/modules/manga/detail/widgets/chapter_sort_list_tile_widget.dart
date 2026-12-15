@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 
 /// One way to sort, in a list of them. The one in use ([showLeading]) has
 /// its label in the accent and an arrow for its direction; tapping it again

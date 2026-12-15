@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 
 /// Asks for the Android proxy's address; a trailing slash is dropped.
 Future<void> showAndroidProxyServerDialog(

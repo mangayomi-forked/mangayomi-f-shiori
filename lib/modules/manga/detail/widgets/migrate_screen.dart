@@ -16,7 +16,7 @@ import 'package:mangayomi_core/modules/manga/detail/providers/track_state_provid
 import 'package:mangayomi/modules/manga/detail/widgets/chapter_filter_list_tile_widget.dart';
 import 'package:mangayomi_core/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi_core/services/fetch_gate.dart';
 import 'package:mangayomi_core/services/get_detail.dart';

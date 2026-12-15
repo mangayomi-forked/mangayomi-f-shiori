@@ -7,7 +7,7 @@ import 'package:mangayomi_core/modules/manga/detail/providers/state_providers.da
 import 'package:mangayomi/modules/manga/detail/widgets/download_quick_menu.dart';
 import 'package:mangayomi/modules/more/categories/providers/isar_providers.dart';
 import 'package:mangayomi/modules/widgets/tv_menu.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 
 /// The detail page's app bar: the normal title/actions bar, or - while a

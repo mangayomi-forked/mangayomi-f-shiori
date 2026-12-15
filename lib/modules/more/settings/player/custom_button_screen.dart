@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi_core/repositories/custom_button_repository.dart';
 import 'package:mangayomi_core/models/custom_button.dart';
 import 'package:mangayomi_core/modules/more/settings/player/providers/custom_buttons_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 
 class CustomButtonScreen extends ConsumerStatefulWidget {
   const CustomButtonScreen({super.key});

@@ -6,7 +6,7 @@ import 'package:mangayomi/modules/main_view/nav_groups.dart';
 import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/modules/library/widgets/base_library_tab_screen.dart';
 import 'package:mangayomi/modules/widgets/custom_sliver_grouped_list_view.dart';
 
@@ -16,7 +16,7 @@ import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi_core/models/history.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/modules/history/providers/isar_providers.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/cached_network.dart';
 import 'package:mangayomi_core/utils/constant.dart';
 import 'package:mangayomi_core/utils/date.dart';

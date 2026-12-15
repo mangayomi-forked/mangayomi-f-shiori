@@ -29,14 +29,14 @@ import 'package:mangayomi_core/modules/manga/detail/providers/track_state_provid
 import 'package:mangayomi/modules/more/data_and_storage/providers/storage_usage.dart';
 import 'package:mangayomi_core/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi_core/modules/more/settings/general/providers/general_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi/modules/onboarding/onboarding_screen.dart';
 import 'package:mangayomi_core/modules/onboarding/providers/onboarding_state_provider.dart';
 import 'package:mangayomi_core/providers/storage_provider.dart';
 import 'package:mangayomi/router/router.dart';
 import 'package:mangayomi_core/modules/more/settings/appearance/providers/theme_mode_state_provider.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations.dart';
+import 'package:mangayomi_core/l10n/app_delegates.dart';
 import 'package:mangayomi_core/utils/app_globals.dart';
 import 'package:mangayomi_core/utils/legacy_material.dart';
 import 'package:mangayomi_core/services/library_updater.dart';

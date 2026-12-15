@@ -8,7 +8,7 @@ import 'package:mangayomi_core/utils/chapter_gaps.dart';
 import 'package:shiori/shiori.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/settings.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/repositories/download_repository.dart';
 
 /// Between two chapters: the one just read, the next one (or the end of the

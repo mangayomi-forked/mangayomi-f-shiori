@@ -44,7 +44,7 @@ import 'package:mangayomi/modules/reader_common/widgets/chapter_bar_title.dart';
 import 'package:mangayomi/modules/reader_common/widgets/reader_app_bar.dart'
     show buildWebViewData;
 import 'package:mangayomi/modules/widgets/progress_center.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/aniskip.dart';
 import 'package:mangayomi_core/services/get_video_list.dart';
 import 'package:mangayomi_core/services/torrent_server.dart';

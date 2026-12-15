@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 
 /// Cancel, then the action, for a dialog built around something other than
 /// a yes-or-no question (which is [showShioriConfirm]). A [confirmColor]

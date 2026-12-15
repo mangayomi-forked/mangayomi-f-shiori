@@ -1,4 +1,4 @@
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations.dart';
 
 /// One setting, or settings screen, that the search in Settings can find.
 class SettingsEntry {

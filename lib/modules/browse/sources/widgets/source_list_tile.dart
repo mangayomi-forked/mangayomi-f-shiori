@@ -7,7 +7,7 @@ import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/modules/widgets/entry_badge_chip.dart';
 import 'package:mangayomi/modules/widgets/tv_row_button.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/cached_network.dart';
 import 'package:mangayomi_core/utils/item_type_localization.dart';
 import 'package:mangayomi_core/utils/language.dart';

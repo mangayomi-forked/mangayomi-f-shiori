@@ -19,7 +19,7 @@ import 'package:mangayomi_core/modules/manga/home/providers/state_provider.dart'
 import 'package:mangayomi/modules/manga/home/widget/filter_widget.dart';
 import 'package:mangayomi/modules/widgets/listview_widget.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/get_filter_list.dart';
 import 'package:mangayomi_core/services/get_latest_updates.dart';
 import 'package:mangayomi_core/services/get_popular.dart';

@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/track_search.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/readmore.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/cached_network.dart';
 import 'package:mangayomi_core/utils/constant.dart';
 

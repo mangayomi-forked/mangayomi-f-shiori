@@ -13,7 +13,7 @@ import 'package:mangayomi/modules/more/settings/browse/extension_server/widgets/
 import 'package:mangayomi/modules/more/settings/browse/extension_server/widgets/extension_server_status_group.dart';
 import 'package:mangayomi/modules/more/settings/browse/extension_server/widgets/ios_runtime_group.dart';
 import 'package:mangayomi_core/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/providers/storage_provider.dart';
 import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:mangayomi_core/services/crash_report.dart';

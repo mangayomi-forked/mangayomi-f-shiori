@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/onboarding/widgets/onboarding_controls.dart';
 import 'package:mangayomi/modules/onboarding/widgets/onboarding_local_folder_section.dart';
 import 'package:mangayomi/modules/onboarding/widgets/onboarding_nav_preview.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:shiori/shiori.dart';
 

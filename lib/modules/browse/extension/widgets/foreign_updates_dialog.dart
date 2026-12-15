@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mangayomi_core/models/source.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/extension_update.dart';
 import 'package:shiori/shiori.dart';
 

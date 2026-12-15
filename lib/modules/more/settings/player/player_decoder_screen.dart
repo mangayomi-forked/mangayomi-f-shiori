@@ -3,7 +3,7 @@ import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/modules/more/settings/player/providers/player_decoder_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 
 class PlayerDecoderScreen extends ConsumerStatefulWidget {

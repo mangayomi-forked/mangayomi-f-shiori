@@ -10,7 +10,7 @@ import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/modules/more/providers/algorithm_weights_state_provider.dart';
 import 'package:mangayomi_core/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi_core/modules/more/settings/general/providers/general_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/modules/more/settings/general/providers/doh_provider_notifier.dart';
 import 'package:mangayomi_core/services/http/doh/doh_custom_store.dart';
 import 'package:mangayomi_core/services/http/cf_proxy_store.dart';

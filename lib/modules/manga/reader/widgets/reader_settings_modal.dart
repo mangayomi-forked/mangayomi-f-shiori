@@ -14,7 +14,7 @@ import 'package:mangayomi_core/modules/manga/reader/providers/color_filter_provi
 import 'package:mangayomi_core/providers/reader_state_provider.dart';
 import 'package:mangayomi/modules/more/settings/reader/reader_screen.dart';
 import 'package:mangayomi/modules/widgets/custom_draggable_tabbar.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 
 String _navLayoutName(int index, BuildContext context) {

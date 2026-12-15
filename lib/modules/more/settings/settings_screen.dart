@@ -8,7 +8,7 @@ import 'package:mangayomi_core/modules/main_view/providers/tv_mode_provider.dart
 import 'package:mangayomi_core/providers/reader_state_provider.dart';
 import 'package:mangayomi/modules/more/settings/settings_search.dart';
 import 'package:mangayomi/modules/more/widgets/list_tile_widget.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 
 class SettingsScreen extends StatelessWidget {

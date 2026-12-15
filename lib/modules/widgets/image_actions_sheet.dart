@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 
 /// The inside of a bottom sheet (open it with showShioriSheet) offering to set an image as the cover, share it or save it
 /// to the gallery. Used for reader pages and for player screenshots.

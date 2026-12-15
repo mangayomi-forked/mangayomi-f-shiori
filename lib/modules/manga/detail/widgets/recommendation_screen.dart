@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/discovery/media_lookup_context.dart';
 import 'package:mangayomi_core/services/recommendation.dart';
 import 'package:mangayomi_core/utils/cached_network.dart';

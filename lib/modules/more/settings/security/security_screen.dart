@@ -5,7 +5,7 @@ import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:mangayomi_core/providers/security_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/secure_screen.dart';
 import 'package:mangayomi_core/utils/app_lock.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';

@@ -40,7 +40,7 @@ import 'package:mangayomi/modules/manga/reader/widgets/reader_slider_preview_ove
 import 'package:mangayomi/modules/reader_common/widgets/auto_scroll_button.dart';
 import 'package:mangayomi/modules/manga/reader/widgets/page_indicator.dart';
 import 'package:mangayomi_core/providers/reader_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/riverpod.dart';
 import 'package:mangayomi/router/push_router.dart';
 import 'package:mangayomi_core/repositories/chapter_repository.dart';

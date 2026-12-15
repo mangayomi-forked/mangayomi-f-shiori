@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mangayomi_core/models/track_preference.dart';
 import 'package:mangayomi/modules/widgets/tracker_account_avatar.dart';
 import 'package:mangayomi_core/repositories/track_repository.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/constant.dart';
 
 class ManageTrackersScreen extends StatelessWidget {

@@ -10,7 +10,7 @@ import 'package:mangayomi_core/modules/more/settings/sync/providers/sync_provide
 import 'package:mangayomi_core/utils/date.dart';
 import 'package:mangayomi_core/models/sync_preference.dart';
 import 'package:mangayomi/modules/more/settings/sync/widgets/sync_listile.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/sync_server.dart';
 import 'package:mangayomi_core/utils/log/logger.dart';
 import 'package:mangayomi_core/services/external_browser.dart';

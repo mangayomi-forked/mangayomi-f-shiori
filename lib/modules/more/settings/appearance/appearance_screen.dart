@@ -8,7 +8,7 @@ import 'package:mangayomi_core/modules/more/settings/appearance/providers/floati
 import 'package:mangayomi_core/modules/more/settings/appearance/providers/theme_mode_state_provider.dart';
 import 'package:mangayomi_core/modules/more/settings/appearance/providers/tint_surfaces_state_provider.dart';
 import 'package:mangayomi/modules/more/settings/appearance/widgets/follow_system_theme_button.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/providers/show_updates_badge_state_provider.dart';
 import 'package:mangayomi_core/utils/date.dart';
 import 'package:mangayomi_core/modules/more/settings/appearance/providers/date_format_state_provider.dart';
@@ -18,7 +18,7 @@ import 'package:mangayomi/modules/more/settings/appearance/widgets/dark_mode_but
 import 'package:mangayomi/modules/more/settings/appearance/widgets/theme_selector.dart';
 import 'package:mangayomi_core/modules/main_view/providers/tv_mode_provider.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
+import 'package:mangayomi_core/l10n/generated/app_localizations.dart';
 import 'package:mangayomi_core/utils/language.dart';
 import 'package:mangayomi_core/modules/more/settings/appearance/providers/app_ui_scale_state_provider.dart';
 

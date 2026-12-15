@@ -14,7 +14,7 @@ import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/modules/manga/detail/providers/export_metadata.dart';
 import 'package:mangayomi/modules/library/widgets/category_selection_dialog.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/extensions/string_extensions.dart';
 import 'package:mangayomi_core/utils/headers.dart';
 import 'package:mangayomi_core/utils/share.dart';

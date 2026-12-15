@@ -17,7 +17,7 @@ import 'package:mangayomi_core/modules/manga/detail/providers/state_providers.da
 import 'package:mangayomi/modules/widgets/error_text.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi/modules/library/widgets/library_update_runner.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/library_updater.dart';
 import 'package:mangayomi_core/utils/item_type_localization.dart';
 import 'package:mangayomi/modules/manga/widgets/manga_image_card_widget.dart';

@@ -14,7 +14,7 @@ import 'package:mangayomi/modules/tracker_library/tracker_library_title.dart';
 import 'package:mangayomi/modules/tracker_library/tracker_section_screen.dart';
 import 'package:mangayomi/modules/tracker_library/tracker_sections_builder.dart';
 import 'package:mangayomi/modules/tracker_library/tracker_switch_dialog.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/providers/reader_state_provider.dart';
 import 'package:mangayomi_core/repositories/track_repository.dart';
 import 'package:mangayomi_core/repositories/tracker_library_cache_repository.dart';

@@ -3,7 +3,7 @@ import 'package:shiori/shiori.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi_core/eval/model/m_bridge.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/crash_report.dart';
 import 'package:mangayomi_core/services/crash_report_issue.dart';
 import 'package:mangayomi_core/utils/device_description.dart';

@@ -12,7 +12,7 @@ import 'package:mangayomi/modules/more/about/providers/download_file_screen.dart
 import 'package:mangayomi_core/modules/more/about/providers/get_package_info.dart';
 import 'package:mangayomi_core/modules/more/about/providers/logs_state.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/crash_report.dart';
 import 'package:mangayomi_core/providers/storage_provider.dart';
 import 'package:mangayomi_core/utils/constant.dart';

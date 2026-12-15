@@ -3,7 +3,7 @@ import 'package:shiori/shiori.dart';
 import 'package:mangayomi/modules/anime/utils/audio_track_label.dart';
 import 'package:mangayomi/modules/anime/utils/video_prefs.dart';
 import 'package:mangayomi/modules/anime/widgets/unified_settings_sheet.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:media_kit/media_kit.dart';
 
 /// The player settings sheet's "audio" section: the audio delay, then one row

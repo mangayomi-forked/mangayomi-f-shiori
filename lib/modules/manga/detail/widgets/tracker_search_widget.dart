@@ -6,7 +6,7 @@ import 'package:mangayomi_core/models/track.dart';
 import 'package:mangayomi_core/models/track_search.dart';
 import 'package:mangayomi_core/modules/manga/detail/providers/track_state_providers.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/cached_network.dart';
 import 'package:mangayomi_core/utils/constant.dart';
 
