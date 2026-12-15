@@ -89,11 +89,18 @@ class AboutScreen extends ConsumerWidget {
                       title: l10n.logs_on,
                       value: enableLogs,
                       onChanged: (value) async {
-                        ref.read(logsStateProvider.notifier).set(value);
-                        if (value) {
-                          await AppLogger.init();
-                        } else {
-                          await AppLogger.dispose();
+                        try {
+                          await ref
+                              .read(logsStateProvider.notifier)
+                              .set(value);
+                        } finally {
+                          // Even if saving the switch failed, this session
+                          // still gets its file.
+                          if (value) {
+                            await AppLogger.init(enabled: true);
+                          } else {
+                            await AppLogger.dispose();
+                          }
                         }
                       },
                     ),
