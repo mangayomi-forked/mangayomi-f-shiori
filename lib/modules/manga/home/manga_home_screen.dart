@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mangayomi_core/eval/model/filter.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi/modules/browse/widgets/source_code_error_banner.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';

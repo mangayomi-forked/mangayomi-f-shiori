@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi_core/models/manga.dart';
-import 'package:mangayomi/modules/more/settings/appearance/providers/blend_level_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/appearance/providers/flex_scheme_color_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/appearance/providers/floating_navigation_bar_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/appearance/providers/pure_black_dark_mode_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/appearance/providers/theme_mode_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/appearance/providers/tint_surfaces_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/providers/show_updates_badge_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
+import 'package:mangayomi_core/modules/more/settings/appearance/providers/blend_level_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/appearance/providers/flex_scheme_color_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/appearance/providers/floating_navigation_bar_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/appearance/providers/pure_black_dark_mode_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/appearance/providers/theme_mode_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/appearance/providers/tint_surfaces_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:mangayomi_core/providers/reader_state_provider.dart';
+import 'package:mangayomi_core/providers/show_updates_badge_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/sync/providers/sync_providers.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/router/router.dart';
 

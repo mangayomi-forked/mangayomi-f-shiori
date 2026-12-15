@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:mangayomi_core/eval/model/source_preference.dart';
 import 'package:mangayomi_core/models/source.dart';
-import 'package:mangayomi/modules/browse/extension/providers/extension_preferences_providers.dart';
+import 'package:mangayomi_core/modules/browse/extension/providers/extension_preferences_providers.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 
 /// An extension's own settings, as it declares them: text, a box to tick, a

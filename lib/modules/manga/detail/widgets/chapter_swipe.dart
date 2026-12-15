@@ -6,7 +6,7 @@ import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_gate.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
+import 'package:mangayomi_core/providers/reader_state_provider.dart';
 import 'package:mangayomi_core/repositories/chapter_repository.dart';
 import 'package:mangayomi_core/repositories/download_repository.dart';
 import 'package:mangayomi_core/utils/extensions/chapter_extensions.dart';

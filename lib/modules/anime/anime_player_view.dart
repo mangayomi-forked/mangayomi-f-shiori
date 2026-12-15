@@ -29,14 +29,14 @@ import 'package:mangayomi/modules/anime/widgets/aniskip_countdown_btn.dart';
 import 'package:mangayomi/modules/anime/widgets/gesture_hint_overlay.dart';
 import 'package:mangayomi/modules/anime/widgets/up_next_chip.dart';
 import 'package:mangayomi/modules/anime/widgets/tv_player_settings_panel.dart';
-import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
+import 'package:mangayomi_core/modules/main_view/providers/tv_mode_provider.dart';
 import 'package:mangayomi/modules/anime/widgets/desktop.dart';
 import 'package:mangayomi/modules/anime/widgets/mobile.dart';
 import 'package:mangayomi/modules/anime/widgets/subtitle_view.dart';
 import 'package:mangayomi/router/push_router.dart';
-import 'package:mangayomi/modules/more/settings/player/providers/player_audio_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/player/providers/player_decoder_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/player/providers/player_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/player/providers/player_audio_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/player/providers/player_decoder_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/player/providers/player_state_provider.dart';
 import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:go_router/go_router.dart';
@@ -367,7 +367,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
 
   late final audioChannel = ref.read(audioChannelStateProvider);
   late final volumeBoostCap = ref.read(volumeBoostCapStateProvider);
-  late final audioDelayMs = ref.read(audioDelayStateProvider);
+  late final audioDelayMs = ref.read(playerAudioDelayStateProvider);
 
   /// Read once the player starts: dispose() can no longer use ref.
   late final bool _rememberVolume;
@@ -467,7 +467,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
   final ValueNotifier<bool> _isCompleted = ValueNotifier(false);
   final ValueNotifier<Duration?> _tempPosition = ValueNotifier(null);
   late final ValueNotifier<BoxFit> _fit = ValueNotifier(
-    ref.read(playerVideoFitStateProvider),
+    ref.read(playerVideoFitPreferenceStateProvider),
   );
   final ValueNotifier<List<(String, int)>> _chapterMarks = ValueNotifier([]);
   final ValueNotifier<int?> _currentChapterMark = ValueNotifier(null);
@@ -492,7 +492,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
   final _subDelayController = TextEditingController(text: "0");
   final _subSpeedController = TextEditingController(text: "1.00");
   late final _audioDelayController = TextEditingController(
-    text: "${ref.read(audioDelayStateProvider)}",
+    text: "${ref.read(playerAudioDelayStateProvider)}",
   );
   int lastRpcTimestampUpdate = DateTime.now().millisecondsSinceEpoch;
 
@@ -653,7 +653,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
     _rememberVolume = ref.read(rememberPlayerVolumeStateProvider);
     // Kept for the next episode, whichever control changed it.
     _fit.addListener(
-      () => ref.read(playerVideoFitStateProvider.notifier).set(_fit.value),
+      () => ref.read(playerVideoFitPreferenceStateProvider.notifier).set(_fit.value),
     );
     _watchStopwatch.start();
     _controller = VideoController(

@@ -9,7 +9,7 @@ import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi_core/repositories/source_repository.dart';
 import 'package:mangayomi_core/services/extension_update.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/fetch_item_sources.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';

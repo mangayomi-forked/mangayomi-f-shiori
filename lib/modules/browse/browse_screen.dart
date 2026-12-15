@@ -8,44 +8,30 @@ import 'package:go_router/go_router.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi_core/repositories/source_repository.dart';
 import 'package:mangayomi_core/models/manga.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
+import 'package:mangayomi_core/providers/reader_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
+import 'package:mangayomi_core/providers/storage_provider.dart';
 import 'package:mangayomi/modules/browse/extension/extension_screen.dart';
 import 'package:mangayomi/modules/browse/sources/sources_screen.dart';
 import 'package:mangayomi/modules/widgets/entry_badge_chip.dart';
 import 'package:mangayomi/modules/widgets/tv_row_button.dart';
-import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
+import 'package:mangayomi_core/modules/main_view/providers/tv_mode_provider.dart';
 import 'package:mangayomi/modules/library/widgets/search_text_form_field.dart';
 import 'package:mangayomi_core/services/fetch_sources_list.dart';
 import 'package:mangayomi_core/utils/item_type_localization.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
-import 'package:mangayomi/modules/browse/providers/browse_initial_tab_provider.dart';
+import 'package:mangayomi_core/modules/browse/providers/browse_initial_tab_provider.dart';
 import 'package:mangayomi/modules/browse/widgets/tv_browse_tab_strip.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/browse/providers/browse_state_provider.dart';
+
+export 'package:mangayomi_core/modules/browse/providers/browse_initial_tab_provider.dart'
+    show BrowseTab, BrowseTabKind;
 
 class BrowseScreen extends ConsumerStatefulWidget {
   const BrowseScreen({super.key});
 
   @override
   ConsumerState<BrowseScreen> createState() => _BrowseScreenState();
-}
-
-enum BrowseTabKind { sources, extensions }
-
-class BrowseTab {
-  final ItemType type;
-  final BrowseTabKind kind;
-
-  const BrowseTab(this.type, this.kind);
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is BrowseTab && type == other.type && kind == other.kind;
-
-  @override
-  int get hashCode => Object.hash(type, kind);
 }
 
 class _BrowseScreenState extends ConsumerState<BrowseScreen>

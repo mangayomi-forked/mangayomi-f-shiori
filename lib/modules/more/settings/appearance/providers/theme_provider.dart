@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'app_font_family.dart';
-import 'blend_level_state_provider.dart';
-import 'flex_scheme_color_state_provider.dart';
-import 'pure_black_dark_mode_state_provider.dart';
-import 'tint_surfaces_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/appearance/providers/app_font_family.dart';
+import 'package:mangayomi_core/providers/blend_level_state_provider.dart';
+import 'package:mangayomi_core/providers/flex_scheme_color_state_provider.dart';
+import 'package:mangayomi_core/providers/pure_black_dark_mode_state_provider.dart';
+import 'package:mangayomi_core/providers/tint_surfaces_state_provider.dart';
 
 import 'package:shiori/shiori.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';

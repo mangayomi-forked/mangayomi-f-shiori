@@ -36,7 +36,7 @@ import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:mangayomi_core/utils/riverpod.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/read_action.dart';
-import 'package:mangayomi/modules/more/providers/incognito_mode_state_provider.dart';
+import 'package:mangayomi_core/modules/more/providers/incognito_mode_state_provider.dart';
 
 class MangaDetailView extends ConsumerStatefulWidget {
   final Widget? titleDescription;

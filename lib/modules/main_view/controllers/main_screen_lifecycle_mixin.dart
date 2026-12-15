@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi_core/models/manga.dart';
-import 'package:mangayomi/modules/more/about/providers/check_for_update.dart';
+import 'package:mangayomi_core/modules/more/about/providers/check_for_update.dart';
 import 'package:mangayomi/modules/more/about/providers/download_file_screen.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/auto_backup.dart';
-import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
+import 'package:mangayomi_core/modules/more/settings/sync/providers/sync_providers.dart';
 import 'package:mangayomi_core/utils/discord_rpc.dart';
 import 'package:mangayomi_core/services/fetch_item_sources.dart';
 import 'package:mangayomi_core/services/sync_server.dart';

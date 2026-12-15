@@ -9,7 +9,7 @@ import 'package:mangayomi_core/utils/manga_cover_actions.dart';
 import 'package:mangayomi/modules/manga/reader/u_chap_data_preload.dart';
 import 'package:mangayomi/modules/widgets/image_actions_sheet.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
+import 'package:mangayomi_core/providers/storage_provider.dart';
 import 'package:mangayomi_core/utils/downloaded_page_file.dart';
 import 'package:mangayomi_core/utils/extensions/others.dart';
 import 'package:mangayomi_core/utils/share.dart';

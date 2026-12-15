@@ -3,7 +3,7 @@ import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi_core/models/settings.dart';
-import 'package:mangayomi/modules/more/settings/player/providers/player_audio_state_provider.dart';
+import 'package:mangayomi_core/modules/more/settings/player/providers/player_audio_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 
@@ -76,17 +76,17 @@ class _PlayerAudioScreenState extends ConsumerState<PlayerAudioScreen> {
               ShioriSliderRow(
                 title: l10n.audio_delay,
                 subtitle: l10n.audio_delay_subtitle,
-                value: ref.watch(audioDelayStateProvider).toDouble(),
+                value: ref.watch(playerAudioDelayStateProvider).toDouble(),
                 min: -5000,
                 max: 5000,
                 divisions: 200,
                 valueLabel: (v) => '${v.round()} ms',
                 defaultValue: 0,
                 onReset: () =>
-                    ref.read(audioDelayStateProvider.notifier).set(0),
+                    ref.read(playerAudioDelayStateProvider.notifier).set(0),
                 resetTooltip: l10n.reset,
                 onChanged: (v) =>
-                    ref.read(audioDelayStateProvider.notifier).set(v.round()),
+                    ref.read(playerAudioDelayStateProvider.notifier).set(v.round()),
               ),
             ],
           ),

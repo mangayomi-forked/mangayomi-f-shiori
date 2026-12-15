@@ -11,7 +11,7 @@ import 'package:mangayomi/modules/manga/reader/mixins/reader_memory_management.d
 import 'package:mangayomi/modules/manga/reader/providers/reader_controller_provider.dart';
 import 'package:mangayomi/modules/manga/reader/u_chap_data_preload.dart';
 import 'package:mangayomi_core/services/reader/tall_image_slices.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
+import 'package:mangayomi_core/providers/reader_state_provider.dart';
 import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart';
 import 'package:mangayomi_core/services/downloaded_chapter.dart';
 import 'package:mangayomi_core/services/get_chapter_pages.dart';
