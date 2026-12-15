@@ -5,11 +5,13 @@ import 'package:mangayomi_core/utils/language.dart';
 /// Turns a language's extensions on or off.
 class ExtensionLangListTileWidget extends StatelessWidget {
   final String lang;
+  final String? label;
   final bool value;
   final Function(bool) onChanged;
   const ExtensionLangListTileWidget({
     super.key,
     required this.lang,
+    this.label,
     required this.value,
     required this.onChanged,
   });
@@ -17,7 +19,7 @@ class ExtensionLangListTileWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ShioriSwitchRow(
-      title: languageName(context, lang.toLowerCase()),
+      title: label ?? languageName(context, lang.toLowerCase()),
       value: value,
       onChanged: onChanged,
     );
