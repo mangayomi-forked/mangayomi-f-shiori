@@ -5,7 +5,7 @@ import 'package:mangayomi/modules/mass_migration/models/mass_migration_models.da
 import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_widgets.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/router/router.dart';
-import 'package:mangayomi/utils/language.dart';
+import 'package:mangayomi_core/utils/language.dart';
 
 class MassMigrationPreviewScreen extends StatefulWidget {
   const MassMigrationPreviewScreen({required this.sourceGroup, super.key});

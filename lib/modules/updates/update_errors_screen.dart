@@ -8,9 +8,9 @@ import 'package:mangayomi/modules/manga/detail/widgets/migrate_screen.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/services/update_errors_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/headers.dart';
+import 'package:mangayomi_core/utils/cached_network.dart';
+import 'package:mangayomi_core/utils/constant.dart';
+import 'package:mangayomi_core/utils/headers.dart';
 
 /// Persistent list of the last library update's failures. Each entry can be
 /// dismissed or migrated away, so recurring source failures don't have to be

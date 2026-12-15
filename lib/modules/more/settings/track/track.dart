@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';

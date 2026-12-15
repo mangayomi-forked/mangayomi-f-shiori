@@ -18,7 +18,7 @@ import 'subsampling_types.dart';
 import 'tiling_engine.dart';
 import '../../u_chap_data_preload.dart';
 
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
 
 import '../../utils/reader_motion.dart';
 

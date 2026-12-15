@@ -8,9 +8,9 @@ import 'package:mangayomi/modules/library/providers/file_scanner.dart';
 import 'package:mangayomi/modules/more/settings/downloads/providers/downloads_state_provider.dart';
 import 'package:mangayomi/modules/more/settings/downloads/widgets/auto_download_group.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
-import 'package:mangayomi/utils/local_directory_access.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/extensions/build_context_extensions.dart';
+import 'package:mangayomi_core/utils/local_directory_access.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:path/path.dart' as p;
 
 class DownloadsScreen extends ConsumerStatefulWidget {

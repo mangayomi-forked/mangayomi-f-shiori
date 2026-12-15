@@ -16,7 +16,7 @@ import 'package:mangayomi/services/http/doh/doh_custom_store.dart';
 import 'package:mangayomi/services/http/cf_proxy_store.dart';
 import 'package:mangayomi/services/library_updater.dart';
 import 'package:mangayomi/services/http/doh/doh_providers.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:mangayomi/modules/onboarding/providers/onboarding_state_provider.dart';
 
 class GeneralScreen extends ConsumerStatefulWidget {

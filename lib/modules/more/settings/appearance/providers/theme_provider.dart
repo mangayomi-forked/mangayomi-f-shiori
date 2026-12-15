@@ -8,7 +8,7 @@ import 'pure_black_dark_mode_state_provider.dart';
 import 'tint_surfaces_state_provider.dart';
 
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 
 /// Material draws a focused InkWell's highlight from the ambient
 /// [ThemeData.focusColor], and the default is nearly invisible on a TV

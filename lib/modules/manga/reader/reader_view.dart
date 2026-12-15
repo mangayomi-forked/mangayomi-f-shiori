@@ -6,7 +6,7 @@ import 'package:mangayomi/modules/reader_common/key_bindings.dart';
 import 'package:mangayomi/services/download_manager/delete_after_reading.dart';
 import 'package:mangayomi/modules/manga/reader/utils/download_ahead.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:mangayomi/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart'
     as ssiv;
 import 'package:mangayomi/services/volume_keys.dart';
@@ -41,7 +41,7 @@ import 'package:mangayomi/modules/reader_common/widgets/auto_scroll_button.dart'
 import 'package:mangayomi/modules/manga/reader/widgets/page_indicator.dart';
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/riverpod.dart';
+import 'package:mangayomi_core/utils/riverpod.dart';
 import 'package:mangayomi/router/push_router.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/services/chapter_cache.dart';
@@ -52,7 +52,7 @@ import 'package:mangayomi/modules/manga/reader/providers/reader_controller_provi
 import 'package:mangayomi/modules/manga/reader/providers/manga_reader_provider.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi/services/reader/decoded_image_budget.dart';
-import 'package:mangayomi/utils/system_ui.dart';
+import 'package:mangayomi_core/utils/system_ui.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:window_manager/window_manager.dart';

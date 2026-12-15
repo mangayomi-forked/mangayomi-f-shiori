@@ -11,8 +11,8 @@ import 'package:mangayomi/modules/more/data_and_storage/widgets/rollback_last_ch
 import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
 import 'package:mangayomi/modules/more/widgets/dialog_actions.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/error_toast.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/log/logger.dart';
 import 'package:shiori/shiori.dart';
 
 /// Whether there's a sync server configured to ask about (regardless of

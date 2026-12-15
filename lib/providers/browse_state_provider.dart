@@ -11,9 +11,9 @@ import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:mangayomi/services/fetch_item_sources.dart';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/services/extension_store_service.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
 part 'browse_state_provider.g.dart';
 
 @riverpod

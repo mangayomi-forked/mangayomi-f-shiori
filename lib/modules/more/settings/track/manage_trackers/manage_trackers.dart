@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:shiori/shiori.dart';
 import 'package:mangayomi/modules/widgets/tracker_logo.dart';
 import 'package:go_router/go_router.dart';
@@ -7,7 +7,7 @@ import 'package:mangayomi_core/models/track_preference.dart';
 import 'package:mangayomi/modules/widgets/tracker_account_avatar.dart';
 import 'package:mangayomi/repositories/track_repository.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/constant.dart';
+import 'package:mangayomi_core/utils/constant.dart';
 
 class ManageTrackersScreen extends StatelessWidget {
   const ManageTrackersScreen({super.key});

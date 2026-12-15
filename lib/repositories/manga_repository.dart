@@ -16,7 +16,7 @@ import 'package:mangayomi/repositories/db_write_queue.dart';
 import 'package:mangayomi/repositories/history_repository.dart';
 import 'package:mangayomi/repositories/track_repository.dart';
 import 'package:mangayomi/repositories/update_repository.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
+import 'package:mangayomi_core/utils/extensions/string_extensions.dart';
 
 class MangaRepository {
   Manga getById(int id) => isar.mangas.getSync(id)!;

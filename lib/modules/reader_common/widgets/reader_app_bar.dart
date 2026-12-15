@@ -4,8 +4,8 @@ import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi/modules/reader_common/widgets/btn_chapter_list_dialog.dart';
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
-import 'package:mangayomi/utils/utils.dart';
+import 'package:mangayomi_core/utils/extensions/string_extensions.dart';
+import 'package:mangayomi_core/utils/utils.dart';
 import 'package:shiori/shiori.dart';
 
 /// The reader's top bar: back, where you are (the series, then the

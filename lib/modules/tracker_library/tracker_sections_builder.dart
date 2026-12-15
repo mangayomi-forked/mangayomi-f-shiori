@@ -6,7 +6,7 @@ import 'package:mangayomi_core/models/track_search.dart';
 import 'package:mangayomi/modules/manga/detail/providers/track_state_providers.dart';
 import 'package:mangayomi/modules/tracker_library/tracker_library_section.dart';
 import 'package:mangayomi/services/trackers/local_tracker.dart';
-import 'package:mangayomi/utils/constant.dart';
+import 'package:mangayomi_core/utils/constant.dart';
 
 /// Builds the list of library sections for the given tracker provider and item type.
 List<TrackLibrarySection> buildTrackerSections({

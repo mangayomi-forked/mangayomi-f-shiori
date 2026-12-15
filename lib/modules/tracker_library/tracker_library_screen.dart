@@ -18,8 +18,8 @@ import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/repositories/track_repository.dart';
 import 'package:mangayomi/repositories/tracker_library_cache_repository.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/item_type_localization.dart';
+import 'package:mangayomi_core/utils/constant.dart';
+import 'package:mangayomi_core/utils/item_type_localization.dart';
 import 'package:shiori/shiori.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 

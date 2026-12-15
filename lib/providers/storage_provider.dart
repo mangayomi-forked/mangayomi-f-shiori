@@ -6,7 +6,7 @@ import 'package:isar_community/isar.dart';
 import 'package:mangayomi_core/eval/model/source_preference.dart';
 import 'package:mangayomi_core/models/category.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
 import 'package:mangayomi_core/models/changed.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/custom_button.dart';
@@ -21,11 +21,11 @@ import 'package:mangayomi_core/models/sync_preference.dart';
 import 'package:mangayomi_core/models/track.dart';
 import 'package:mangayomi_core/models/track_preference.dart';
 import 'package:mangayomi_core/models/tracker_library_cache.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
+import 'package:mangayomi_core/utils/extensions/string_extensions.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:path/path.dart' as path;
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 
 @visibleForTesting
 String? linuxDocumentsFallbackPath(Map<String, String> environment) {

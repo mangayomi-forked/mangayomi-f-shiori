@@ -13,7 +13,7 @@ import 'package:mangayomi/modules/more/data_and_storage/providers/tachiyomi_rest
 import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/sync_server.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'restore.g.dart';

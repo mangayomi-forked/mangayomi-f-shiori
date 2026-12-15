@@ -9,9 +9,9 @@ import 'package:mangayomi_core/models/update.dart';
 import 'package:mangayomi/modules/updates/widgets/update_chapter_list_tile_widget.dart';
 import 'package:mangayomi/modules/widgets/deferred_cover_image.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/headers.dart';
+import 'package:mangayomi_core/utils/cached_network.dart';
+import 'package:mangayomi_core/utils/constant.dart';
+import 'package:mangayomi_core/utils/headers.dart';
 import 'package:shiori/shiori.dart';
 
 /// One series' new chapters on one day.

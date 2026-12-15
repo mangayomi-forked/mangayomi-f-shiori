@@ -3,7 +3,7 @@ import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/utils/chapter_recognition.dart';
+import 'package:mangayomi_core/utils/chapter_recognition.dart';
 
 /// The series whose chapters are listed by number ("Chapter 12") rather
 /// than by the title their source gives them, which can be long, carry the

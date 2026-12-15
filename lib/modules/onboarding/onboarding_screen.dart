@@ -18,9 +18,9 @@ import 'package:mangayomi/modules/onboarding/widgets/onboarding_steps.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/router/router.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/constant.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
 import 'package:shiori/shiori.dart';
 
 /// The nav destination for each library, so a library the user does not read

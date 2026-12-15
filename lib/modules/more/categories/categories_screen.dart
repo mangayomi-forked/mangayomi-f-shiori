@@ -12,8 +12,8 @@ import 'package:mangayomi/modules/more/categories/widgets/custom_textfield.dart'
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/item_type_filters.dart';
-import 'package:mangayomi/utils/item_type_localization.dart';
+import 'package:mangayomi_core/utils/item_type_filters.dart';
+import 'package:mangayomi_core/utils/item_type_localization.dart';
 
 class CategoriesScreen extends ConsumerStatefulWidget {
   final (bool, int) data;

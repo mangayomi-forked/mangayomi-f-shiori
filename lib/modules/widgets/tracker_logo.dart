@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/utils/constant.dart';
+import 'package:mangayomi_core/utils/constant.dart';
 
 /// A tracker's logo on the tracker's own colour, as in its apps: the same
 /// tile wherever a tracker is listed.

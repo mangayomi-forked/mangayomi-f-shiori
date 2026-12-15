@@ -8,9 +8,9 @@ import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi/modules/browse/sources/widgets/source_list_tile.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/headers.dart';
+import 'package:mangayomi_core/utils/cached_network.dart';
+import 'package:mangayomi_core/utils/constant.dart';
+import 'package:mangayomi_core/utils/headers.dart';
 
 class MassMigrationSourceIcon extends StatelessWidget {
   const MassMigrationSourceIcon({required this.source, super.key});

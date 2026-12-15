@@ -6,7 +6,7 @@ import 'package:mangayomi/providers/browse_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/router/router.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:mangayomi_core/utils/error_toast.dart';
 import 'package:shiori/shiori.dart';
 
 /// The page of a route built without what it shows: go_router can rebuild a

@@ -7,7 +7,7 @@ import 'package:mangayomi_core/models/track_preference.dart';
 import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
 import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/providers/track_state_providers.dart';
-import 'package:mangayomi/utils/constant.dart';
+import 'package:mangayomi_core/utils/constant.dart';
 import 'package:shiori/shiori.dart';
 
 /// Shows a dialog to select and switch the active tracker provider and item type.

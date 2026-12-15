@@ -15,7 +15,7 @@ import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart';
 import 'package:mangayomi/services/downloaded_chapter.dart';
 import 'package:mangayomi/services/get_chapter_pages.dart';
-import 'package:mangayomi/utils/extensions/others.dart';
+import 'package:mangayomi_core/utils/extensions/others.dart';
 
 /// Handles background chapter preloading, evicted archive page reloading,
 /// ordered image prefetching, and wide-page splitting for the manga reader.

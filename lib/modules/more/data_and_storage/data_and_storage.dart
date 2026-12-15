@@ -18,7 +18,7 @@ import 'package:mangayomi/modules/more/data_and_storage/widgets/unified_restore.
 import 'package:mangayomi/modules/more/settings/downloads/providers/downloads_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/backup_password_storage.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 
 class DataAndStorage extends ConsumerWidget {
   const DataAndStorage({super.key});

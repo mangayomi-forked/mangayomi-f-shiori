@@ -4,7 +4,7 @@ import 'package:mangayomi/modules/manga/download/providers/download_provider.dar
 import 'package:mangayomi/repositories/download_repository.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:mangayomi/services/download_manager/next_downloads.dart';
-import 'package:mangayomi/utils/extensions/manga_extensions.dart';
+import 'package:mangayomi_core/utils/extensions/manga_extensions.dart';
 
 /// Starts downloading the chapters after [chapter], as many as the Download
 /// ahead setting asks, for a series in the library whose chapter being read

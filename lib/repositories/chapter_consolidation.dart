@@ -7,8 +7,8 @@ import 'package:mangayomi_core/models/history.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/models/update.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
-import 'package:mangayomi/utils/chapter_recognition.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
+import 'package:mangayomi_core/utils/chapter_recognition.dart';
+import 'package:mangayomi_core/utils/extensions/string_extensions.dart';
 import 'package:path/path.dart' as p;
 
 // Published only after commit, while the shared write queue is still held.

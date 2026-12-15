@@ -6,7 +6,7 @@ import 'package:mangayomi/modules/onboarding/widgets/onboarding_controls.dart';
 import 'package:mangayomi/modules/onboarding/widgets/onboarding_local_folder_section.dart';
 import 'package:mangayomi/modules/onboarding/widgets/onboarding_nav_preview.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:shiori/shiori.dart';
 
 /// Formats the display name for a library [ItemType].
