@@ -3,7 +3,7 @@ import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/providers/reader_state_provider.dart';
-import 'package:mangayomi/modules/novel/novel_reader_controller_provider.dart';
+import 'package:mangayomi_core/modules/novel/novel_reader_controller_provider.dart';
 import 'package:mangayomi_core/modules/more/settings/appearance/providers/app_font_family.dart';
 import 'package:mangayomi/modules/novel/utils/novel_reader_fonts.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';

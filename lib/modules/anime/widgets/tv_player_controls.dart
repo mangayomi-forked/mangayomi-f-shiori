@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/modules/anime/providers/auto_play_next_provider.dart';
+import 'package:mangayomi_core/modules/anime/providers/auto_play_next_provider.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:mangayomi/modules/anime/widgets/tv_player_focusable.dart';
 import 'package:mangayomi/modules/anime/widgets/tv_player_pills.dart';

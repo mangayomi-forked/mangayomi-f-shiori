@@ -10,7 +10,7 @@ import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/models/source.dart';
 import 'package:mangayomi_core/models/track.dart';
-import 'package:mangayomi/modules/anime/providers/anime_player_controller_provider.dart';
+import 'package:mangayomi_core/modules/anime/providers/anime_player_controller_provider.dart';
 
 void main() {
   late Directory databaseDirectory;

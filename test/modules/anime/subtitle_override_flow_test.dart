@@ -6,7 +6,7 @@ import 'package:isar_community/isar.dart';
 import 'package:mangayomi/main.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/models/source.dart';
-import 'package:mangayomi/modules/anime/providers/state_provider.dart';
+import 'package:mangayomi_core/modules/anime/providers/state_provider.dart';
 import 'package:mangayomi/modules/anime/utils/mpv_subtitle_options.dart';
 
 void main() {

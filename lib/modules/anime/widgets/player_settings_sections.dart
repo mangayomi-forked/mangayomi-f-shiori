@@ -4,7 +4,7 @@ import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/modules/anime/utils/temporary_playback_speed.dart';
 import 'package:mangayomi_core/models/custom_button.dart';
-import 'package:mangayomi/modules/anime/providers/state_provider.dart';
+import 'package:mangayomi_core/modules/anime/providers/state_provider.dart';
 import 'package:mangayomi/modules/anime/utils/video_prefs.dart';
 import 'package:mangayomi/modules/anime/widgets/subtitle_setting_widget.dart';
 import 'package:mangayomi/modules/anime/widgets/unified_settings_sheet.dart';

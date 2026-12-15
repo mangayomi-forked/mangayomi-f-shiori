@@ -14,7 +14,7 @@ import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/date.dart';
 import 'package:mangayomi/router/push_router.dart';
 import 'package:mangayomi_core/utils/extensions/string_extensions.dart';
-import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
+import 'package:mangayomi_core/modules/manga/detail/providers/state_providers.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/chapter_swipe.dart';
 import 'package:mangayomi/modules/manga/download/download_page_widget.dart';
 import 'package:photo_view/photo_view.dart';

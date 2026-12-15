@@ -8,7 +8,7 @@ import 'package:mangayomi_core/models/track.dart';
 import 'package:mangayomi_core/models/track_preference.dart';
 import 'package:mangayomi/modules/library/widgets/search_text_form_field.dart';
 import 'package:mangayomi_core/modules/main_view/providers/tv_mode_provider.dart';
-import 'package:mangayomi/modules/manga/detail/providers/track_state_providers.dart';
+import 'package:mangayomi_core/modules/manga/detail/providers/track_state_providers.dart';
 import 'package:mangayomi/modules/tracker_library/tracker_library_section.dart';
 import 'package:mangayomi/modules/tracker_library/tracker_library_title.dart';
 import 'package:mangayomi/modules/tracker_library/tracker_section_screen.dart';

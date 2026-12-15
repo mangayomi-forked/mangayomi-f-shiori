@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi_core/models/manga.dart';
-import 'package:mangayomi/modules/library/providers/library_filter_provider.dart';
-import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
+import 'package:mangayomi_core/modules/library/providers/library_filter_provider.dart';
+import 'package:mangayomi_core/modules/manga/detail/providers/state_providers.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 

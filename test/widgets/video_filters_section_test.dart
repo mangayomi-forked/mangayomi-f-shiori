@@ -12,7 +12,7 @@ import 'package:mangayomi/l10n/l10n_delegates.dart';
 import 'package:mangayomi/main.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/models/source.dart';
-import 'package:mangayomi/modules/anime/utils/video_filters.dart';
+import 'package:mangayomi_core/modules/anime/utils/video_filters.dart';
 import 'package:mangayomi/modules/anime/widgets/video_filters_section.dart';
 import 'package:shiori/shiori.dart';
 

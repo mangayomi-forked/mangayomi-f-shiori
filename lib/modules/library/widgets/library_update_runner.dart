@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/models/manga.dart';
-import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
+import 'package:mangayomi_core/modules/manga/download/providers/download_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/services/library_updater.dart';
 import 'package:mangayomi_core/services/update_errors_provider.dart';

@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/repositories/download_repository.dart';
-import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
+import 'package:mangayomi_core/modules/manga/download/providers/download_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/modules/library/widgets/base_library_tab_screen.dart';
 import 'package:mangayomi/modules/widgets/custom_sliver_grouped_list_view.dart';

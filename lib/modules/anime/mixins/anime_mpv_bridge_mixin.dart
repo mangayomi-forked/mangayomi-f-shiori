@@ -16,7 +16,7 @@ import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/models/chapter.dart';
 import 'package:mangayomi_core/models/custom_button.dart';
 import 'package:mangayomi_core/models/settings.dart';
-import 'package:mangayomi/modules/anime/providers/anime_player_controller_provider.dart';
+import 'package:mangayomi_core/modules/anime/providers/anime_player_controller_provider.dart';
 import 'package:mangayomi/modules/anime/utils/mpv_subtitle_options.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi_core/providers/storage_provider.dart';

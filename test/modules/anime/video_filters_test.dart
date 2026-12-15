@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/anime/utils/video_filters.dart';
+import 'package:mangayomi_core/modules/anime/utils/video_filters.dart';
 
 void main() {
   test('nothing saved is no adjustment', () {

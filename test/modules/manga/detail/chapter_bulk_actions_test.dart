@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi_core/models/chapter.dart';
-import 'package:mangayomi/modules/manga/detail/chapter_bulk_actions.dart';
+import 'package:mangayomi_core/modules/manga/detail/chapter_bulk_actions.dart';
 
 void main() {
   Chapter chapter(bool isRead) =>

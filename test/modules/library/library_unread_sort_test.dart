@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/library/providers/library_filter_provider.dart';
+import 'package:mangayomi_core/modules/library/providers/library_filter_provider.dart';
 
 void main() {
   const unread = <String, int>{'read': 0, 'one': 1, 'three': 3, 'two': 2};
