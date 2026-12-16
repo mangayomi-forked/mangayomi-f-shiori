@@ -19,7 +19,7 @@ final _directivePattern = RegExp(
   multiLine: true,
 );
 
-final _corePackagePathPattern = RegExp(r'(^|/)packages/mangayomi_core(/|$)');
+final _corePackagePathPattern = RegExp(r'(^|/)packages/mangayomi[-_]core(/|$)');
 
 /// Posix path that a relative [uri] resolves to from [file].
 String _resolvedTarget(File file, String uri) {
@@ -135,7 +135,7 @@ void main() {
         dartFiles,
         isEmpty,
         reason:
-            'lib/models/ must not be recreated: data models live in the mangayomi_core package (packages/mangayomi_core/lib/models/):\n'
+            'lib/models/ must not be recreated: data models live in the mangayomi_core package (packages/mangayomi-core/lib/models/):\n'
             '${dartFiles.join('\n')}',
       );
     });
@@ -149,7 +149,7 @@ void main() {
         violations,
         isEmpty,
         reason:
-            'Models come from package:mangayomi_core/models/...; never import package:mangayomi/models/ or reach into packages/mangayomi_core/ by a relative or filesystem path:\n'
+            'Models come from package:mangayomi_core/models/...; never import package:mangayomi/models/ or reach into packages/mangayomi-core/ by a relative or filesystem path:\n'
             '${violations.join('\n')}',
       );
     });
@@ -157,18 +157,18 @@ void main() {
     test(
       'Core package boundary checker passes (core never imports the app)',
       () {
-        final script = File('packages/mangayomi_core/tool/check_boundary.sh');
+        final script = File('packages/mangayomi-core/tool/check_boundary.sh');
         expect(
           script.existsSync(),
           isTrue,
-          reason: 'The mangayomi_core submodule and its tool/check_boundary.sh must be checked out.',
+          reason: 'The mangayomi_core package and its tool/check_boundary.sh must be checked out.',
         );
         final result = Process.runSync('sh', [script.path]);
         expect(
           result.exitCode,
           0,
           reason:
-              'packages/mangayomi_core must never import the app (package:mangayomi/) or escape its root:\n'
+              'packages/mangayomi-core must never import the app (package:mangayomi/) or escape its root:\n'
               '${result.stdout}${result.stderr}',
         );
       },
@@ -290,7 +290,7 @@ void main() {
 
     test('Direct Isar singleton (lib/repositories/db.dart) is strictly confined to lib/repositories/ and bootstrap', () {
       final violations = [
-        ..._findImportViolations('packages/mangayomi_core/lib/models', const [
+        ..._findImportViolations('packages/mangayomi-core/lib/models', const [
           'package:mangayomi_core/repositories/db.dart',
         ]),
         ..._findImportViolations('lib/utils', const [
