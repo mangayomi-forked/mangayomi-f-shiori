@@ -1,10 +1,10 @@
-display_name: mangayomi-shiori
+display_name: Mangayomi F Shiori
 
 package_name: mangayomi
 
 maintainer:
   name: mangayomi-forked
-  email: kodjomoustapha@gmail.com
+  email: 106313632+MenaHere@users.noreply.github.com
 
 priority: optional
 
@@ -22,10 +22,10 @@ dependencies:
 essential: false
 
 postinstall_scripts:
-  - echo "Installed mangayomi-shiori successfully"
+  - echo "Installed Mangayomi F Shiori successfully"
   
 postuninstall_scripts:
-  - echo "Uninstalled mangayomi-shiori successfully"
+  - echo "Uninstalled Mangayomi F Shiori successfully"
 icon: assets/app_icons/icon_shiori.png
 
 keywords:

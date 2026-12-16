@@ -12,9 +12,9 @@
 		<true/>
 	</dict>
 	<key>NSDocumentUsageDescription</key>
-	<string>mangayomi-shiori needs access to your files to create and restore backups.</string>
+	<string>Mangayomi F Shiori needs access to your files to create and restore backups.</string>
 	<key>NSDownloadsFolderUsageDescription</key>
-	<string>mangayomi-shiori needs access to Downloads folder to save backups.</string>
+	<string>Mangayomi F Shiori needs access to Downloads folder to save backups.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleExecutable</key>

@@ -173,10 +173,10 @@ flutter_launcher_icons:
 inno_bundle:
   id: 6CB26FFA-E72B-42C3-91E8-594940031CA2
   publisher: mangayomi-forked
-  name: mangayomi-shiori
-  url: https://github.com/mangayomi-forked/mangayomi-forked-shiori/
-  support_url: https://github.com/mangayomi-forked/mangayomi-forked-shiori/
-  updates_url: https://github.com/mangayomi-forked/mangayomi-forked-shiori/releases/
+  name: Mangayomi F Shiori
+  url: https://github.com/mangayomi-forked/mangayomi-f-shiori/
+  support_url: https://github.com/mangayomi-forked/mangayomi-f-shiori/
+  updates_url: https://github.com/mangayomi-forked/mangayomi-f-shiori/releases/
   # The app's own icon: without it the installer showed inno_bundle's.
   installer_icon: windows/runner/resources/app_icon.ico
   languages:

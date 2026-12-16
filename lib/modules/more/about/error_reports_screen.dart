@@ -178,7 +178,7 @@ class _ReportTile extends StatelessWidget {
       report,
       appVersion: '$appVersion ($appBuild)',
       logs: recentErrorsText(CrashReports.reports),
-      repo: 'mangayomi-forked/mangayomi-forked-shiori',
+      repo: 'mangayomi-forked/mangayomi-f-shiori',
     );
     if (!await ExternalBrowser.open(url.toString())) {
       await Clipboard.setData(ClipboardData(text: url.toString()));

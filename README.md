@@ -4,13 +4,13 @@
  <img width=180px height=180px src="assets/app_icons/icon_shiori.png"/>
 </p>
 
-<h1 align="center"> mangayomi-shiori </h1>
+<h1 align="center"> Mangayomi F Shiori </h1>
 
 The Shiori interface of the Mangayomi reader.
 
 ## Install
 
-Download an installer from [Releases](https://github.com/mangayomi-forked/mangayomi-forked-shiori/releases).
+Download an installer from [Releases](https://github.com/mangayomi-forked/mangayomi-f-shiori/releases).
 
 ## Extensions
 

@@ -1,13 +1,13 @@
-[mangayomi-forked/mangayomi-forked-shiori](https://github.com/mangayomi-forked/mangayomi-forked) is a release only repo. Do not try to do edits here. If you want to contribute to this app, the development repo is [mangayomi-forked/mangayomi-forked-dev](https://github.com/mangayomi-forked/mangayomi-dev), and this repo's content can be find at [apps/mangayomi-forked-shiori](https://github.com/mangayomi-forked/mangayomi-dev/tree/main/apps/mangayomi-forked-shiori). So clone that repo and do contribution there.
+[mangayomi-forked/mangayomi-f-shiori](https://github.com/mangayomi-forked/mangayomi-f-shiori) is a release only repo. Do not try to do edits here. If you want to contribute to this app, the development repo is [mangayomi-forked/mangayomi-dev](https://github.com/mangayomi-forked/mangayomi-dev), and this repo's content can be find at [apps/mangayomi-f-shiori](https://github.com/mangayomi-forked/mangayomi-dev/tree/main/apps/mangayomi-f-shiori). So clone that repo and do contribution there.
 
-# mangayomi-shiori
+# Mangayomi F Shiori
 
 The Shiori interface of the Mangayomi reader and watcher, sharing its business
 half with the legacy fork. Sources come from extension repositories the user
 adds; the app ships none.
 
 Monorepo layout, commits, CI and release rules are in the repository root
-`AGENTS.md`. This app lives in `apps/mangayomi-forked-shiori/` on `main`.
+`AGENTS.md`. This app lives in `apps/mangayomi-f-shiori/` on `main`.
 
 ## Where things are
 
@@ -16,7 +16,7 @@ Monorepo layout, commits, CI and release rules are in the repository root
   `lib/eval/` extensions, `lib/providers/` shared state, `lib/utils/` and
   `lib/l10n/` strings, and the native bridge under `lib/ffi/` and
   `lib/src/rust/`. Flutter, Riverpod, Isar. It is shared with
-  `apps/mangayomi-forked/` and consumed from `pubspec.yaml` by relative path,
+  `apps/mangayomi-f/` and consumed from `pubspec.yaml` by relative path,
   never by a published version or submodule. Core and app changes can land in
   the same pull request.
 - `lib/` is the interface half: the screens under `lib/modules/`, `main.dart`,

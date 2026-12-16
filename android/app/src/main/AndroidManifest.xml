@@ -22,7 +22,7 @@
         android:required="false" />
 
    <application
-        android:label="mangayomi-shiori"
+        android:label="Mangayomi F Shiori"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon"
         android:banner="@drawable/tv_banner"

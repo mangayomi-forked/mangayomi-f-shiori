@@ -592,11 +592,11 @@ void main() {
         report,
         appVersion: '0.8.8',
         device: 'Pixel 5',
-        repo: 'mangayomi-forked/mangayomi-forked-shiori',
+        repo: 'mangayomi-forked/mangayomi-f-shiori',
       );
 
       expect(url.host, 'github.com');
-      expect(url.path, '/mangayomi-forked/mangayomi-forked-shiori/issues/new');
+      expect(url.path, '/mangayomi-forked/mangayomi-f-shiori/issues/new');
       expect(url.queryParameters['template'], 'report_issue.yml');
       expect(url.queryParameters['mangayomi-version'], '0.8.8');
       expect(url.queryParameters['device'], 'Pixel 5');
