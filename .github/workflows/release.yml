@@ -1,64 +1,211 @@
 name: Build & Release
 
-# Every platform this fork can build without paying for a certificate:
-# Android and Windows are signed with the fork's own key or not at all, and the
-# iOS build is deliberately unsigned so a sideloading tool can sign it with the
-# user's own Apple ID.
-on:
-  push:
-    branches: [shiori]
-    tags: [v*]
-    paths-ignore:
-      - '**.md'
-  # A manual run builds without touching a tag or a release, so the tag is only
-  # ever cut after the whole pipeline has passed on the same commit.
-  workflow_dispatch:
+# Started by workflow_dispatch from mangayomi-dev with a commit SHA. It copies
+# that app and the shared core into this release repository, commits the sync,
+# and builds every platform from the synced commit. The release and its tag are
+# created only after every build job passes.
 
-# No concurrency group: a fix must be able to report beside the run still
-# working through the slow platforms. Two attempts cannot race for a release,
-# because the publishing step refuses when its commit is no longer the head.
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full commit SHA from mangayomi-dev
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.repository }}-${{ inputs.source_sha }}
+  cancel-in-progress: false
 
 jobs:
-  # The name every artifact is built under: the pushed tag, or the version in
-  # pubspec.yaml when the run is started by hand.
-  version:
+  prepare:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     outputs:
-      tag: ${{ steps.tag.outputs.tag }}
-      skip: ${{ steps.tag.outputs.skip }}
+      skip: ${{ steps.plan.outputs.skip }}
+      tag: ${{ steps.plan.outputs.tag }}
+      version: ${{ steps.plan.outputs.version }}
+      commit_sha: ${{ steps.commit.outputs.commit_sha }}
     steps:
-      - uses: actions/checkout@v5
-      - id: tag
+      - name: Checkout release repository
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          submodules: false
+          persist-credentials: true
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          cache: true
+          pub-cache: true
+
+      - name: Fetch source from mangayomi-dev
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$SOURCE_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "error: source_sha must be a full 40-character lowercase hex commit SHA" >&2
+            exit 1
+          fi
+          src_dir="$(mktemp -d "$RUNNER_TEMP/mangayomi-dev.XXXXXX")"
+          curl -fsSL "https://codeload.github.com/mangayomi-forked/mangayomi-dev/tar.gz/$SOURCE_SHA" \
+            | tar -xz -C "$src_dir"
+          root="$(find "$src_dir" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          if [ -z "$root" ]; then
+            echo "error: source tarball did not contain a repository directory" >&2
+            exit 1
+          fi
+          if [ ! -f "$root/apps/mangayomi-forked-shiori/pubspec.yaml" ]; then
+            echo "error: apps/mangayomi-forked-shiori/pubspec.yaml missing from $SOURCE_SHA" >&2
+            exit 1
+          fi
+          if [ ! -f "$root/packages/mangayomi-core/pubspec.yaml" ]; then
+            echo "error: packages/mangayomi-core/pubspec.yaml missing from $SOURCE_SHA" >&2
+            exit 1
+          fi
+          echo "SRC_ROOT=$root" >> "$GITHUB_ENV"
+
+      - name: Plan release
+        id: plan
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          V=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')
-          if [ "${{ github.ref_type }}" = "tag" ]; then
-            echo "tag=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
-            echo "skip=false" >> $GITHUB_OUTPUT
-          else
-            echo "tag=v$V" >> $GITHUB_OUTPUT
-            # A push only builds when that version has no release yet, so
-            # ordinary work costs nothing.
-            if [ "${{ github.event_name }}" = "push" ] &&
-               gh api "repos/${{ github.repository }}/releases/tags/v$V" >/dev/null 2>&1; then
-              echo "skip=true" >> $GITHUB_OUTPUT
-            else
-              echo "skip=false" >> $GITHUB_OUTPUT
-            fi
+          set -euo pipefail
+          version="$(grep -m1 '^version:' "$SRC_ROOT/apps/mangayomi-forked-shiori/pubspec.yaml" | sed 's/^version: //; s/+.*//' | tr -d '\r' | xargs || true)"
+          if [ -z "$version" ]; then
+            echo "error: no version found in apps/mangayomi-forked-shiori/pubspec.yaml" >&2
+            exit 1
           fi
-  # Both Android flavours in one job: the TV build is the same app with the
-  # launcher icons replaced. A second cold job cost 16m17s for the phone and
-  # 20m58s for TV, mostly warming the same Gradle cache twice.
+          tag="v$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          body="$(mktemp)"
+          code="$(curl -sS -o "$body" -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/$tag")"
+          case "$code" in
+            200)
+              echo "release $tag already exists; nothing to do"
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+            404)
+              ;;
+            *)
+              echo "error: release lookup for $tag returned HTTP $code" >&2
+              cat "$body" >&2 || true
+              exit 1
+              ;;
+          esac
+          code="$(curl -sS -o "$body" -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/git/ref/tags/$tag")"
+          case "$code" in
+            200)
+              echo "error: tag $tag already exists without a release" >&2
+              exit 1
+              ;;
+            404)
+              ;;
+            *)
+              echo "error: tag lookup for $tag returned HTTP $code" >&2
+              cat "$body" >&2 || true
+              exit 1
+              ;;
+          esac
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Prune release repository tree
+        if: steps.plan.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          test -f .github/workflows/release.yml || {
+            echo "error: .github/workflows/release.yml is missing before prune" >&2
+            exit 1
+          }
+          git rm -r --ignore-unmatch -- . ':(exclude).github' >/dev/null
+          git clean -fdx -e .github
+          test -f .github/workflows/release.yml || {
+            echo "error: .github/workflows/release.yml is missing after prune" >&2
+            exit 1
+          }
+
+      - name: Copy app and core
+        if: steps.plan.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' entry; do
+            cp -a "$entry" "$GITHUB_WORKSPACE/"
+          done < <(find "$SRC_ROOT/apps/mangayomi-forked-shiori" -mindepth 1 -maxdepth 1 \
+            ! -name .github ! -name .git -print0)
+          mkdir -p "$GITHUB_WORKSPACE/packages/mangayomi-core"
+          while IFS= read -r -d '' entry; do
+            cp -a "$entry" "$GITHUB_WORKSPACE/packages/mangayomi-core/"
+          done < <(find "$SRC_ROOT/packages/mangayomi-core" -mindepth 1 -maxdepth 1 \
+            ! -name .git -print0)
+
+      - name: Rewrite core package paths
+        if: steps.plan.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(grep -rlIF --exclude-dir=.git --exclude-dir=.github -- \
+            '../../packages/mangayomi-core' . || true)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "error: no references to ../../packages/mangayomi-core found to rewrite" >&2
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            sed -i 's#\.\./\.\./packages/mangayomi-core#packages/mangayomi-core#g' "$file"
+          done
+          if grep -rlIF --exclude-dir=.git --exclude-dir=.github -- \
+            '../../packages/mangayomi-core' .; then
+            echo "error: ../../packages/mangayomi-core still present after rewrite" >&2
+            exit 1
+          fi
+
+      - name: Resolve dependencies
+        if: steps.plan.outputs.skip != 'true'
+        run: flutter pub get
+
+      - name: Commit and push sync
+        id: commit
+        if: steps.plan.outputs.skip != 'true'
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+          else
+            git commit -m "chore: sync app from mangayomi-dev"
+          fi
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build-android-apks:
-    needs: version
-    if: needs.version.outputs.skip != 'true'
+    needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: checkout branch
         uses: actions/checkout@v5
         with:
-          submodules: recursive
+          ref: ${{ needs.prepare.outputs.commit_sha }}
 
       - name: setup flutter
         uses: subosito/flutter-action@v2
@@ -120,9 +267,9 @@ jobs:
           export GRADLE_OPTS="-Xmx4096m -XX:MaxMetaspaceSize=512m -XX:+UseG1GC"
           flutter build apk --release --split-per-abi --verbose
           cd build/app/outputs/flutter-apk
-          mv app-arm64-v8a-release.apk mangayomi-shiori-${{ needs.version.outputs.tag }}-android-arm64-v8a.apk
-          mv app-armeabi-v7a-release.apk mangayomi-shiori-${{ needs.version.outputs.tag }}-android-armeabi-v7a.apk
-          mv app-x86_64-release.apk mangayomi-shiori-${{ needs.version.outputs.tag }}-android-x86_64.apk
+          mv app-arm64-v8a-release.apk mangayomi-shiori-${{ needs.prepare.outputs.tag }}-android-arm64-v8a.apk
+          mv app-armeabi-v7a-release.apk mangayomi-shiori-${{ needs.prepare.outputs.tag }}-android-armeabi-v7a.apk
+          mv app-x86_64-release.apk mangayomi-shiori-${{ needs.prepare.outputs.tag }}-android-x86_64.apk
           # The TV build writes these same paths, so this set is moved aside.
           mkdir -p "$GITHUB_WORKSPACE/build/android-phone"
           cp mangayomi-shiori-*.apk "$GITHUB_WORKSPACE/build/android-phone/"
@@ -130,7 +277,7 @@ jobs:
       - name: upload artifact android apks
         uses: actions/upload-artifact@v7
         with:
-          name: mangayomi-shiori-${{ needs.version.outputs.tag }}-android
+          name: mangayomi-shiori-${{ needs.prepare.outputs.tag }}-android
           path: "build/android-phone/mangayomi-shiori-*.apk"
           if-no-files-found: error
 
@@ -154,14 +301,14 @@ jobs:
           export GRADLE_OPTS="-Xmx4096m -XX:MaxMetaspaceSize=512m -XX:+UseG1GC"
           flutter build apk --release --split-per-abi --verbose
           cd build/app/outputs/flutter-apk
-          mv app-arm64-v8a-release.apk mangayomi-shiori-${{ needs.version.outputs.tag }}-android-tv-arm64-v8a.apk
-          mv app-armeabi-v7a-release.apk mangayomi-shiori-${{ needs.version.outputs.tag }}-android-tv-armeabi-v7a.apk
-          mv app-x86_64-release.apk mangayomi-shiori-${{ needs.version.outputs.tag }}-android-tv-x86_64.apk
+          mv app-arm64-v8a-release.apk mangayomi-shiori-${{ needs.prepare.outputs.tag }}-android-tv-arm64-v8a.apk
+          mv app-armeabi-v7a-release.apk mangayomi-shiori-${{ needs.prepare.outputs.tag }}-android-tv-armeabi-v7a.apk
+          mv app-x86_64-release.apk mangayomi-shiori-${{ needs.prepare.outputs.tag }}-android-tv-x86_64.apk
 
       - name: upload artifact android tv apks
         uses: actions/upload-artifact@v7
         with:
-          name: mangayomi-shiori-${{ needs.version.outputs.tag }}-android-tv
+          name: mangayomi-shiori-${{ needs.prepare.outputs.tag }}-android-tv
           path: "build/app/outputs/flutter-apk/mangayomi-shiori-*android-tv*.apk"
           if-no-files-found: error
 
@@ -169,14 +316,16 @@ jobs:
   # Store. A sideloading tool signs this one on the device with the user's own
   # Apple ID, so no certificate is needed here.
   build-ios-ipa:
-    needs: version
-    if: needs.version.outputs.skip != 'true'
+    needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
+    permissions:
+      contents: read
     runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
-          submodules: recursive
+          ref: ${{ needs.prepare.outputs.commit_sha }}
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -199,24 +348,26 @@ jobs:
           mkdir -p build/ios/iphoneos/Payload
           mv build/ios/iphoneos/Runner.app build/ios/iphoneos/Payload/
           cd build/ios/iphoneos
-          zip -qry mangayomi-shiori-${{ needs.version.outputs.tag }}-ios.ipa Payload
+          zip -qry mangayomi-shiori-${{ needs.prepare.outputs.tag }}-ios.ipa Payload
 
       - name: upload artifact ios ipa
         uses: actions/upload-artifact@v7
         with:
-          name: mangayomi-shiori-${{ needs.version.outputs.tag }}-ios
+          name: mangayomi-shiori-${{ needs.prepare.outputs.tag }}-ios
           path: "build/ios/iphoneos/mangayomi-shiori-*.ipa"
           if-no-files-found: error
 
   build-macos-dmg:
-    needs: version
-    if: needs.version.outputs.skip != 'true'
+    needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
+    permissions:
+      contents: read
     runs-on: macos-latest
     steps:
       - name: checkout branch
         uses: actions/checkout@v5
         with:
-          submodules: recursive
+          ref: ${{ needs.prepare.outputs.commit_sha }}
 
       - name: setup flutter
         uses: subosito/flutter-action@v2
@@ -235,26 +386,28 @@ jobs:
         run: |
           flutter build macos --release --verbose
           brew install create-dmg
-          create-dmg --volname mangayomi-shiori-${{ needs.version.outputs.tag }}-macos --window-pos 200 120 --window-size 800 450 --icon-size 100 --app-drop-link 600 185 mangayomi-shiori-${{ needs.version.outputs.tag }}-macos.dmg "build/macos/Build/Products/Release/mangayomi-shiori.app"
+          create-dmg --volname mangayomi-shiori-${{ needs.prepare.outputs.tag }}-macos --window-pos 200 120 --window-size 800 450 --icon-size 100 --app-drop-link 600 185 mangayomi-shiori-${{ needs.prepare.outputs.tag }}-macos.dmg "build/macos/Build/Products/Release/mangayomi-shiori.app"
 
       - name: upload artifact macos dmg
         uses: actions/upload-artifact@v7
         with:
-          name: mangayomi-shiori-${{ needs.version.outputs.tag }}-macos
+          name: mangayomi-shiori-${{ needs.prepare.outputs.tag }}-macos
           # Relative: the runner's workspace is named after this repository, not
           # after the one this workflow came from.
           path: "*.dmg"
           if-no-files-found: error
 
   build-windows-exe_zip:
-    needs: version
-    if: needs.version.outputs.skip != 'true'
+    needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
+    permissions:
+      contents: read
     runs-on: windows-latest
     steps:
       - name: checkout branch
         uses: actions/checkout@v5
         with:
-          submodules: recursive
+          ref: ${{ needs.prepare.outputs.commit_sha }}
 
       # The Flutter setup script extracts the SDK with unzip, which the Windows
       # image does not always carry; without it the step dies with exit 127
@@ -299,31 +452,33 @@ jobs:
 
           $installer = Get-ChildItem -Path "build/windows/x64/installer/Release/*.exe" | Select-Object -First 1
           if ($installer) {
-            Move-Item -Path $installer.FullName -Destination "dist/mangayomi-shiori-${{ needs.version.outputs.tag }}-windows.exe" -Force
+            Move-Item -Path $installer.FullName -Destination "dist/mangayomi-shiori-${{ needs.prepare.outputs.tag }}-windows.exe" -Force
           } else {
             Write-Error "Installer executable not found in build/windows/x64/installer/Release/"
           }
 
-          $tempZip = Join-Path $env:RUNNER_TEMP "mangayomi-shiori-${{ needs.version.outputs.tag }}-windows.zip"
+          $tempZip = Join-Path $env:RUNNER_TEMP "mangayomi-shiori-${{ needs.prepare.outputs.tag }}-windows.zip"
           Compress-Archive -Path "build/windows/x64/runner/Release/*" -DestinationPath $tempZip -Force
-          Move-Item -Path $tempZip -Destination "dist/mangayomi-shiori-${{ needs.version.outputs.tag }}-windows.zip" -Force
+          Move-Item -Path $tempZip -Destination "dist/mangayomi-shiori-${{ needs.prepare.outputs.tag }}-windows.zip" -Force
 
       - name: upload artifact windows exe_zip
         uses: actions/upload-artifact@v7
         with:
-          name: mangayomi-shiori-${{ needs.version.outputs.tag }}-windows-zip
+          name: mangayomi-shiori-${{ needs.prepare.outputs.tag }}-windows-zip
           path: dist/mangayomi-shiori-*
           if-no-files-found: error
 
   build-linux-zip_AppImage_RPM:
-    needs: version
-    if: needs.version.outputs.skip != 'true'
+    needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: checkout branch
         uses: actions/checkout@v5
         with:
-          submodules: recursive
+          ref: ${{ needs.prepare.outputs.commit_sha }}
 
       - name: Install dependencies
         run: |
@@ -352,7 +507,7 @@ jobs:
         uses: thedoctor0/zip-release@main
         with:
           type: "zip"
-          filename: mangayomi-shiori-${{ needs.version.outputs.tag }}-linux.zip
+          filename: mangayomi-shiori-${{ needs.prepare.outputs.tag }}-linux.zip
           directory: build/linux/x64/release/bundle
 
       - name: Create AppImage
@@ -414,7 +569,7 @@ jobs:
             --executable AppDir/usr/bin/mangayomi \
             $EXCLUDE_ARGS \
             --output appimage
-          mv "$(find . -type f -name '*.AppImage' -print -quit)" build/linux/x64/release/mangayomi-shiori-${{ needs.version.outputs.tag }}-linux.AppImage
+          mv "$(find . -type f -name '*.AppImage' -print -quit)" build/linux/x64/release/mangayomi-shiori-${{ needs.prepare.outputs.tag }}-linux.AppImage
 
       - name: Create RPM Package
         run: |
@@ -470,7 +625,7 @@ jobs:
           rpmbuild --define "_topdir $(pwd)/rpm_build" -ba rpm_build/SPECS/mangayomi.spec
           # Only the application package: the glob must not pick up a second
           # file, or the move treats its target as a directory.
-          mv "$(ls rpm_build/RPMS/x86_64/mangayomi-[0-9]*.rpm | head -1)" build/linux/x64/release/mangayomi-shiori-${{ needs.version.outputs.tag }}-linux.rpm
+          mv "$(ls rpm_build/RPMS/x86_64/mangayomi-[0-9]*.rpm | head -1)" build/linux/x64/release/mangayomi-shiori-${{ needs.prepare.outputs.tag }}-linux.rpm
 
       # The deb is packaged last, from the bundle the steps above already used,
       # so the zip, AppImage and RPM keep their input unchanged. fastforge has
@@ -501,12 +656,12 @@ jobs:
           # Set correct permissions
           chmod 644 extracted_deb/usr/share/applications/mangayomi.desktop
           # Repack the .deb
-          fakeroot dpkg-deb -b extracted_deb dist/mangayomi-shiori-${{ needs.version.outputs.tag }}-linux.deb
+          fakeroot dpkg-deb -b extracted_deb dist/mangayomi-shiori-${{ needs.prepare.outputs.tag }}-linux.deb
 
       - name: upload artifact linux zip
         uses: actions/upload-artifact@v7
         with:
-          name: mangayomi-shiori-${{ needs.version.outputs.tag }}-linux-zip
+          name: mangayomi-shiori-${{ needs.prepare.outputs.tag }}-linux-zip
           path: |
             build/linux/x64/release/mangayomi-shiori-*.zip
             build/linux/x64/release/mangayomi-shiori-*.AppImage
@@ -514,32 +669,84 @@ jobs:
             dist/mangayomi-shiori-*.deb
           if-no-files-found: error
 
+
   publish-release:
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    if: needs.version.outputs.skip != 'true'
+    if: needs.prepare.outputs.skip != 'true'
     needs:
-      - version
+      - prepare
       - build-android-apks
       - build-ios-ipa
       - build-macos-dmg
       - build-windows-exe_zip
       - build-linux-zip_AppImage_RPM
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
     steps:
-      # Only the newest commit on the branch may publish, so two attempts for the
-      # same version cannot race for one release.
-      - id: current
+      # Only the newest commit on the default branch may publish, so two
+      # attempts for the same version cannot race for one release.
+      - name: Verify default branch head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ needs.prepare.outputs.commit_sha }}
         run: |
-          HEAD=$(git ls-remote "https://github.com/${{ github.repository }}" \
-            refs/heads/shiori | cut -f1)
-          if [ "$HEAD" = "${{ github.sha }}" ]; then
-            echo "yes=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "yes=false" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          branch="$(gh api "repos/$GITHUB_REPOSITORY" --jq .default_branch)"
+          head="$(git ls-remote "https://github.com/$GITHUB_REPOSITORY" \
+            "refs/heads/$branch" | cut -f1)"
+          if [ -z "$head" ] || [ "$head" != "$EXPECTED_SHA" ]; then
+            echo "error: default branch $branch is at ${head:-unknown}, expected prepared commit $EXPECTED_SHA" >&2
+            exit 1
           fi
+          echo "default branch $branch is at $EXPECTED_SHA"
+
+      - name: Re-check release state
+        id: state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          set -euo pipefail
+          body="$(mktemp)"
+          code="$(curl -sS -o "$body" -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/$TAG")"
+          case "$code" in
+            200)
+              echo "release $TAG already exists; skipping publish"
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+            404)
+              ;;
+            *)
+              echo "error: release lookup for $TAG returned HTTP $code" >&2
+              cat "$body" >&2 || true
+              exit 1
+              ;;
+          esac
+          code="$(curl -sS -o "$body" -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG")"
+          case "$code" in
+            200)
+              echo "error: tag $TAG already exists without a release" >&2
+              exit 1
+              ;;
+            404)
+              echo "skip=false" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "error: tag lookup for $TAG returned HTTP $code" >&2
+              cat "$body" >&2 || true
+              exit 1
+              ;;
+          esac
 
       - name: Download all build artifacts
+        if: steps.state.outputs.skip != 'true'
         uses: actions/download-artifact@v8
         with:
           pattern: mangayomi-shiori-*
@@ -547,13 +754,14 @@ jobs:
           path: release-assets
 
       - name: Flatten release assets
+        if: steps.state.outputs.skip != 'true'
         run: |
           find release-assets -mindepth 2 -type f -exec mv {} release-assets/ \;
           find release-assets -mindepth 1 -type d -empty -delete
           ls -l release-assets
 
       - name: Publish GitHub Release
-        if: steps.current.outputs.yes == 'true'
+        if: steps.state.outputs.skip != 'true'
         uses: ncipollo/release-action@v1
         with:
           artifacts: "release-assets/*"
@@ -583,10 +791,8 @@ jobs:
 
             The app ships with no sources. Add a repository in Browse to install
             extensions.
-          # Unset on a tag run, where the tag already exists. On a manual run
-          # this creates the tag at the commit that just built successfully.
-          tag: ${{ needs.version.outputs.tag }}
-          commit: ${{ github.ref_type == 'tag' && '' || github.sha }}
+          tag: ${{ needs.prepare.outputs.tag }}
+          commit: ${{ needs.prepare.outputs.commit_sha }}
           # GitHub will not mark a pre-release as the latest, and this fork has
           # no stable line yet, so every tag is published as a real release. The
           # release stage lives in the tag name.
