@@ -63,8 +63,8 @@ jobs:
             echo "error: source tarball did not contain a repository directory" >&2
             exit 1
           fi
-          if [ ! -f "$root/apps/mangayomi-forked-shiori/pubspec.yaml" ]; then
-            echo "error: apps/mangayomi-forked-shiori/pubspec.yaml missing from $SOURCE_SHA" >&2
+          if [ ! -f "$root/apps/mangayomi-f-shiori/pubspec.yaml" ]; then
+            echo "error: apps/mangayomi-f-shiori/pubspec.yaml missing from $SOURCE_SHA" >&2
             exit 1
           fi
           if [ ! -f "$root/packages/mangayomi-core/pubspec.yaml" ]; then
@@ -79,9 +79,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          version="$(grep -m1 '^version:' "$SRC_ROOT/apps/mangayomi-forked-shiori/pubspec.yaml" | sed 's/^version: //; s/+.*//' | tr -d '\r' | xargs || true)"
+          version="$(grep -m1 '^version:' "$SRC_ROOT/apps/mangayomi-f-shiori/pubspec.yaml" | sed 's/^version: //; s/+.*//' | tr -d '\r' | xargs || true)"
           if [ -z "$version" ]; then
-            echo "error: no version found in apps/mangayomi-forked-shiori/pubspec.yaml" >&2
+            echo "error: no version found in apps/mangayomi-f-shiori/pubspec.yaml" >&2
             exit 1
           fi
           tag="v$version"
@@ -146,7 +146,7 @@ jobs:
           set -euo pipefail
           while IFS= read -r -d '' entry; do
             cp -a "$entry" "$GITHUB_WORKSPACE/"
-          done < <(find "$SRC_ROOT/apps/mangayomi-forked-shiori" -mindepth 1 -maxdepth 1 \
+          done < <(find "$SRC_ROOT/apps/mangayomi-f-shiori" -mindepth 1 -maxdepth 1 \
             ! -name .github ! -name .git -print0)
           mkdir -p "$GITHUB_WORKSPACE/packages/mangayomi-core"
           while IFS= read -r -d '' entry; do
@@ -386,7 +386,7 @@ jobs:
         run: |
           flutter build macos --release --verbose
           brew install create-dmg
-          create-dmg --volname mangayomi-shiori-${{ needs.prepare.outputs.tag }}-macos --window-pos 200 120 --window-size 800 450 --icon-size 100 --app-drop-link 600 185 mangayomi-shiori-${{ needs.prepare.outputs.tag }}-macos.dmg "build/macos/Build/Products/Release/mangayomi-shiori.app"
+          create-dmg --volname mangayomi-shiori-${{ needs.prepare.outputs.tag }}-macos --window-pos 200 120 --window-size 800 450 --icon-size 100 --app-drop-link 600 185 mangayomi-shiori-${{ needs.prepare.outputs.tag }}-macos.dmg "build/macos/Build/Products/Release/Mangayomi F Shiori.app"
 
       - name: upload artifact macos dmg
         uses: actions/upload-artifact@v7
@@ -591,14 +591,14 @@ jobs:
           Name: mangayomi
           Version: ${RPMVERSION}
           Release: 1%{?dist}
-          Summary: mangayomi-shiori is an open-source Flutter app for reading manga, novels, and watching animes across multiple platforms
+          Summary: Mangayomi F Shiori is an open-source Flutter app for reading manga, novels, and watching animes across multiple platforms
           Requires: (libjpeg-turbo or libjpeg) libpng libavif webkit2gtk4.1 mpv
           License: Apache-2.0
           Source0: %{name}-%{version}.tar.gz
           BuildArch: x86_64
 
           %description
-          mangayomi-shiori is an open-source Flutter app for reading manga, novels, and watching animes across multiple platforms.
+          Mangayomi F Shiori is an open-source Flutter app for reading manga, novels, and watching animes across multiple platforms.
 
           %prep
           %setup -q

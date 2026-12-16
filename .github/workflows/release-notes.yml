@@ -42,10 +42,10 @@ jobs:
             echo "error: source_sha must be a full 40-character lowercase hex commit SHA" >&2
             exit 1
           fi
-          curl -fsSL "https://raw.githubusercontent.com/mangayomi-forked/mangayomi-dev/$SOURCE_SHA/apps/mangayomi-forked-shiori/CHANGELOG.md" \
+          curl -fsSL "https://raw.githubusercontent.com/mangayomi-forked/mangayomi-dev/$SOURCE_SHA/apps/mangayomi-f-shiori/CHANGELOG.md" \
             -o CHANGELOG.md
           if [ ! -s CHANGELOG.md ]; then
-            echo "error: apps/mangayomi-forked-shiori/CHANGELOG.md missing from $SOURCE_SHA" >&2
+            echo "error: apps/mangayomi-f-shiori/CHANGELOG.md missing from $SOURCE_SHA" >&2
             exit 1
           fi
 

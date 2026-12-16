@@ -1,7 +1,7 @@
 name: Sync App Files
 
 # Started by workflow_dispatch from mangayomi-dev with a commit SHA. It copies
-# the mangayomi-forked-shiori app and the shared core into this release
+# the mangayomi-f-shiori app and the shared core into this release
 # repository and pushes the sync commit to the default branch. It does not
 # build, tag, or create a release. The push does not trigger release or CI
 # workflows because every workflow in this repository is workflow_dispatch only.
@@ -50,8 +50,8 @@ jobs:
             echo "error: source tarball did not contain a repository directory" >&2
             exit 1
           fi
-          if [ ! -f "$root/apps/mangayomi-forked-shiori/pubspec.yaml" ]; then
-            echo "error: apps/mangayomi-forked-shiori/pubspec.yaml missing from $SOURCE_SHA" >&2
+          if [ ! -f "$root/apps/mangayomi-f-shiori/pubspec.yaml" ]; then
+            echo "error: apps/mangayomi-f-shiori/pubspec.yaml missing from $SOURCE_SHA" >&2
             exit 1
           fi
           if [ ! -f "$root/packages/mangayomi-core/pubspec.yaml" ]; then
@@ -79,7 +79,7 @@ jobs:
           set -euo pipefail
           while IFS= read -r -d '' entry; do
             cp -a "$entry" "$GITHUB_WORKSPACE/"
-          done < <(find "$SRC_ROOT/apps/mangayomi-forked-shiori" -mindepth 1 -maxdepth 1 \
+          done < <(find "$SRC_ROOT/apps/mangayomi-f-shiori" -mindepth 1 -maxdepth 1 \
             ! -name .github ! -name .git -print0)
           mkdir -p "$GITHUB_WORKSPACE/packages/mangayomi-core"
           while IFS= read -r -d '' entry; do
