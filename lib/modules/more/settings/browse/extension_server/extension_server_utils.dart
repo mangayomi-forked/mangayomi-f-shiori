@@ -1,15 +1,25 @@
 import 'dart:ffi';
 import 'dart:io';
 
+import 'package:mangayomi_core/utils/extension_server_compatibility.dart';
 import 'package:mangayomi_core/utils/extensions/string_extensions.dart';
 import 'package:path/path.dart' as path;
 
+/// M-Extension-Server versions accepted by this app release.
+///
+/// Only engine releases inside this range are offered as updates. Raising the
+/// range requires a new app version so older apps do not receive incompatible
+/// engine updates.
+const extensionServerCompatibility = '^1.0.9.4';
+
+bool isExtensionServerVersionAccepted(String version) =>
+    isExtensionServerVersionCompatible(version, extensionServerCompatibility);
 const extensionServerFallbackVersion = '1.0.0';
 const extensionServerJarPrefix = 'MExtensionServer-';
 const extensionServerReleaseApiUrl =
-    'https://api.github.com/repos/kodjodevf/M-Extension-Server/releases?page=1&per_page=10';
+    'https://api.github.com/repos/mangayomi-forked/M-Extension-Server/releases?page=1&per_page=10';
 const mExtensionServerReleaseUrl =
-    'https://github.com/kodjodevf/M-Extension-Server/releases/latest';
+    'https://github.com/mangayomi-forked/M-Extension-Server/releases/latest';
 
 String? extensionServerDirectoryFromPaths({
   required String jrePath,
