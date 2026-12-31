@@ -196,6 +196,9 @@ class Settings {
 
   String? autoBackupLocation;
 
+  /// How many automatic backups to keep; 0 keeps all of them.
+  int? autoBackupRetentionCount;
+
   bool? usePageTapZones;
 
   List<AutoScrollPages>? autoScrollPages;
@@ -592,6 +595,15 @@ class Settings {
 
   List<int>? downloadNewChaptersExcludedCategories;
 
+  /// Updates only the entries in these categories during a whole-library
+  /// update (none meaning every one). Categories set to skip updates win over
+  /// the included ones.
+  List<int>? libraryUpdateCategories;
+
+  /// Whether a library update also refreshes covers, titles and descriptions.
+  /// On by default.
+  bool? libraryUpdateRefreshMetadata;
+
   /// Leaves these entries out of a library update, whichever screen or
   /// schedule runs it.
   bool? libraryUpdateSkipCompleted;
@@ -600,6 +612,47 @@ class Settings {
 
   bool? libraryUpdateSkipNotStarted;
   String? externalBrowser;
+
+  /// Hides entries that are already in the library while browsing sources.
+  bool? hideLibraryEntriesInBrowse;
+
+  /// The category new manga entries are added to; null always asks.
+  int? defaultCategoryMangaId;
+
+  /// The category new anime entries are added to; null always asks.
+  int? defaultCategoryAnimeId;
+
+  /// The category new novel entries are added to; null always asks.
+  int? defaultCategoryNovelId;
+
+  /// The content warning levels extensions may load: "safe", "mixed",
+  /// "nsfw". Null follows the NSFW visibility switch.
+  List<String>? extensionAllowedContentWarnings;
+
+  /// Whether the allowed content warnings also filter installed extensions.
+  bool? applyExtensionContentWarningsToInstalled;
+
+  /// Draws reader content under a screen cutout.
+  bool? readerShowContentInCutout;
+
+  /// Prefetches reader pages ahead only on Wi-Fi.
+  bool? readerLoadAheadWifiOnly;
+
+  /// Shows the page actions menu on a long tap.
+  bool? readerLongTapActions;
+
+  /// Shows the vertical chapter navigator in the reader.
+  bool? readerVerticalNavigatorEnabled;
+
+  /// Places the vertical chapter navigator on the left side.
+  bool? readerVerticalNavigatorOnLeft;
+
+  /// Height of the vertical chapter navigator as a fraction of the reader's
+  /// height, from 0.1 to 0.8; 0.35 is the normal height.
+  double? readerVerticalNavigatorHeight;
+
+  /// Shows images inside series and chapter descriptions.
+  bool? showImagesInDescriptions;
 
   Settings({
     this.id = 227,
@@ -680,6 +733,7 @@ class Settings {
     this.backupFrequency,
     this.backupListOptions,
     this.autoBackupLocation,
+    this.autoBackupRetentionCount = 0,
     this.startDatebackup,
     this.usePageTapZones = true,
     this.autoScrollPages,
@@ -847,10 +901,25 @@ class Settings {
     this.downloadNewChapters = false,
     this.downloadNewChaptersCategories,
     this.downloadNewChaptersExcludedCategories,
+    this.libraryUpdateCategories,
+    this.libraryUpdateRefreshMetadata = true,
     this.libraryUpdateSkipCompleted = false,
     this.libraryUpdateSkipUnread = false,
     this.libraryUpdateSkipNotStarted = false,
     this.externalBrowser = "",
+    this.hideLibraryEntriesInBrowse = false,
+    this.defaultCategoryMangaId,
+    this.defaultCategoryAnimeId,
+    this.defaultCategoryNovelId,
+    this.extensionAllowedContentWarnings,
+    this.applyExtensionContentWarningsToInstalled = false,
+    this.readerShowContentInCutout = false,
+    this.readerLoadAheadWifiOnly = false,
+    this.readerLongTapActions = true,
+    this.readerVerticalNavigatorEnabled = false,
+    this.readerVerticalNavigatorOnLeft = false,
+    this.readerVerticalNavigatorHeight = 0.35,
+    this.showImagesInDescriptions = false,
     this.developerMode = false,
     this.tintSurfacesWithPalette = false,
     this.groupNavDestinations = true,
@@ -1017,6 +1086,7 @@ class Settings {
     backupFrequency = json['backupFrequency'];
     backupListOptions = json['backupListOptions']?.cast<int>();
     autoBackupLocation = json['autoBackupLocation'];
+    autoBackupRetentionCount = json['autoBackupRetentionCount'] ?? 0;
     startDatebackup = json['startDatebackup'];
     usePageTapZones = json['usePageTapZones'];
     markEpisodeAsSeenType = json['markEpisodeAsSeenType'];
@@ -1247,6 +1317,10 @@ class Settings {
         (json['downloadNewChaptersCategories'] as List?)?.cast<int>();
     downloadNewChaptersExcludedCategories =
         (json['downloadNewChaptersExcludedCategories'] as List?)?.cast<int>();
+    libraryUpdateCategories = (json['libraryUpdateCategories'] as List?)
+        ?.cast<int>();
+    libraryUpdateRefreshMetadata =
+        json['libraryUpdateRefreshMetadata'] ?? true;
     libraryUpdateSkipCompleted = json['libraryUpdateSkipCompleted'];
     libraryUpdateSkipUnread = json['libraryUpdateSkipUnread'];
     libraryUpdateSkipNotStarted = json['libraryUpdateSkipNotStarted'];
@@ -1262,6 +1336,24 @@ class Settings {
     volumeKeysInverted = json['volumeKeysInverted'] ?? false;
     readerOrientation = json['readerOrientation'] ?? 0;
     readerScreenBrightness = json['readerScreenBrightness'] ?? -1;
+    hideLibraryEntriesInBrowse = json['hideLibraryEntriesInBrowse'] ?? false;
+    defaultCategoryMangaId = json['defaultCategoryMangaId'];
+    defaultCategoryAnimeId = json['defaultCategoryAnimeId'];
+    defaultCategoryNovelId = json['defaultCategoryNovelId'];
+    extensionAllowedContentWarnings =
+        (json['extensionAllowedContentWarnings'] as List?)?.cast<String>();
+    applyExtensionContentWarningsToInstalled =
+        json['applyExtensionContentWarningsToInstalled'] ?? false;
+    readerShowContentInCutout = json['readerShowContentInCutout'] ?? false;
+    readerLoadAheadWifiOnly = json['readerLoadAheadWifiOnly'] ?? false;
+    readerLongTapActions = json['readerLongTapActions'] ?? true;
+    readerVerticalNavigatorEnabled =
+        json['readerVerticalNavigatorEnabled'] ?? false;
+    readerVerticalNavigatorOnLeft =
+        json['readerVerticalNavigatorOnLeft'] ?? false;
+    readerVerticalNavigatorHeight =
+        (json['readerVerticalNavigatorHeight'] as num?)?.toDouble() ?? 0.35;
+    showImagesInDescriptions = json['showImagesInDescriptions'] ?? false;
   }
 
   Map<String, dynamic> toJson() => {
@@ -1363,6 +1455,7 @@ class Settings {
     'backupFrequency': backupFrequency,
     'backupListOptions': backupListOptions,
     'autoBackupLocation': autoBackupLocation,
+    'autoBackupRetentionCount': autoBackupRetentionCount,
     'startDatebackup': startDatebackup,
     'usePageTapZones': usePageTapZones,
     'markEpisodeAsSeenType': markEpisodeAsSeenType,
@@ -1534,6 +1627,8 @@ class Settings {
     'downloadNewChaptersCategories': downloadNewChaptersCategories,
     'downloadNewChaptersExcludedCategories':
         downloadNewChaptersExcludedCategories,
+    'libraryUpdateCategories': libraryUpdateCategories,
+    'libraryUpdateRefreshMetadata': libraryUpdateRefreshMetadata,
     'libraryUpdateSkipCompleted': libraryUpdateSkipCompleted,
     'libraryUpdateSkipUnread': libraryUpdateSkipUnread,
     'libraryUpdateSkipNotStarted': libraryUpdateSkipNotStarted,
@@ -1548,6 +1643,20 @@ class Settings {
     'volumeKeysInverted': volumeKeysInverted,
     'readerOrientation': readerOrientation,
     'readerScreenBrightness': readerScreenBrightness,
+    'hideLibraryEntriesInBrowse': hideLibraryEntriesInBrowse,
+    'defaultCategoryMangaId': defaultCategoryMangaId,
+    'defaultCategoryAnimeId': defaultCategoryAnimeId,
+    'defaultCategoryNovelId': defaultCategoryNovelId,
+    'extensionAllowedContentWarnings': extensionAllowedContentWarnings,
+    'applyExtensionContentWarningsToInstalled':
+        applyExtensionContentWarningsToInstalled,
+    'readerShowContentInCutout': readerShowContentInCutout,
+    'readerLoadAheadWifiOnly': readerLoadAheadWifiOnly,
+    'readerLongTapActions': readerLongTapActions,
+    'readerVerticalNavigatorEnabled': readerVerticalNavigatorEnabled,
+    'readerVerticalNavigatorOnLeft': readerVerticalNavigatorOnLeft,
+    'readerVerticalNavigatorHeight': readerVerticalNavigatorHeight,
+    'showImagesInDescriptions': showImagesInDescriptions,
   };
 }
 

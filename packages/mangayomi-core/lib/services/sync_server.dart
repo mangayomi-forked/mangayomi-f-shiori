@@ -1,17 +1,13 @@
-// Riverpod-facing orchestration for the sync-server's `/api/sync/v1`
-// protocol. The wire transport lives in SyncApiClient, applying a pulled
-// response to local storage lives in SyncEntityApplier, and collecting local
-// changes to upload lives in ChangedRows (services/sync/*) - this class only
-// sequences those three pieces and turns their results into UI-facing state
-// (toasts, progress, invalidated providers).
-import 'dart:convert';
-import 'dart:io';
-import 'dart:math';
-
-import 'package:crypto/crypto.dart';
+// Riverpod-facing orchestration for host sync's `/api/sync/v1` protocol.
+// The wire transport lives in SyncTransport (services/sync/sync_transport.dart),
+// applying a pulled response to local storage lives in SyncEntityApplier, and
+// collecting local changes to upload lives in ChangedRows (services/sync/*) -
+// this class only sequences those three pieces and turns their results into
+// UI-facing state (toasts, progress, invalidated providers).
 import 'package:mangayomi_core/eval/model/m_bridge.dart';
 import 'package:mangayomi_core/l10n/generated/app_localizations.dart';
 import 'package:mangayomi_core/models/manga.dart';
+import 'package:mangayomi_core/models/sync_preference.dart';
 import 'package:mangayomi_core/modules/more/settings/appearance/providers/blend_level_state_provider.dart';
 import 'package:mangayomi_core/modules/more/settings/appearance/providers/flex_scheme_color_state_provider.dart';
 import 'package:mangayomi_core/modules/more/settings/appearance/providers/floating_navigation_bar_state_provider.dart';
@@ -25,15 +21,17 @@ import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/providers/show_updates_badge_state_provider.dart';
 import 'package:mangayomi_core/providers/tint_surfaces_state_provider.dart';
 import 'package:mangayomi_core/services/background_work/background_work.dart';
-import 'package:mangayomi_core/services/external_browser.dart';
-import 'package:mangayomi_core/services/http/m_client.dart';
-import 'package:mangayomi_core/services/sync/sync_api_client.dart';
+import 'package:mangayomi_core/services/sync/sync_api_messages.dart';
 import 'package:mangayomi_core/services/sync/sync_change_collector.dart';
 import 'package:mangayomi_core/services/sync/sync_entity_applier.dart';
 import 'package:mangayomi_core/services/sync/sync_transport.dart';
+import 'package:mangayomi_core/services/sync_host/sync_host_providers.dart';
+import 'package:mangayomi_core/services/sync_host/sync_secrets.dart';
+import 'package:mangayomi_core/src/rust/api/sync_host.dart';
 import 'package:mangayomi_core/utils/client_id.dart';
 import 'package:mangayomi_core/utils/error_toast.dart';
 import 'package:mangayomi_core/utils/log/logger.dart';
+import 'package:mangayomi_sync/mangayomi_sync.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'sync_server.g.dart';
 
@@ -42,33 +40,9 @@ part 'sync_server.g.dart';
 /// than sent in one oversized body.
 const _maxRowsPerEntity = 5000;
 
-// Loopback port for the desktop OAuth callback. Only the protocol+hostname of
-// a redirect_uri are checked server-side (see isAllowedRedirectUri in the
-// sync-server repo), not the port, so this can be anything not already in use.
-const _desktopOAuthCallbackPort = 48765;
-
-/// Where the sync server sends the browser back after login: a loopback
-/// server catches it on Windows and Linux, the app's own scheme everywhere
-/// else. flutter_web_auth_2 takes a loopback address only on Windows and
-/// Linux; macOS, counted as a desktop here, rejected it as a scheme (#1062).
-/// The trackers already split it this way.
-({String redirectUri, String callbackUrlScheme}) syncOAuthCallback({
-  required bool loopback,
-}) => loopback
-    ? (
-        redirectUri: 'http://localhost:$_desktopOAuthCallbackPort/callback',
-        callbackUrlScheme: 'http://localhost:$_desktopOAuthCallbackPort',
-      )
-    : (
-        redirectUri: 'mangayomi://oauth-callback',
-        callbackUrlScheme: 'mangayomi',
-      );
-
 @riverpod
 class SyncServer extends _$SyncServer {
-  final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
   final _entityApplier = const SyncEntityApplier();
-  late final _apiClient = SyncApiClient(http);
 
   /// Where this sync's requests go; set when it starts.
   late SyncTransport _transport;
@@ -77,94 +51,6 @@ class SyncServer extends _$SyncServer {
   void build({required int syncId}) {
     ref.keepAlive();
   }
-
-  // ------------------------------------------------------------------
-  // Login. OAuth (PKCE) only - the server's own authorize/token endpoints,
-  // opened in the browser the user chose. There is no password form: this app
-  // talks to exactly one server it's paired with, not a third-party OAuth
-  // provider, so the browser round trip is purely local - it's whichever
-  // session is already logged into that server's website.
-  // ------------------------------------------------------------------
-
-  Future<(bool, String)> login(AppLocalizations l10n, String server) async {
-    server = _normalizeServer(server);
-    try {
-      final verifier = _generatePkceVerifier();
-      final challenge = _codeChallengeFromVerifier(verifier);
-      final state = _generatePkceVerifier();
-      final (:redirectUri, :callbackUrlScheme) = syncOAuthCallback(
-        loopback: Platform.isWindows || Platform.isLinux,
-      );
-
-      final authorizeUrl = Uri.parse('$server/api/oauth/authorize').replace(
-        queryParameters: {
-          'redirect_uri': redirectUri,
-          'code_challenge': challenge,
-          'code_challenge_method': 'S256',
-          'state': state,
-        },
-      );
-
-      final resultUri = await ExternalBrowser.openOAuth(
-        authorizeUrl.toString(),
-        port: _desktopOAuthCallbackPort,
-        callbackUrlScheme: callbackUrlScheme,
-      );
-      final resultParams = resultUri?.queryParameters ?? const {};
-      final code = resultParams['code'];
-      // Confirms this callback answers the authorize call this same login()
-      // just made, not a stray/replayed one.
-      if (code == null || resultParams['state'] != state) {
-        return (false, "Auth failed");
-      }
-
-      final tokenResponse = await http.post(
-        Uri.parse('$server/api/oauth/token'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'code': code,
-          'codeVerifier': verifier,
-          'redirectUri': redirectUri,
-        }),
-      );
-      if (tokenResponse.statusCode != 200) {
-        return (false, "Auth failed");
-      }
-      final body = jsonDecode(tokenResponse.body) as Map<String, dynamic>;
-      final accessToken = body['access_token'] as String?;
-      final username = body['username'] as String?;
-      if (accessToken == null || username == null) {
-        return (false, "Auth failed");
-      }
-
-      ref
-          .read(synchingProvider(syncId: syncId).notifier)
-          .login(server, username, accessToken);
-      botToast(l10n.sync_logged);
-      return (true, "");
-    } catch (e, stackTrace) {
-      recordError(e, stack: stackTrace, source: 'sync_server');
-      return (false, e.toString());
-    }
-  }
-
-  String _normalizePkceSegment(List<int> bytes) =>
-      base64Url.encode(bytes).replaceAll('=', '');
-
-  String _generatePkceVerifier() {
-    final bytes = List<int>.generate(32, (_) => Random.secure().nextInt(256));
-    return _normalizePkceSegment(bytes);
-  }
-
-  // Must match the server's challengeFromVerifier (lib/auth/oauth.ts):
-  // SHA-256 of the verifier, base64url, unpadded.
-  String _codeChallengeFromVerifier(String verifier) =>
-      _normalizePkceSegment(sha256.convert(utf8.encode(verifier)).bytes);
-
-  String _normalizeServer(String server) =>
-      server.isNotEmpty && server[server.length - 1] == '/'
-      ? server.substring(0, server.length - 1)
-      : server;
 
   // ------------------------------------------------------------------
   // Public entry point
@@ -195,13 +81,15 @@ class SyncServer extends _$SyncServer {
     progress.begin();
     BackgroundWork.begin(BackgroundWorkKind.sync);
     try {
-      _transport = await _openTransport();
-      if (!await _transport.checkVersion()) {
+      final transport = await _openTransport();
+      if (transport == null) {
         if (!silent && l10n != null) {
           botToast(l10n.sync_failed, second: 5);
         }
         return false;
       }
+      _transport = transport;
+      await _transport.checkVersion();
       if (!ref.mounted) return false;
       // Cheap safety net: covers a row created earlier in this same running
       // session, which the once-at-launch sweep in main.dart couldn't have
@@ -246,6 +134,18 @@ class SyncServer extends _$SyncServer {
         botToast(l10n.sync_finished, second: 2);
       }
       return true;
+    } on SyncApiIncompatible catch (error, stack) {
+      if (silent || l10n == null) {
+        recordError(error, stack: stack, source: 'sync');
+      } else {
+        toastError(
+          error,
+          stack: stack,
+          source: 'sync',
+          message: syncApiMessage(l10n, error.check, error.kind),
+        );
+      }
+      return false;
     } catch (error, stack) {
       if (silent) {
         recordError(error, stack: stack, source: 'sync');
@@ -304,6 +204,7 @@ class SyncServer extends _$SyncServer {
       if (!ref.mounted) return false;
       final hasChunk = chunkIndex < chunks.length;
       final body = <String, dynamic>{
+        'apiVersion': syncApiVersion,
         'since': since,
         'sessionToken': ?sessionToken,
         'cursors': ?cursors,
@@ -323,7 +224,7 @@ class SyncServer extends _$SyncServer {
 
       await _applyPulledEntities(response);
       sessionToken = response['sessionToken'] as String?;
-      cursors = _apiClient.decodeCursors(response['cursors']);
+      cursors = _decodeCursors(response['cursors']);
       final hasMore = response['hasMore'] == true;
 
       if (chunkIndex >= chunks.length && !hasMore) {
@@ -411,20 +312,38 @@ class SyncServer extends _$SyncServer {
   /// What the last sync left out of its upload: see [ChangedRows.unsent].
   List<UnsentSyncRow> _unsent = const [];
 
-  Future<SyncTransport> _openTransport() async {
-    return HttpSyncTransport(_apiClient, _getServer(), _getAccessToken());
+  /// What this device syncs with: its own host, or a paired host. Null when
+  /// no host is configured.
+  Future<SyncTransport?> _openTransport() async {
+    final prefs = ref.read(synchingProvider(syncId: syncId));
+    if (prefs.server == SyncPreference.thisDeviceHost) {
+      return LocalSyncTransport(await ref.read(syncHostEngineProvider.future));
+    }
+    final hostFingerprint = prefs.hostFingerprint;
+    if (hostFingerprint != null && prefs.peerAddresses.isNotEmpty) {
+      final identity = await SyncSecrets().identity();
+      return PeerSyncTransport.trying(
+        prefs.peerAddresses,
+        (address) => SyncPeerClient(
+          identity: identity,
+          baseUrl: address,
+          hostFingerprint: hostFingerprint,
+          timeoutSeconds: 120,
+        ),
+        onReached: (address) {
+          if (!ref.mounted) return;
+          ref
+              .read(synchingProvider(syncId: syncId).notifier)
+              .rememberHostAddress(address);
+        },
+      );
+    }
+    return null;
   }
 
-  String _getAccessToken() {
-    if (!ref.mounted) return "";
-    final syncPrefs = ref.read(synchingProvider(syncId: syncId));
-    return syncPrefs.authToken ?? "";
-  }
-
-  String _getServer() {
-    if (!ref.mounted) return "";
-    final syncPrefs = ref.read(synchingProvider(syncId: syncId));
-    return syncPrefs.server ?? "";
+  Map<String, String?>? _decodeCursors(Object? raw) {
+    if (raw is! Map) return null;
+    return raw.map((key, value) => MapEntry(key as String, value as String?));
   }
 
   // ------------------------------------------------------------------
@@ -454,15 +373,14 @@ class SyncServer extends _$SyncServer {
   }
 }
 
-/// Triggers auto sync if sync is enabled, user is logged in, autoSyncFrequency > 0,
-/// and enough time has elapsed since lastSync.
+/// Triggers auto sync if sync is enabled, a host is connected,
+/// autoSyncFrequency > 0, and enough time has elapsed since lastSync.
 Future<void> autoSyncIfDue(dynamic ref, {int syncId = 1}) async {
   if (!ref.read(appUnlockedStateProvider)) return;
 
   final syncPrefs = ref.read(synchingProvider(syncId: syncId));
   if (!syncPrefs.syncOn) return;
-  final authToken = syncPrefs.authToken;
-  if (authToken == null || authToken.isEmpty) return;
+  if (!syncPrefs.isConnected) return;
 
   final autoSyncFrequency = syncPrefs.autoSyncFrequency;
   if (autoSyncFrequency <= 0) return;

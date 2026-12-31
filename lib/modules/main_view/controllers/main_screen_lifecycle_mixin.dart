@@ -4,10 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi_core/models/manga.dart';
 import 'package:mangayomi/modules/more/about/providers/check_for_update.dart';
 import 'package:mangayomi/modules/more/about/providers/download_file_screen.dart';
+import 'package:mangayomi/modules/more/about/providers/extension_server_update_dialog.dart';
+import 'package:mangayomi/modules/more/settings/browse/extension_server/extension_server_utils.dart'
+    show extensionServerCompatibility;
+import 'package:mangayomi_core/services/extension_server_update.dart'
+    show findAvailableExtensionServerUpdate;
 import 'package:mangayomi/modules/more/data_and_storage/providers/auto_backup.dart';
 import 'package:mangayomi_core/modules/more/settings/sync/providers/sync_providers.dart';
 import 'package:mangayomi_core/utils/discord_rpc.dart';
 import 'package:mangayomi_core/services/fetch_item_sources.dart';
+import 'package:mangayomi_core/services/sync_host/sync_host_controller.dart';
 import 'package:mangayomi_core/services/sync_server.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 
@@ -18,6 +24,9 @@ mixin MainScreenLifecycleMixin<T extends ConsumerStatefulWidget>
 
   void initLifecycleServices() {
     _initializeTimers();
+    if (ref.read(synchingProvider(syncId: 1)).hostEnabled) {
+      ref.read(syncHostControllerProvider.notifier).start();
+    }
     _initializeProviders();
     discordRpc?.connect(ref);
   }
@@ -36,9 +45,7 @@ mixin MainScreenLifecycleMixin<T extends ConsumerStatefulWidget>
 
     final syncPrefs = ref.read(synchingProvider(syncId: 1));
     final freq = syncPrefs.autoSyncFrequency;
-    if (syncPrefs.syncOn &&
-        freq > 0 &&
-        (syncPrefs.authToken?.isNotEmpty ?? false)) {
+    if (syncPrefs.syncOn && freq > 0 && syncPrefs.isConnected) {
       _syncTimer = Timer.periodic(Duration(seconds: freq), _onSyncTimerTick);
     }
   }
@@ -65,7 +72,7 @@ mixin MainScreenLifecycleMixin<T extends ConsumerStatefulWidget>
       _rescheduleSyncTimer();
     });
 
-    // Listen to changes in sync preferences (frequency, syncOn, login/logout)
+    // Listen to changes in sync preferences (frequency, syncOn, host)
     // and immediately reschedule the timer and check if due.
     ref.listenManual(synchingProvider(syncId: 1), (prev, next) {
       _rescheduleSyncTimer();
@@ -94,13 +101,23 @@ mixin MainScreenLifecycleMixin<T extends ConsumerStatefulWidget>
     });
     Future.delayed(const Duration(seconds: 5), () {
       if (!mounted || isTv) return;
+      var handled = false;
       ref.listenManual<AsyncValue<UpdateInfo?>>(checkForUpdateProvider, (
         _,
         next,
       ) {
-        next.whenData((updateInfo) {
-          if (updateInfo != null && mounted) {
-            showUpdateDialog(context, updateInfo);
+        next.whenData((updateInfo) async {
+          if (handled || !mounted) return;
+          handled = true;
+          if (updateInfo != null) {
+            await showUpdateDialog(context, updateInfo);
+            if (!mounted) return;
+          }
+          final engineUpdate = await findAvailableExtensionServerUpdate(
+            compatibility: extensionServerCompatibility,
+          );
+          if (engineUpdate != null && mounted) {
+            await showExtensionServerUpdatePrompt(context, engineUpdate);
           }
         });
       });

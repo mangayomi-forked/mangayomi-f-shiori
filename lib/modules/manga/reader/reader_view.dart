@@ -5,7 +5,6 @@ import 'package:mangayomi/modules/reader_common/missing_chapters_warning.dart';
 import 'package:mangayomi/modules/reader_common/key_bindings.dart';
 import 'package:mangayomi_core/services/download_manager/delete_after_reading.dart';
 import 'package:mangayomi/modules/manga/reader/utils/download_ahead.dart';
-import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi_core/utils/platform_utils.dart';
 import 'package:mangayomi/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart'
     as ssiv;
@@ -37,20 +36,19 @@ import 'package:mangayomi/modules/manga/reader/widgets/reader_overlays.dart';
 import 'package:mangayomi/modules/manga/reader/widgets/reader_page_content.dart';
 import 'package:mangayomi/modules/manga/reader/widgets/reader_settings_modal.dart';
 import 'package:mangayomi/modules/manga/reader/widgets/reader_slider_preview_overlay.dart';
+import 'package:mangayomi/modules/manga/reader/widgets/vertical_chapter_navigator.dart';
 import 'package:mangayomi/modules/reader_common/widgets/auto_scroll_button.dart';
 import 'package:mangayomi/modules/manga/reader/widgets/page_indicator.dart';
+import 'package:mangayomi_core/providers/reader_preferences_providers.dart';
 import 'package:mangayomi_core/providers/reader_state_provider.dart';
 import 'package:mangayomi_core/providers/l10n_providers.dart';
 import 'package:mangayomi_core/utils/riverpod.dart';
 import 'package:mangayomi/router/push_router.dart';
-import 'package:mangayomi_core/repositories/chapter_repository.dart';
 import 'package:mangayomi_core/services/chapter_cache.dart';
 import 'package:mangayomi_core/services/get_chapter_pages.dart';
-import 'package:mangayomi/modules/reader_common/widgets/chapter_bar_title.dart';
 import 'package:mangayomi/modules/manga/reader/utils/reader_page_index_math.dart';
 import 'package:mangayomi_core/modules/manga/reader/providers/reader_controller_provider.dart';
 import 'package:mangayomi_core/modules/manga/reader/providers/manga_reader_provider.dart';
-import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi_core/modules/manga/reader/utils/decoded_image_budget.dart';
 import 'package:mangayomi_core/utils/system_ui.dart';
 import 'package:mangayomi/modules/widgets/desktop_fullscreen_button.dart';
@@ -58,122 +56,6 @@ import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:mangayomi_core/utils/desktop_window.dart';
 import 'package:mangayomi/modules/reader_common/mixins/reader_auto_scroll.dart';
-class MangaReaderView extends ConsumerWidget {
-  final int chapterId;
-  const MangaReaderView({super.key, required this.chapterId});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = l10nLocalizations(context)!;
-    final chapterData = ref.watch(mangaReaderProvider(chapterId));
-    // The chapter as stored, for the bar and the way to the web while its
-    // pages are not there yet.
-    final stored = chapterRepository.findByIdSync(chapterId);
-    Future<void> retry() async {
-      final chapter = await chapterRepository.findById(chapterId);
-      if (chapter != null) {
-        await ChapterCache().remove(chapter);
-        ref.invalidate(getChapterPagesProvider(chapter: chapter));
-      }
-      ref.invalidate(mangaReaderProvider(chapterId));
-    }
-
-    // The source's own page for the chapter, where a reader can see why it
-    // gives nothing; local archives have none.
-    final webView =
-        stored == null || (stored.manga.value?.isLocalArchive ?? true)
-        ? null
-        : buildWebViewData(stored);
-    void openWebView() => context.push("/mangawebview", extra: webView);
-
-    if (chapterData.isRefreshing || chapterData.isReloading) {
-      return scaffoldWith(context, ref, stored, const ProgressCenter());
-    }
-    return chapterData.when(
-      loading: () => scaffoldWith(context, ref, stored, const ProgressCenter()),
-      error: (error, _) {
-        if (chapterData.isRefreshing || chapterData.isReloading) {
-          return scaffoldWith(context, ref, stored, const ProgressCenter());
-        }
-        return scaffoldWith(
-          context,
-          ref,
-          stored,
-          ErrorState(
-            detail: error.toString(),
-            onRetry: retry,
-            secondaryLabel: webView == null ? null : l10n.webview,
-            secondaryIcon: Symbols.public_rounded,
-            onSecondary: webView == null ? null : openWebView,
-          ),
-        );
-      },
-      data: (data) {
-        final chapter = data.chapter;
-        final model = data.pages;
-
-        if (model.pageUrls.isEmpty &&
-            !(chapter.manga.value?.isLocalArchive ?? false)) {
-          // No pages is a failure like another: say so, and offer to try
-          // again or to look at the source's page.
-          return scaffoldWith(
-            context,
-            ref,
-            chapter,
-            ErrorState(
-              message: l10n.error_no_pages_available,
-              onRetry: retry,
-              secondaryLabel: webView == null ? null : l10n.webview,
-              secondaryIcon: Symbols.public_rounded,
-              onSecondary: webView == null ? null : openWebView,
-            ),
-            restoreUi: true,
-          );
-        }
-
-        return MangaChapterPageGallery(
-          chapter: chapter,
-          chapterUrlModel: model,
-        );
-      },
-    );
-  }
-
-  /// The loading, failure and no-page states, under a bar that says which
-  /// chapter is being opened, as the reader's own top bar does.
-  Widget scaffoldWith(
-    BuildContext context,
-    WidgetRef ref,
-    Chapter? chapter,
-    Widget body, {
-    bool restoreUi = false,
-  }) {
-    return Scaffold(
-      backgroundColor: context.shiori.color.ink0,
-      appBar: AppBar(
-        titleSpacing: 0,
-        centerTitle: false,
-        title: ChapterBarTitle(chapter: chapter),
-        // scaffoldWith is only the loading / error / no-pages states, whose
-        // bodies have nothing focusable. Without this the d-pad has no starting
-        // point on TV and cannot even reach the back button. IconButton, not
-        // BackButton, because only IconButton takes autofocus.
-        leading: IconButton(
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          autofocus: isTv,
-          icon: const BackButtonIcon(),
-          onPressed: () {
-            if (restoreUi) {
-              restoreSystemUI();
-            }
-            Navigator.of(context).pop();
-          },
-        ),
-      ),
-      body: body,
-    );
-  }
-}
 
 class MangaChapterPageGallery extends ConsumerStatefulWidget {
   const MangaChapterPageGallery({
@@ -597,10 +479,24 @@ class _MangaChapterPageGalleryState
     }
   }
 
+  /// Opens [target] from the vertical chapter navigator.
+  void _openChapter(Chapter target) {
+    if (target == chapter) return;
+    ReaderChapterNavigation.markNavigatingToChapter();
+    try {
+      pushReplacementMangaReaderView(context: context, chapter: target);
+    } catch (_) {
+      ReaderChapterNavigation.reset();
+      rethrow;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final backgroundColor = ref.watch(backgroundColorStateProvider);
     final fullScreenReader = ref.watch(fullScreenReaderStateProvider);
+    final showInCutout =
+        isMobile && ref.watch(readerShowContentInCutoutStateProvider);
     final readerMode = ref.watch(_currentReaderMode);
     if (readerMode == null) return const SizedBox.shrink();
     ref.listen<bool>(volumeKeysPagingStateProvider, (_, on) {
@@ -729,12 +625,15 @@ class _MangaChapterPageGalleryState
           return true;
         },
         child: Material(
-          child: SafeArea(
-            top: !fullScreenReader,
-            bottom: false,
-            child: Stack(
-              children: [
-                Listener(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              SafeArea(
+                top: !fullScreenReader && !showInCutout,
+                bottom: false,
+                left: !showInCutout,
+                right: !showInCutout,
+                child: Listener(
                   // A wheel turns the page in the paged modes, on desktop;
                   // the continuous ones scroll with it already.
                   onPointerSignal: isDesktop && !readerMode.isContinuous
@@ -810,6 +709,13 @@ class _MangaChapterPageGalleryState
                     onPageChanged: _onPageChanged,
                   ),
                 ),
+              ),
+              Positioned.fill(
+                child: SafeArea(
+                  top: !fullScreenReader,
+                  bottom: false,
+                  child: Stack(
+                    children: [
                 ValueListenableBuilder<bool>(
                   valueListenable: _hasCurrentPageImageError,
                   builder: (context, hasCurrentError, child) {
@@ -1087,8 +993,16 @@ class _MangaChapterPageGalleryState
                     _autoScroll.value = !_autoScroll.value;
                   },
                 ),
-              ],
-            ),
+                    ],
+                  ),
+                ),
+              ),
+              if (readerMode.isVerticalContinuous)
+                VerticalChapterNavigator(
+                  chapter: chapter,
+                  onChapterSelected: _openChapter,
+                ),
+            ],
           ),
         ),
       ),

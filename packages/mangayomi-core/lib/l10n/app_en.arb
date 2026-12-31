@@ -492,11 +492,8 @@
   "n_tracker": "{n} trackers",
   "tracking": "Tracking",
   "syncing": "Sync",
-  "sync_logged": "Login successful",
   "syncing_subtitle": "Sync your progress across multiple devices via a self-hosted \nserver. Check out our discord server for more info!",
   "last_sync": "Last sync at: ",
-  "sync_login_browser": "Log in with browser",
-  "sync_server": "Sync server address",
   "sync_starting": "Starting sync...",
   "sync_finished": "Sync finished",
   "sync_failed": "Sync failed",
@@ -516,7 +513,26 @@
   "sync_status_not_configured": "Not connected",
   "sync_status_checking": "Checking connection...",
   "sync_status_connected": "Connected",
-  "sync_status_unauthorized": "Session expired, please log in again",
+  "sync_status_unauthorized": "This device is no longer paired with the host",
+  "sync_api_app_needs_update": "The target server or device has a higher sync version than this app. Update the app to sync.",
+  "sync_api_server_needs_update": "The sync server needs an update to version {version}.",
+  "@sync_api_server_needs_update": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "sync_api_device_needs_update": "That device needs an update to version {version}.",
+  "@sync_api_device_needs_update": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "sync_api_target_needs_update": "The sync server or device needs an update to version {version}.",
+  "@sync_api_target_needs_update": {
+    "placeholders": {
+      "version": {}
+    }
+  },
   "sync_status_unreachable": "Can't reach server",
   "sync_section_general": "General",
   "sync_on": "Enable sync",
@@ -789,7 +805,6 @@
   "custom_dns": "Custom DNS (leave blank to use system DNS)",
   "android_proxy_server": "Android Proxy Server (M-Extension-Server)",
   "get_m_extension_server": "Get M-Extension-Server",
-  "get_sync_server": "Get Sync Server here",
   "undefined": "undefined",
   "empty_extensions_repo": "You don't have any repository urls here. Click on the plus button to add one!",
   "add_extensions_repo": "Add repo URL",
@@ -1191,6 +1206,9 @@
   "select_extension_server_jar": "Select extension server JAR",
   "selected_file_could_not_be_accessed": "The selected file could not be accessed.",
   "extension_server_jar_imported": "Extension server JAR was imported.",
+  "extension_server_update_available": "M-Extension-Server update available",
+  "extension_server_update_description": "A newer M-Extension-Server version is available. The extension server will be restarted after updating.",
+  "extension_server_updating": "Updating extension server…",
   "could_not_launch_apk_bridge_page": "Could not launch the M-Extension-Server page.",
   "proxy_server_ip_hint": "Server IP (e.g., 10.0.0.5 or https://example.com)",
   "not_configured": "Not configured",
@@ -1536,6 +1554,12 @@
   "library_update_skip_not_started": "Series not started",
   "library_update_restrictions_subtitle": "Applies to every library update. Categories set to skip updates are also left out when the whole library is updated.",
   "library_update_restrictions_none": "None",
+  "library_update_categories_details": "Entries in excluded categories will not be updated even if they are also in included categories.",
+  "include": "Include",
+  "exclude": "Exclude",
+  "all": "All",
+  "selected": "Selected",
+  "not_selected": "Not selected",
   "padding": "Padding",
   "page_mode": "Page mode",
   "single_page": "Single page",
@@ -2035,6 +2059,8 @@
   "update_all_skip_foreign": "Only from their own repository",
   "device_sync": "Sync between your devices",
   "device_sync_summary": "No server needed: one of your devices hosts, the others pair with it",
+  "device_sync_server_title": "Run a sync server",
+  "device_sync_server_summary": "Run the server on a computer you own so your devices keep syncing while the app is closed.",
   "device_sync_host_section": "This device as host",
   "device_sync_host": "Host sync on this device",
   "device_sync_host_info": "Your other devices sync with this one over your local network or Tailscale, encrypted, and only once paired. Keep the app open on this device so they can sync.",
@@ -2204,5 +2230,52 @@
         "type": "int"
       }
     }
-  }
+  },
+  "hide_library_entries": "Hide entries already in library",
+  "allowed_content_warnings": "Allowed content warnings",
+  "content_warning_safe": "Safe",
+  "content_warning_mixed": "Mixed",
+  "content_warning_nsfw": "18+",
+  "apply_content_warnings_to_installed": "Also apply to installed extensions",
+  "apply_content_warnings_to_installed_summary": "When off, installed extensions keep loading and updating regardless of their warning",
+  "default_category": "Default category",
+  "always_ask": "Always ask",
+  "show_content_in_cutout": "Show content in cutout area",
+  "load_ahead_only_on_wifi": "Load ahead only on Wi-Fi",
+  "load_ahead_only_on_wifi_summary": "Saves mobile data by loading only the pages near the one you're reading",
+  "show_actions_on_long_tap": "Show actions on long tap",
+  "vertical_chapter_navigator": "Vertical chapter navigator",
+  "vertical_navigator_on_left": "Place vertical navigator on the left side",
+  "vertical_navigator_height": "Vertical navigator height",
+  "show_images_in_descriptions": "Show images in manga descriptions",
+  "reindex_downloads": "Reindex downloads",
+  "reindex_downloads_summary": "Check downloaded chapters against the device files",
+  "reindex_downloads_done": "Downloaded chapters rechecked",
+  "clear_cookies": "Clear cookies",
+  "cookies_cleared": "Cookies cleared",
+  "clear_webview_data": "Clear WebView data",
+  "webview_data_cleared": "WebView data cleared",
+  "clear_webview_data_unsupported": "Clearing WebView data is not supported on this platform",
+  "reset_series_reader_settings": "Reset per-series reader settings",
+  "reset_series_reader_settings_summary": "Resets reading mode and page mode for every series",
+  "reset_series_reader_settings_done": "Reader settings reset",
+  "auto_backup_retention": "Automatic backups to keep",
+  "backup_retention_keep_all": "Keep all",
+  "backup_retention_count": "{count} backups",
+  "@backup_retention_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backups_empty": "No automatic backups yet",
+  "backup_save_copy": "Save a copy",
+  "backup_delete_title": "Delete this backup?",
+  "backup_delete_failed": "Could not delete the backup",
+  "backup_save_copy_done": "Backup saved",
+  "backup_save_copy_failed": "Could not save the backup",
+  "backup_list_failed": "Could not read backups",
+  "library_update_refresh_metadata": "Refresh details during updates",
+  "library_update_refresh_metadata_summary": "Update covers, titles and descriptions along with new chapters"
 }

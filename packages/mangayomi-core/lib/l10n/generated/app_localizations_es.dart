@@ -1124,20 +1124,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get syncing => 'Sincronizar';
 
   @override
-  String get sync_logged => 'Inicio de sesión exitoso';
-
-  @override
   String get syncing_subtitle =>
       'Sincroniza tu progreso en varios dispositivos a través de un servidor propio. Echa un vistazo a nuestro servidor Discord para más información.';
 
   @override
   String get last_sync => 'Última sincronización: ';
-
-  @override
-  String get sync_login_browser => 'Iniciar sesión con el navegador';
-
-  @override
-  String get sync_server => 'Dirección del servidor de sincronización';
 
   @override
   String get sync_starting => 'Empezando la sincronización...';
@@ -1188,7 +1179,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sync_status_unauthorized =>
-      'Sesión expirada, por favor inicie sesión de nuevo';
+      'Este dispositivo ya no está emparejado con el host';
+
+  @override
+  String get sync_api_app_needs_update =>
+      'The target server or device has a higher sync version than this app. Update the app to sync.';
+
+  @override
+  String sync_api_server_needs_update(Object version) {
+    return 'The sync server needs an update to version $version.';
+  }
+
+  @override
+  String sync_api_device_needs_update(Object version) {
+    return 'That device needs an update to version $version.';
+  }
+
+  @override
+  String sync_api_target_needs_update(Object version) {
+    return 'The sync server or device needs an update to version $version.';
+  }
 
   @override
   String get sync_status_unreachable => 'No se puede conectar al servidor';
@@ -2073,9 +2083,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get get_m_extension_server => 'Obtener M-Extension-Server';
-
-  @override
-  String get get_sync_server => 'Obtener servidor de sincronización aquí';
 
   @override
   String get undefined => 'Indefinido';
@@ -2964,6 +2971,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Archivo JAR importado con éxito.';
 
   @override
+  String get extension_server_update_available =>
+      'M-Extension-Server update available';
+
+  @override
+  String get extension_server_update_description =>
+      'A newer M-Extension-Server version is available. The extension server will be restarted after updating.';
+
+  @override
+  String get extension_server_updating => 'Updating extension server…';
+
+  @override
   String get could_not_launch_apk_bridge_page =>
       'No se pudo abrir la página de M-Extension-Server.';
 
@@ -3733,6 +3751,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get library_update_restrictions_none => 'Ninguna';
+
+  @override
+  String get library_update_categories_details =>
+      'Entries in excluded categories will not be updated even if they are also in included categories.';
+
+  @override
+  String get include => 'Include';
+
+  @override
+  String get exclude => 'Exclude';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get selected => 'Selected';
+
+  @override
+  String get not_selected => 'Not selected';
 
   @override
   String get padding => 'Espaciado';
@@ -4796,6 +4833,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sin servidor: uno de tus dispositivos hace de anfitrión y los demás se vinculan con él';
 
   @override
+  String get device_sync_server_title => 'Run a sync server';
+
+  @override
+  String get device_sync_server_summary =>
+      'Run the server on a computer you own so your devices keep syncing while the app is closed.';
+
+  @override
   String get device_sync_host_section => 'Este dispositivo como anfitrión';
 
   @override
@@ -5107,6 +5151,137 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get hide_library_entries => 'Hide entries already in library';
+
+  @override
+  String get allowed_content_warnings => 'Allowed content warnings';
+
+  @override
+  String get content_warning_safe => 'Safe';
+
+  @override
+  String get content_warning_mixed => 'Mixed';
+
+  @override
+  String get content_warning_nsfw => '18+';
+
+  @override
+  String get apply_content_warnings_to_installed =>
+      'Also apply to installed extensions';
+
+  @override
+  String get apply_content_warnings_to_installed_summary =>
+      'When off, installed extensions keep loading and updating regardless of their warning';
+
+  @override
+  String get default_category => 'Default category';
+
+  @override
+  String get always_ask => 'Always ask';
+
+  @override
+  String get show_content_in_cutout => 'Show content in cutout area';
+
+  @override
+  String get load_ahead_only_on_wifi => 'Load ahead only on Wi-Fi';
+
+  @override
+  String get load_ahead_only_on_wifi_summary =>
+      'Saves mobile data by loading only the pages near the one you\'re reading';
+
+  @override
+  String get show_actions_on_long_tap => 'Show actions on long tap';
+
+  @override
+  String get vertical_chapter_navigator => 'Vertical chapter navigator';
+
+  @override
+  String get vertical_navigator_on_left =>
+      'Place vertical navigator on the left side';
+
+  @override
+  String get vertical_navigator_height => 'Vertical navigator height';
+
+  @override
+  String get show_images_in_descriptions => 'Show images in manga descriptions';
+
+  @override
+  String get reindex_downloads => 'Reindex downloads';
+
+  @override
+  String get reindex_downloads_summary =>
+      'Check downloaded chapters against the device files';
+
+  @override
+  String get reindex_downloads_done => 'Downloaded chapters rechecked';
+
+  @override
+  String get clear_cookies => 'Clear cookies';
+
+  @override
+  String get cookies_cleared => 'Cookies cleared';
+
+  @override
+  String get clear_webview_data => 'Clear WebView data';
+
+  @override
+  String get webview_data_cleared => 'WebView data cleared';
+
+  @override
+  String get clear_webview_data_unsupported =>
+      'Clearing WebView data is not supported on this platform';
+
+  @override
+  String get reset_series_reader_settings => 'Reset per-series reader settings';
+
+  @override
+  String get reset_series_reader_settings_summary =>
+      'Resets reading mode and page mode for every series';
+
+  @override
+  String get reset_series_reader_settings_done => 'Reader settings reset';
+
+  @override
+  String get auto_backup_retention => 'Automatic backups to keep';
+
+  @override
+  String get backup_retention_keep_all => 'Keep all';
+
+  @override
+  String backup_retention_count(int count) {
+    return '$count backups';
+  }
+
+  @override
+  String get backups_empty => 'No automatic backups yet';
+
+  @override
+  String get backup_save_copy => 'Save a copy';
+
+  @override
+  String get backup_delete_title => 'Delete this backup?';
+
+  @override
+  String get backup_delete_failed => 'Could not delete the backup';
+
+  @override
+  String get backup_save_copy_done => 'Backup saved';
+
+  @override
+  String get backup_save_copy_failed => 'Could not save the backup';
+
+  @override
+  String get backup_list_failed => 'Could not read backups';
+
+  @override
+  String get library_update_refresh_metadata =>
+      'Refresh details during updates';
+
+  @override
+  String get library_update_refresh_metadata_summary =>
+      'Update covers, titles and descriptions along with new chapters';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -6227,20 +6402,11 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get syncing => 'Sincronizando';
 
   @override
-  String get sync_logged => 'Inicio de sesión exitoso';
-
-  @override
   String get syncing_subtitle =>
       'Sincroniza tu progreso en varios dispositivos a través de un servidor propio. Echa un vistazo a nuestro servidor Discord para más información.';
 
   @override
   String get last_sync => 'Última sincronización: ';
-
-  @override
-  String get sync_login_browser => 'Iniciar sesión con el navegador';
-
-  @override
-  String get sync_server => 'Dirección del servidor de sincronización';
 
   @override
   String get sync_starting => 'Empezando la sincronización...';
@@ -6291,7 +6457,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get sync_status_unauthorized =>
-      'Sesión expirada, por favor inicie sesión de nuevo';
+      'Este dispositivo ya no está emparejado con el host';
 
   @override
   String get sync_status_unreachable => 'No se puede conectar al servidor';
@@ -7176,9 +7342,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get get_m_extension_server => 'Obtener M-Extension-Server';
-
-  @override
-  String get get_sync_server => 'Obtener servidor de sincronización aquí';
 
   @override
   String get undefined => 'Indefinido';

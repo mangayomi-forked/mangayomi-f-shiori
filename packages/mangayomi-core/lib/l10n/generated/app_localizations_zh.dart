@@ -1092,20 +1092,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get syncing => '同步';
 
   @override
-  String get sync_logged => '登录成功';
-
-  @override
   String get syncing_subtitle =>
       '通过自托管的 \n服务器在多个设备上同步你的进度。查看我们的 discord 服务器，了解更多信息！';
 
   @override
   String get last_sync => '上次同步时间：';
-
-  @override
-  String get sync_login_browser => '使用浏览器登录';
-
-  @override
-  String get sync_server => '同步服务器地址';
 
   @override
   String get sync_starting => '开始同步...';
@@ -1152,7 +1143,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sync_status_connected => '已连接';
 
   @override
-  String get sync_status_unauthorized => '会话已过期，请重新登录';
+  String get sync_status_unauthorized => '此设备不再与该主机配对';
+
+  @override
+  String get sync_api_app_needs_update =>
+      'The target server or device has a higher sync version than this app. Update the app to sync.';
+
+  @override
+  String sync_api_server_needs_update(Object version) {
+    return 'The sync server needs an update to version $version.';
+  }
+
+  @override
+  String sync_api_device_needs_update(Object version) {
+    return 'That device needs an update to version $version.';
+  }
+
+  @override
+  String sync_api_target_needs_update(Object version) {
+    return 'The sync server or device needs an update to version $version.';
+  }
 
   @override
   String get sync_status_unreachable => '无法连接到服务器';
@@ -1991,9 +2001,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get get_m_extension_server => '获取 M-Extension-Server';
 
   @override
-  String get get_sync_server => '在此获取同步服务器';
-
-  @override
   String get undefined => '未定义';
 
   @override
@@ -2825,6 +2832,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get extension_server_jar_imported => '扩展服务器 JAR 已导入。';
 
   @override
+  String get extension_server_update_available =>
+      'M-Extension-Server update available';
+
+  @override
+  String get extension_server_update_description =>
+      'A newer M-Extension-Server version is available. The extension server will be restarted after updating.';
+
+  @override
+  String get extension_server_updating => 'Updating extension server…';
+
+  @override
   String get could_not_launch_apk_bridge_page => '无法启动 M-Extension-Server 页面。';
 
   @override
@@ -3541,6 +3559,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get library_update_restrictions_none => '无';
+
+  @override
+  String get library_update_categories_details =>
+      'Entries in excluded categories will not be updated even if they are also in included categories.';
+
+  @override
+  String get include => 'Include';
+
+  @override
+  String get exclude => 'Exclude';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get selected => 'Selected';
+
+  @override
+  String get not_selected => 'Not selected';
 
   @override
   String get padding => '内边距';
@@ -4565,6 +4602,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get device_sync_summary => '无需服务器：一台设备作为主机，其他设备与之配对';
 
   @override
+  String get device_sync_server_title => 'Run a sync server';
+
+  @override
+  String get device_sync_server_summary =>
+      'Run the server on a computer you own so your devices keep syncing while the app is closed.';
+
+  @override
   String get device_sync_host_section => '将此设备作为主机';
 
   @override
@@ -4861,4 +4905,135 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get hide_library_entries => 'Hide entries already in library';
+
+  @override
+  String get allowed_content_warnings => 'Allowed content warnings';
+
+  @override
+  String get content_warning_safe => 'Safe';
+
+  @override
+  String get content_warning_mixed => 'Mixed';
+
+  @override
+  String get content_warning_nsfw => '18+';
+
+  @override
+  String get apply_content_warnings_to_installed =>
+      'Also apply to installed extensions';
+
+  @override
+  String get apply_content_warnings_to_installed_summary =>
+      'When off, installed extensions keep loading and updating regardless of their warning';
+
+  @override
+  String get default_category => 'Default category';
+
+  @override
+  String get always_ask => 'Always ask';
+
+  @override
+  String get show_content_in_cutout => 'Show content in cutout area';
+
+  @override
+  String get load_ahead_only_on_wifi => 'Load ahead only on Wi-Fi';
+
+  @override
+  String get load_ahead_only_on_wifi_summary =>
+      'Saves mobile data by loading only the pages near the one you\'re reading';
+
+  @override
+  String get show_actions_on_long_tap => 'Show actions on long tap';
+
+  @override
+  String get vertical_chapter_navigator => 'Vertical chapter navigator';
+
+  @override
+  String get vertical_navigator_on_left =>
+      'Place vertical navigator on the left side';
+
+  @override
+  String get vertical_navigator_height => 'Vertical navigator height';
+
+  @override
+  String get show_images_in_descriptions => 'Show images in manga descriptions';
+
+  @override
+  String get reindex_downloads => 'Reindex downloads';
+
+  @override
+  String get reindex_downloads_summary =>
+      'Check downloaded chapters against the device files';
+
+  @override
+  String get reindex_downloads_done => 'Downloaded chapters rechecked';
+
+  @override
+  String get clear_cookies => 'Clear cookies';
+
+  @override
+  String get cookies_cleared => 'Cookies cleared';
+
+  @override
+  String get clear_webview_data => 'Clear WebView data';
+
+  @override
+  String get webview_data_cleared => 'WebView data cleared';
+
+  @override
+  String get clear_webview_data_unsupported =>
+      'Clearing WebView data is not supported on this platform';
+
+  @override
+  String get reset_series_reader_settings => 'Reset per-series reader settings';
+
+  @override
+  String get reset_series_reader_settings_summary =>
+      'Resets reading mode and page mode for every series';
+
+  @override
+  String get reset_series_reader_settings_done => 'Reader settings reset';
+
+  @override
+  String get auto_backup_retention => 'Automatic backups to keep';
+
+  @override
+  String get backup_retention_keep_all => 'Keep all';
+
+  @override
+  String backup_retention_count(int count) {
+    return '$count backups';
+  }
+
+  @override
+  String get backups_empty => 'No automatic backups yet';
+
+  @override
+  String get backup_save_copy => 'Save a copy';
+
+  @override
+  String get backup_delete_title => 'Delete this backup?';
+
+  @override
+  String get backup_delete_failed => 'Could not delete the backup';
+
+  @override
+  String get backup_save_copy_done => 'Backup saved';
+
+  @override
+  String get backup_save_copy_failed => 'Could not save the backup';
+
+  @override
+  String get backup_list_failed => 'Could not read backups';
+
+  @override
+  String get library_update_refresh_metadata =>
+      'Refresh details during updates';
+
+  @override
+  String get library_update_refresh_metadata_summary =>
+      'Update covers, titles and descriptions along with new chapters';
 }
