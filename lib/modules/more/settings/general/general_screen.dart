@@ -173,7 +173,8 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
                 onTap: () => _editUserAgent(userAgent),
               ),
               ShioriSettingRow(
-                title: l10n.cloudflare_bypass_proxy,
+                title:
+                    '${l10n.cloudflare_bypass_proxy} (${l10n.this_device_only})',
                 subtitle: CfProxyStore.url.isEmpty
                     ? l10n.cloudflare_bypass_proxy_hint
                     : CfProxyStore.url,
@@ -224,7 +225,7 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
             title: l10n.group_discord,
             children: [
               ShioriSwitchRow(
-                title: l10n.enable_discord_rpc,
+                title: '${l10n.enable_discord_rpc} (${l10n.this_device_only})',
                 value: enableDiscordRpc,
                 onChanged: (value) {
                   ref.read(enableDiscordRpcStateProvider.notifier).set(value);
@@ -237,14 +238,16 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
               ),
               if (enableDiscordRpc) ...[
                 ShioriSwitchRow(
-                  title: l10n.hide_discord_rpc_incognito,
+                  title:
+                      '${l10n.hide_discord_rpc_incognito} (${l10n.this_device_only})',
                   value: hideDiscordRpcInIncognito,
                   onChanged: (v) => ref
                       .read(hideDiscordRpcInIncognitoStateProvider.notifier)
                       .set(v),
                 ),
                 ShioriSwitchRow(
-                  title: l10n.rpc_show_reading_watching_progress,
+                  title:
+                      '${l10n.rpc_show_reading_watching_progress} (${l10n.this_device_only})',
                   value: rpcShowReadingWatchingProgress,
                   onChanged: (v) => ref
                       .read(
@@ -253,13 +256,14 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
                       .set(v),
                 ),
                 ShioriSwitchRow(
-                  title: l10n.rpc_show_title,
+                  title: '${l10n.rpc_show_title} (${l10n.this_device_only})',
                   value: rpcShowTitleState,
                   onChanged: (v) =>
                       ref.read(rpcShowTitleStateProvider.notifier).set(v),
                 ),
                 ShioriSwitchRow(
-                  title: l10n.rpc_show_cover_image,
+                  title:
+                      '${l10n.rpc_show_cover_image} (${l10n.this_device_only})',
                   value: rpcShowCoverImage,
                   onChanged: (v) =>
                       ref.read(rpcShowCoverImageStateProvider.notifier).set(v),
@@ -276,7 +280,7 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
               // shows up in the list.
               if (Platform.isLinux)
                 ShioriValueRow<String>(
-                  title: l10n.external_browser,
+                  title: '${l10n.external_browser} (${l10n.this_device_only})',
                   value: ExternalBrowser.savedId,
                   description: ExternalBrowser.available().isEmpty
                       ? l10n.no_browsers_detected
@@ -310,7 +314,7 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
               // it once it has been dismissed, and on a debug build, where a
               // fresh install skips it, the only way to see it at all.
               ShioriSettingRow(
-                title: l10n.onboarding_replay,
+                title: '${l10n.onboarding_replay} (${l10n.this_device_only})',
                 subtitle: l10n.onboarding_replay_subtitle,
                 onTap: () => ref
                     .read(onboardingCompletedStateProvider.notifier)

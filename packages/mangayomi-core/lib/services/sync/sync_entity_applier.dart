@@ -23,6 +23,8 @@ import 'package:mangayomi_core/repositories/manga_repository.dart';
 import 'package:mangayomi_core/repositories/settings_repository.dart';
 import 'package:mangayomi_core/repositories/track_repository.dart';
 import 'package:mangayomi_core/repositories/update_repository.dart';
+import 'package:mangayomi_core/services/sync/sync_change_collector.dart'
+    show preserveDeviceLocalSettings;
 import 'package:mangayomi_core/services/sync/sync_wire_types.dart';
 
 class SyncEntityApplier {
@@ -349,7 +351,7 @@ class SyncEntityApplier {
     data['updatedAt'] = incomingUpdatedAt;
     final settings = Settings.fromJson(data);
     settingsRepository.putSync(
-      _preserveDeviceLocalSettings(settings, oldSettings)
+      preserveDeviceLocalSettings(settings, oldSettings)
         ..cookiesList = oldSettings.cookiesList,
     );
     return true;
@@ -390,20 +392,4 @@ class _MangaChapterRemaps {
   final Map<int, int>? manga;
   final Map<int, int>? chapter;
   _MangaChapterRemaps({this.manga, this.chapter});
-}
-
-Settings _preserveDeviceLocalSettings(Settings incoming, Settings current) {
-  return incoming
-    ..id = current.id
-    ..localFolders = current.localFolders
-    ..namedLocalFolders = current.namedLocalFolders
-    ..downloadLocalFolderName = current.downloadLocalFolderName
-    ..askDownloadDestination = current.askDownloadDestination
-    ..androidProxyServer = current.androidProxyServer
-    ..jrePath = current.jrePath
-    ..extensionServerPath = current.extensionServerPath
-    ..updatesLastSeenAt = current.updatesLastSeenAt
-    ..libraryLastCategoryIdMangas = current.libraryLastCategoryIdMangas
-    ..libraryLastCategoryIdAnime = current.libraryLastCategoryIdAnime
-    ..libraryLastCategoryIdNovel = current.libraryLastCategoryIdNovel;
 }

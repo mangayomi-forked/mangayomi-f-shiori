@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/services/sync/sync_change_collector.dart';
 import 'package:mangayomi_sync/mangayomi_sync.dart';
 
@@ -47,5 +48,36 @@ void main() {
     final changed = rows([manga(1, 'Fits', '/fits')]);
     expect(changed.unsent, isEmpty);
     expect((changed.manga.single['description'] as String).length, 10000);
+  });
+
+  test('a pulled settings blob keeps this device\'s local settings', () {
+    final current = Settings()
+      ..externalBrowser = 'firefox.desktop'
+      ..downloadLocation = '/home/me/Downloads'
+      ..autoBackupLocation = '/home/me/Backups'
+      ..cfProxyUrl = 'http://localhost:8191/v1'
+      ..ttsVoice = 'local-voice'
+      ..hwdecMode = 'vaapi'
+      ..onboardingCompleted = true;
+    final incoming = Settings()
+      ..externalBrowser = 'chrome.desktop'
+      ..downloadLocation = '/other/Downloads'
+      ..autoBackupLocation = '/other/Backups'
+      ..cfProxyUrl = 'http://elsewhere/v1'
+      ..ttsVoice = 'other-voice'
+      ..hwdecMode = 'mediacodec'
+      ..onboardingCompleted = false
+      ..themeIsDark = true;
+
+    final preserved = preserveDeviceLocalSettings(incoming, current);
+
+    expect(preserved.externalBrowser, 'firefox.desktop');
+    expect(preserved.downloadLocation, '/home/me/Downloads');
+    expect(preserved.autoBackupLocation, '/home/me/Backups');
+    expect(preserved.cfProxyUrl, 'http://localhost:8191/v1');
+    expect(preserved.ttsVoice, 'local-voice');
+    expect(preserved.hwdecMode, 'vaapi');
+    expect(preserved.onboardingCompleted, isTrue);
+    expect(preserved.themeIsDark, isTrue);
   });
 }

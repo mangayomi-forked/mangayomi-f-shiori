@@ -37,7 +37,7 @@ class AndroidProxyGroup extends ConsumerWidget {
       children: [
         ShioriSettingRow(
           icon: Symbols.edit_rounded,
-          title: l10n.set_proxy_address,
+          title: '${l10n.set_proxy_address} (${l10n.this_device_only})',
           subtitle: androidProxyServer.isEmpty
               ? l10n.not_configured
               : androidProxyServer,

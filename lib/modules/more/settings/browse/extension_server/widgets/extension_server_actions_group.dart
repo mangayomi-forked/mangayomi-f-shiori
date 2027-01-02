@@ -102,9 +102,8 @@ class ExtensionServerActionsGroup extends StatelessWidget {
           ),
         ShioriSettingRow(
           icon: Symbols.folder_open_rounded,
-          title: Platform.isIOS
-              ? l10n.app_install_location
-              : l10n.install_location,
+          title:
+              '${Platform.isIOS ? l10n.app_install_location : l10n.install_location} (${l10n.this_device_only})',
           subtitle: selectedInstallDirectory.isEmpty
               ? l10n.not_configured
               : selectedInstallDirectory,

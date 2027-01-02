@@ -25,23 +25,104 @@ import 'package:mangayomi_core/repositories/update_repository.dart';
 import 'package:mangayomi_core/services/sync/sync_wire_types.dart';
 import 'package:mangayomi_sync/mangayomi_sync.dart';
 
-// Local reader-only settings that make no sense on another device (paths,
-// device-specific proxy/JRE locations). Stripped before upload, and
-// preserved (not overwritten) when applying a pulled settings blob - see
-// SyncEntityApplier._preserveDeviceLocalSettings.
+// Settings whose value belongs to this device (paths, installed software and
+// hardware, local servers, and last-seen UI state). Stripped before upload,
+// and preserved (not overwritten) when applying a pulled settings blob or a
+// restored backup - see preserveDeviceLocalSettings.
 const _deviceLocalSettingsKeys = {
+  // Local folders and destinations.
   'localFolders',
   'namedLocalFolders',
   'downloadLocalFolderName',
   'askDownloadDestination',
+  'downloadLocation',
+  'autoBackupLocation',
+  // Extension server / proxy locations and local servers.
   'androidProxyServer',
   'jrePath',
   'extensionServerPath',
+  'autoStartExtensionServerOnLaunch',
+  'btServerAddress',
+  'btServerPort',
+  'cfProxyUrl',
+  // Installed software and OS integration.
+  'externalBrowser',
+  'enableDiscordRpc',
+  'hideDiscordRpcInIncognito',
+  'rpcShowReadingWatchingProgress',
+  'rpcShowTitle',
+  'rpcShowCoverImage',
+  'ttsVoice',
+  // Hardware decoding / rendering.
+  'hwdecMode',
+  'enableHardwareAcceleration',
+  'enableGpuNext',
+  'useYUV420P',
+  'debandingType',
+  'playerVolume',
+  'playerBrightness',
+  // Last-seen / local UI state and scheduler bookkeeping.
   'updatesLastSeenAt',
   'libraryLastCategoryIdMangas',
   'libraryLastCategoryIdAnime',
   'libraryLastCategoryIdNovel',
+  'lastTrackerLibraryLocation',
+  'lastAutoLibraryUpdate',
+  'startDatebackup',
+  'onboardingCompleted',
+  'playerGestureHintSeen',
+  'updateErrorsList',
+  'chapterPageIndexList',
+  'downloadQueueOrder',
 };
+
+/// Copies every device-local setting from [current] onto [incoming], so a
+/// pulled settings blob or a restored backup cannot replace this device's
+/// values. Keep in step with [_deviceLocalSettingsKeys].
+Settings preserveDeviceLocalSettings(Settings incoming, Settings current) {
+  return incoming
+    ..id = current.id
+    ..localFolders = current.localFolders
+    ..namedLocalFolders = current.namedLocalFolders
+    ..downloadLocalFolderName = current.downloadLocalFolderName
+    ..askDownloadDestination = current.askDownloadDestination
+    ..downloadLocation = current.downloadLocation
+    ..autoBackupLocation = current.autoBackupLocation
+    ..androidProxyServer = current.androidProxyServer
+    ..jrePath = current.jrePath
+    ..extensionServerPath = current.extensionServerPath
+    ..autoStartExtensionServerOnLaunch =
+        current.autoStartExtensionServerOnLaunch
+    ..btServerAddress = current.btServerAddress
+    ..btServerPort = current.btServerPort
+    ..cfProxyUrl = current.cfProxyUrl
+    ..externalBrowser = current.externalBrowser
+    ..enableDiscordRpc = current.enableDiscordRpc
+    ..hideDiscordRpcInIncognito = current.hideDiscordRpcInIncognito
+    ..rpcShowReadingWatchingProgress = current.rpcShowReadingWatchingProgress
+    ..rpcShowTitle = current.rpcShowTitle
+    ..rpcShowCoverImage = current.rpcShowCoverImage
+    ..ttsVoice = current.ttsVoice
+    ..hwdecMode = current.hwdecMode
+    ..enableHardwareAcceleration = current.enableHardwareAcceleration
+    ..enableGpuNext = current.enableGpuNext
+    ..useYUV420P = current.useYUV420P
+    ..debandingType = current.debandingType
+    ..playerVolume = current.playerVolume
+    ..playerBrightness = current.playerBrightness
+    ..updatesLastSeenAt = current.updatesLastSeenAt
+    ..libraryLastCategoryIdMangas = current.libraryLastCategoryIdMangas
+    ..libraryLastCategoryIdAnime = current.libraryLastCategoryIdAnime
+    ..libraryLastCategoryIdNovel = current.libraryLastCategoryIdNovel
+    ..lastTrackerLibraryLocation = current.lastTrackerLibraryLocation
+    ..lastAutoLibraryUpdate = current.lastAutoLibraryUpdate
+    ..startDatebackup = current.startDatebackup
+    ..onboardingCompleted = current.onboardingCompleted
+    ..playerGestureHintSeen = current.playerGestureHintSeen
+    ..updateErrorsList = current.updateErrorsList
+    ..chapterPageIndexList = current.chapterPageIndexList
+    ..downloadQueueOrder = current.downloadQueueOrder;
+}
 
 class ChangedRows {
   final List<Map<String, dynamic>> categories;

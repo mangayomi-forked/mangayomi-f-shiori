@@ -49,7 +49,7 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
               ShioriSettingRow(
                 autofocus: isTv,
                 icon: Symbols.folder_open_rounded,
-                title: l10n.download_location,
+                title: '${l10n.download_location} (${l10n.this_device_only})',
                 subtitle: downloadLocation.$2.isEmpty
                     ? downloadLocation.$1
                     : downloadLocation.$2,
@@ -154,7 +154,7 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
             ],
           ),
           ShioriSettingsGroup(
-            title: l10n.local_folder,
+            title: '${l10n.local_folder} (${l10n.this_device_only})',
             children: [
               FutureBuilder<LocalFolder?>(
                 future: getDefaultLocalFolder(),

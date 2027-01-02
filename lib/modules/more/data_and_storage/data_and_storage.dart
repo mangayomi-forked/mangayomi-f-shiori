@@ -53,7 +53,7 @@ class DataAndStorage extends ConsumerWidget {
               ShioriSettingRow(
                 autofocus: isTv,
                 icon: Symbols.folder_open_rounded,
-                title: l10n.download_location,
+                title: '${l10n.download_location} (${l10n.this_device_only})',
                 subtitle: downloadPath,
                 onTap: () =>
                     _pickDownloadLocation(context, ref, downloadLocationState),
@@ -137,7 +137,7 @@ class DataAndStorage extends ConsumerWidget {
               if (!Platform.isIOS)
                 ShioriSettingRow(
                   icon: Symbols.folder_rounded,
-                  title: l10n.backup_location,
+                  title: '${l10n.backup_location} (${l10n.this_device_only})',
                   subtitle: autoBackupLocation.$2.isEmpty
                       ? autoBackupLocation.$1
                       : autoBackupLocation.$2,

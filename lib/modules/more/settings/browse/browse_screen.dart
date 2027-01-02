@@ -76,9 +76,8 @@ class BrowseSScreen extends ConsumerWidget {
               const ExtensionServerWarningBanner(),
               if (!Platform.isAndroid)
                 ShioriSettingRow(
-                  title: isMobile
-                      ? l10n.android_proxy_server
-                      : l10n.android_proxy_server_mihon,
+                  title:
+                      '${isMobile ? l10n.android_proxy_server : l10n.android_proxy_server_mihon} (${l10n.this_device_only})',
                   subtitle: isMobile
                       ? l10n.m_extension_server_description
                       : l10n.android_proxy_server_mihon_description,

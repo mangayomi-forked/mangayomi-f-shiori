@@ -33,14 +33,15 @@ class _PlayerDecoderScreenState extends ConsumerState<PlayerDecoderScreen> {
             children: [
               ShioriSwitchRow(
                 autofocus: isTv,
-                title: l10n.enable_hardware_accel,
+                title:
+                    '${l10n.enable_hardware_accel} (${l10n.this_device_only})',
                 subtitle: l10n.enable_hardware_accel_info,
                 value: enableHardwareAccel,
                 onChanged: (v) =>
                     ref.read(enableHardwareAccelStateProvider.notifier).set(v),
               ),
               ShioriValueRow<String>(
-                title: l10n.hwdec,
+                title: '${l10n.hwdec} (${l10n.this_device_only})',
                 value: hwdecMode,
                 options: const [
                   ShioriChoice('no', 'no'),
@@ -96,14 +97,14 @@ class _PlayerDecoderScreenState extends ConsumerState<PlayerDecoderScreen> {
                     .set(v),
               ),
               ShioriSwitchRow(
-                title: l10n.enable_gpu_next,
+                title: '${l10n.enable_gpu_next} (${l10n.this_device_only})',
                 subtitle: l10n.enable_gpu_next_info,
                 value: useGpuNext,
                 onChanged: (v) =>
                     ref.read(useGpuNextStateProvider.notifier).set(v),
               ),
               ShioriValueRow<DebandingType>(
-                title: l10n.debanding,
+                title: '${l10n.debanding} (${l10n.this_device_only})',
                 value: debandingType,
                 options: const [
                   ShioriChoice(DebandingType.none, 'None'),
@@ -114,7 +115,7 @@ class _PlayerDecoderScreenState extends ConsumerState<PlayerDecoderScreen> {
                     ref.read(debandingStateProvider.notifier).set(v),
               ),
               ShioriSwitchRow(
-                title: l10n.use_yuv420p,
+                title: '${l10n.use_yuv420p} (${l10n.this_device_only})',
                 subtitle: l10n.use_yuv420p_info,
                 value: useYUV420P,
                 onChanged: (v) =>

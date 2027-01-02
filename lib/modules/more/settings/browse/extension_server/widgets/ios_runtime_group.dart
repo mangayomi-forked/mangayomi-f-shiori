@@ -29,7 +29,7 @@ class IosRuntimeGroup extends ConsumerWidget {
       footer: l10n.zero_interpreter_description,
       children: [
         ShioriSwitchRow(
-          title: l10n.start_server_on_launch,
+          title: '${l10n.start_server_on_launch} (${l10n.this_device_only})',
           value: autoStartServer,
           onChanged: ref
               .read(autoStartExtensionServerOnLaunchStateProvider.notifier)

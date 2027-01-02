@@ -5278,6 +5278,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get library_update_refresh_metadata_summary =>
       'Update covers, titles and descriptions along with new chapters';
+
+  @override
+  String get warn_unrecognized_chapters => 'Warn about unnumbered chapters';
+
+  @override
+  String get warn_unrecognized_chapters_subtitle =>
+      'After opening a series, say when some chapters have no chapter number. They still sort as unnumbered.';
+
+  @override
+  String get this_device_only => 'This device only';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

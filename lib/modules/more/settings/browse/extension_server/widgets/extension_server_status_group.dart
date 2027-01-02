@@ -36,10 +36,15 @@ class ExtensionServerStatusGroup extends StatelessWidget {
           : null,
       children: [
         if (requiresJre)
-          _fileRow(context, l10n.jre_executable, jrePath, jreExists),
+          _fileRow(
+            context,
+            '${l10n.jre_executable} (${l10n.this_device_only})',
+            jrePath,
+            jreExists,
+          ),
         _fileRow(
           context,
-          l10n.extension_server_jar,
+          '${l10n.extension_server_jar} (${l10n.this_device_only})',
           extensionServerPath,
           serverExists,
         ),

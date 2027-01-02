@@ -26,6 +26,8 @@ import 'package:mangayomi_core/repositories/source_preference_repository.dart';
 import 'package:mangayomi_core/repositories/source_repository.dart';
 import 'package:mangayomi_core/repositories/track_repository.dart';
 import 'package:mangayomi_core/repositories/update_repository.dart';
+import 'package:mangayomi_core/services/sync/sync_change_collector.dart'
+    show preserveDeviceLocalSettings;
 
 /// Service responsible for restoring Mangayomi native JSON backups.
 class MangayomiRestoreService {
@@ -209,7 +211,7 @@ class MangayomiRestoreService {
                   .map(
                     (settings) => currentSettings == null
                         ? settings
-                        : _preserveDeviceLocalSettings(
+                        : preserveDeviceLocalSettings(
                             settings,
                             currentSettings,
                           ),
@@ -535,21 +537,6 @@ class MangayomiRestoreService {
     }
     return (int.tryParse(incomingDate ?? '') ?? 0) >
         (int.tryParse(existingDate ?? '') ?? 0);
-  }
-
-  static Settings _preserveDeviceLocalSettings(
-    Settings incoming,
-    Settings current,
-  ) {
-    return incoming
-      ..id = current.id
-      ..localFolders = current.localFolders
-      ..namedLocalFolders = current.namedLocalFolders
-      ..downloadLocalFolderName = current.downloadLocalFolderName
-      ..askDownloadDestination = current.askDownloadDestination
-      ..androidProxyServer = current.androidProxyServer
-      ..jrePath = current.jrePath
-      ..extensionServerPath = current.extensionServerPath;
   }
 }
 
